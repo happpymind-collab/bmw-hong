@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>390px 미리보기 (임시)</title>
+<style>
+  html,body{margin:0;background:#e9eaec;font-family:-apple-system,sans-serif}
+  .note{font:600 12px/1.4 -apple-system,sans-serif;color:#555;padding:8px 12px}
+  .phone{width:390px;height:844px;margin:0 0 0 12px;background:#fff;border:1px solid #c8cacd;overflow:hidden}
+  iframe{width:390px;height:844px;border:0;display:block}
+</style>
+</head>
+<body>
+<div class="note">390 × 844 미리보기 (임시 파일)</div>
+<div class="phone"><iframe id="f" src="./index.html"></iframe></div>
+<script>
+const f = document.getElementById('f');
+window.__scrollTo = (sel, off) => {
+  const d = f.contentDocument;
+  const el = d.querySelector(sel);
+  const y = el.getBoundingClientRect().top + f.contentWindow.scrollY - (off || 0);
+  f.contentWindow.scrollTo(0, y);
+  return {y, sw: d.documentElement.scrollWidth, cw: d.documentElement.clientWidth};
+};
+window.__m = () => ({sw: f.contentDocument.documentElement.scrollWidth, cw: f.contentDocument.documentElement.clientWidth});
+</script>
+</body>
+</html>
