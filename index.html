@@ -463,6 +463,48 @@
   .cc em{font-style:normal;flex:0 0 100%;font-size:9.8px;color:var(--gray-2);margin-top:1px}
   .badge--ed{background:var(--ink);color:#fff;border-color:var(--ink)}
   @media (max-width:520px){.swatches{grid-template-columns:repeat(2,1fr)}}
+  /* ── service centers ──────────────────── */
+  .svc-centers{position:relative;background:#fff;border-bottom:1px solid var(--line);padding:clamp(38px,4.8vw,62px) 0 clamp(26px,3.4vw,42px);scroll-margin-top:74px}
+  .sc-tools{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin-bottom:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+  .sc-tabs{margin:0;padding:0;border:0;flex:1 1 380px;min-width:0}
+  .sc-search{position:relative;flex:0 1 260px;min-width:0}
+  .sc-search input{width:100%;height:38px;padding:0 36px 0 14px;border:1px solid var(--line);border-radius:999px;background:var(--soft);font:inherit;font-size:12.5px;color:var(--ink)}
+  .sc-search input::placeholder{color:var(--gray-2)}
+  .sc-search input:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(28,105,212,.12)}
+  .sc-search svg{position:absolute;right:13px;top:50%;transform:translateY(-50%);width:15px;height:15px;stroke:var(--gray-2);fill:none;stroke-width:2;stroke-linecap:round;pointer-events:none}
+  .sc-count{font-size:11.5px;color:var(--gray-2);letter-spacing:.04em;margin:0 0 12px}
+  .sc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(276px,1fr));gap:clamp(10px,1.4vw,16px)}
+  .sc-card{display:flex;flex-direction:column;gap:7px;border:1px solid var(--line);border-top:3px solid var(--line-2);background:#fff;padding:14px 15px 14px}
+  .sc-card.is-bav{border-top-color:var(--m-navy);box-shadow:0 4px 16px rgba(0,30,80,.07)}
+  .sc-hd{display:flex;align-items:flex-start;gap:7px;flex-wrap:wrap}
+  .sc-hd h3{flex:1 1 auto;min-width:0;font-size:14.5px;font-weight:700;letter-spacing:-.02em;line-height:1.35}
+  .sc-badge{flex:none;font-size:9.5px;font-weight:700;letter-spacing:.02em;padding:3px 7px;background:var(--soft-2);color:var(--gray);white-space:nowrap}
+  .sc-badge--bav{background:var(--m-navy);color:#fff}
+  .sc-addr{font-size:12.2px;color:var(--ink-2);line-height:1.55;word-break:keep-all}
+  .sc-hours{font-size:11.2px;color:var(--gray);line-height:1.5}
+  .sc-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+  .sc-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:34px;padding:0 12px;border:1px solid var(--line);border-radius:999px;font-size:11.8px;font-weight:600;color:var(--ink-2);white-space:nowrap;transition:all .15s ease}
+  .sc-btn svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .sc-btn:hover{border-color:var(--ink);color:var(--ink)}
+  .sc-btn--tel{flex:1 1 128px;background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700;letter-spacing:.01em}
+  .sc-btn--tel:hover{background:var(--blue-dk);border-color:var(--blue-dk);color:#fff}
+  .sc-card.hide{display:none}
+  .sc-empty{padding:32px 0;text-align:center;font-size:13px;color:var(--gray)}
+  .sc-empty[hidden]{display:none}
+  .sc-note{margin-top:22px;padding-top:14px;border-top:1px solid var(--line-2);font-size:10.3px;color:var(--gray-2);line-height:1.7;max-width:100ch}
+  @media (max-width:820px){
+    .sc-tools{gap:10px}
+    .sc-tabs{flex:1 1 100%;order:1}
+    .sc-search{flex:1 1 100%;order:2;max-width:none}
+  }
+  @media (max-width:700px){
+    .sc-grid{grid-template-columns:1fr;gap:10px}
+    .sc-card{padding:13px 14px 13px}
+    .sc-hd h3{font-size:14px}
+    .sc-acts{gap:5px}
+    .sc-btn{height:36px;font-size:11.5px;padding:0 10px}
+    .sc-btn--tel{flex:1 1 118px}
+  }
 </style>
 </head>
 <body>
@@ -1429,6 +1471,1337 @@
     </div>
   </section>
 
+  <!-- service centers -->
+  <section class="svc-centers" id="service-centers">
+    <div class="wrap">
+      <div class="w-head">
+        <div>
+          <div class="eyebrow">Service Network</div>
+          <h2>출고 후 정비는,<br>가까운 공식 센터에서</h2>
+          <p>BMW 코리아 공식 서비스센터 80곳을 지역별로 정리했습니다. 센터명을 누르지 않아도 전화·지도로 바로 연결됩니다. 인천·경기 탭에는 제가 있는 바바리안모터스 센터가 먼저 나옵니다.</p>
+          <div class="w-scope" aria-label="서비스센터 안내 범위">
+            <span>전국 80곳</span><span>바바리안모터스 10곳</span><span>패스트레인(간편정비) 포함</span><span>토요일 운영 시간 표시</span>
+          </div>
+        </div>
+        <a class="w-jump" href="#warranty">보증·BSI 안내
+          <svg viewBox="0 0 24 24"><path d="M12 19V6M6 11l6-6 6 6"/></svg>
+        </a>
+      </div>
+
+      <div class="sc-tools">
+        <div class="filters sc-tabs" role="group" aria-label="지역 선택">
+        <button class="chip" type="button" data-region="ic" aria-pressed="true">인천·경기<small>25</small></button>
+        <button class="chip" type="button" data-region="seoul" aria-pressed="false">서울<small>19</small></button>
+        <button class="chip" type="button" data-region="chung" aria-pressed="false">충청·강원<small>10</small></button>
+        <button class="chip" type="button" data-region="yeongnam" aria-pressed="false">영남<small>17</small></button>
+        <button class="chip" type="button" data-region="honam" aria-pressed="false">호남·제주<small>9</small></button>
+        <button class="chip" type="button" data-region="all" aria-pressed="false">전체<small>80</small></button>
+        </div>
+        <div class="sc-search">
+          <input type="search" id="scSearch" placeholder="지역·센터명 검색 (예: 송도, 부산)" aria-label="지역·센터명 검색" autocomplete="off">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </div>
+      </div>
+
+      <p class="sc-count" id="scCount" role="status" aria-live="polite">25곳 표시 중</p>
+
+      <div class="sc-grid" id="scGrid">
+      <article class="sc-card is-bav" data-region="ic" data-bav="true" data-search="bmw 드라이빙 센터 패스트레인 서비스 센터 바바리안 모터스 인천광역시 영종구 공항동로 136">
+        <div class="sc-hd">
+          <h3>BMW 드라이빙 센터 패스트레인 서비스 센터</h3>
+          <span class="sc-badge sc-badge--bav">바바리안모터스</span>
+        </div>
+        <p class="sc-addr">인천광역시 영종구 공항동로 136</p>
+        <p class="sc-hours">평일 08:30–17:30 · 토 08:30–17:30</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0324227301">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            032-422-7301
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/BMW%20%EB%93%9C%EB%9D%BC%EC%9D%B4%EB%B9%99%20%EC%84%BC%ED%84%B0%20%ED%8C%A8%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B8%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%98%81%EC%A2%85%EA%B5%AC%20%EA%B3%B5%ED%95%AD%EB%8F%99%EB%A1%9C%20136" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=BMW%20%EB%93%9C%EB%9D%BC%EC%9D%B4%EB%B9%99%20%EC%84%BC%ED%84%B0%20%ED%8C%A8%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B8%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%98%81%EC%A2%85%EA%B5%AC%20%EA%B3%B5%ED%95%AD%EB%8F%99%EB%A1%9C%20136" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card is-bav" data-region="ic" data-bav="true" data-search="고양 ikea 패스트레인 서비스 센터 바바리안 모터스 경기도 고양시 덕양구 권율대로 420 (도내동), 이케아 고양점 p2 주차장">
+        <div class="sc-hd">
+          <h3>고양 IKEA 패스트레인 서비스 센터</h3>
+          <span class="sc-badge sc-badge--bav">바바리안모터스</span>
+        </div>
+        <p class="sc-addr">경기도 고양시 덕양구 권율대로 420 (도내동), 이케아 고양점 P2 주차장</p>
+        <p class="sc-hours">평일 10:00–19:00 · 토 10:00–14:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0319947302">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            031-994-7302
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EA%B3%A0%EC%96%91%20IKEA%20%ED%8C%A8%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B8%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EA%B3%A0%EC%96%91%EC%8B%9C%20%EB%8D%95%EC%96%91%EA%B5%AC%20%EA%B6%8C%EC%9C%A8%EB%8C%80%EB%A1%9C%20420%20%28%EB%8F%84%EB%82%B4%EB%8F%99%29%2C%20%EC%9D%B4%EC%BC%80%EC%95%84%20%EA%B3%A0%EC%96%91%EC%A0%90%20P2%20%EC%A3%BC%EC%B0%A8%EC%9E%A5" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EA%B3%A0%EC%96%91%20IKEA%20%ED%8C%A8%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B8%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EA%B3%A0%EC%96%91%EC%8B%9C%20%EB%8D%95%EC%96%91%EA%B5%AC%20%EA%B6%8C%EC%9C%A8%EB%8C%80%EB%A1%9C%20420%20%28%EB%8F%84%EB%82%B4%EB%8F%99%29%2C%20%EC%9D%B4%EC%BC%80%EC%95%84%20%EA%B3%A0%EC%96%91%EC%A0%90%20P2%20%EC%A3%BC%EC%B0%A8%EC%9E%A5" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card is-bav" data-region="ic" data-bav="true" data-search="송도 서비스 센터 바바리안 모터스 인천광역시 연수구 첨단대로 124번길 74">
+        <div class="sc-hd">
+          <h3>송도 서비스 센터</h3>
+          <span class="sc-badge sc-badge--bav">바바리안모터스</span>
+        </div>
+        <p class="sc-addr">인천광역시 연수구 첨단대로 124번길 74</p>
+        <p class="sc-hours">평일 08:30–17:30 · 토 09:00–16:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0327107401">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            032-710-7401
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EC%86%A1%EB%8F%84%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%97%B0%EC%88%98%EA%B5%AC%20%EC%B2%A8%EB%8B%A8%EB%8C%80%EB%A1%9C%20124%EB%B2%88%EA%B8%B8%2074" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EC%86%A1%EB%8F%84%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%97%B0%EC%88%98%EA%B5%AC%20%EC%B2%A8%EB%8B%A8%EB%8C%80%EB%A1%9C%20124%EB%B2%88%EA%B8%B8%2074" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card is-bav" data-region="ic" data-bav="true" data-search="인천 계양 서비스 센터 바바리안 모터스 인천 계양구 서운산단로 2길 6">
+        <div class="sc-hd">
+          <h3>인천 계양 서비스 센터</h3>
+          <span class="sc-badge sc-badge--bav">바바리안모터스</span>
+        </div>
+        <p class="sc-addr">인천 계양구 서운산단로 2길 6</p>
+        <p class="sc-hours">평일 08:30–17:30 · 토 09:00–16:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0327217301">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            032-721-7301
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%20%EA%B3%84%EC%96%91%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%9D%B8%EC%B2%9C%20%EA%B3%84%EC%96%91%EA%B5%AC%20%EC%84%9C%EC%9A%B4%EC%82%B0%EB%8B%A8%EB%A1%9C%202%EA%B8%B8%206" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EC%9D%B8%EC%B2%9C%20%EA%B3%84%EC%96%91%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%9D%B8%EC%B2%9C%20%EA%B3%84%EC%96%91%EA%B5%AC%20%EC%84%9C%EC%9A%B4%EC%82%B0%EB%8B%A8%EB%A1%9C%202%EA%B8%B8%206" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card is-bav" data-region="ic" data-bav="true" data-search="인천 서비스 센터 바바리안 모터스 인천광역시 제물포구 서해대로 396">
+        <div class="sc-hd">
+          <h3>인천 서비스 센터</h3>
+          <span class="sc-badge sc-badge--bav">바바리안모터스</span>
+        </div>
+        <p class="sc-addr">인천광역시 제물포구 서해대로 396</p>
+        <p class="sc-hours">평일 08:30–17:30 · 토 09:00–13:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0328817401">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            032-881-7401
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%A0%9C%EB%AC%BC%ED%8F%AC%EA%B5%AC%20%EC%84%9C%ED%95%B4%EB%8C%80%EB%A1%9C%20396" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EC%9D%B8%EC%B2%9C%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%9D%B8%EC%B2%9C%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%A0%9C%EB%AC%BC%ED%8F%AC%EA%B5%AC%20%EC%84%9C%ED%95%B4%EB%8C%80%EB%A1%9C%20396" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card is-bav" data-region="ic" data-bav="true" data-search="일산 서비스 센터 바바리안 모터스 경기도 고양시 일산동구 무궁화로 383">
+        <div class="sc-hd">
+          <h3>일산 서비스 센터</h3>
+          <span class="sc-badge sc-badge--bav">바바리안모터스</span>
+        </div>
+        <p class="sc-addr">경기도 고양시 일산동구 무궁화로 383</p>
+        <p class="sc-hours">평일 08:30–17:30 · 토 09:00–16:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0319667501">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            031-966-7501
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EC%9D%BC%EC%82%B0%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EA%B3%A0%EC%96%91%EC%8B%9C%20%EC%9D%BC%EC%82%B0%EB%8F%99%EA%B5%AC%20%EB%AC%B4%EA%B6%81%ED%99%94%EB%A1%9C%20383" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EC%9D%BC%EC%82%B0%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EA%B3%A0%EC%96%91%EC%8B%9C%20%EC%9D%BC%EC%82%B0%EB%8F%99%EA%B5%AC%20%EB%AC%B4%EA%B6%81%ED%99%94%EB%A1%9C%20383" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card is-bav" data-region="ic" data-bav="true" data-search="자유로 서비스 센터 바바리안 모터스 경기 고양시 일산서구 법곳길115번길 56-18">
+        <div class="sc-hd">
+          <h3>자유로 서비스 센터</h3>
+          <span class="sc-badge sc-badge--bav">바바리안모터스</span>
+        </div>
+        <p class="sc-addr">경기 고양시 일산서구 법곳길115번길 56-18</p>
+        <p class="sc-hours">평일 08:30–17:30 · 토 09:00–13:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0319947401">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            031-994-7401
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EC%9E%90%EC%9C%A0%EB%A1%9C%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EA%B8%B0%20%EA%B3%A0%EC%96%91%EC%8B%9C%20%EC%9D%BC%EC%82%B0%EC%84%9C%EA%B5%AC%20%EB%B2%95%EA%B3%B3%EA%B8%B8115%EB%B2%88%EA%B8%B8%2056-18" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EC%9E%90%EC%9C%A0%EB%A1%9C%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EA%B8%B0%20%EA%B3%A0%EC%96%91%EC%8B%9C%20%EC%9D%BC%EC%82%B0%EC%84%9C%EA%B5%AC%20%EB%B2%95%EA%B3%B3%EA%B8%B8115%EB%B2%88%EA%B8%B8%2056-18" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="ic" data-bav="false" data-search="구리 서비스 센터 도이치 모터스 경기도 구리시 벌말로 166">
+        <div class="sc-hd">
+          <h3>구리 서비스 센터</h3>
+          <span class="sc-badge">도이치 모터스</span>
+        </div>
+        <p class="sc-addr">경기도 구리시 벌말로 166</p>
+        <p class="sc-hours">평일 08:30–18:00 · 토 09:00–16:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0315677601">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            031-567-7601
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EA%B5%AC%EB%A6%AC%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EA%B5%AC%EB%A6%AC%EC%8B%9C%20%EB%B2%8C%EB%A7%90%EB%A1%9C%20166" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EA%B5%AC%EB%A6%AC%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EA%B5%AC%EB%A6%AC%EC%8B%9C%20%EB%B2%8C%EB%A7%90%EB%A1%9C%20166" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="ic" data-bav="false" data-search="군포 서비스 센터 삼천리 모터스 경기도 군포시 당정로27번길 11">
+        <div class="sc-hd">
+          <h3>군포 서비스 센터</h3>
+          <span class="sc-badge">삼천리 모터스</span>
+        </div>
+        <p class="sc-addr">경기도 군포시 당정로27번길 11</p>
+        <p class="sc-hours">평일 08:00–17:00 · 토 08:30–12:30</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:03180688501">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            031-8068-8501
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EA%B5%B0%ED%8F%AC%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EA%B5%B0%ED%8F%AC%EC%8B%9C%20%EB%8B%B9%EC%A0%95%EB%A1%9C27%EB%B2%88%EA%B8%B8%2011" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EA%B5%B0%ED%8F%AC%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EA%B5%B0%ED%8F%AC%EC%8B%9C%20%EB%8B%B9%EC%A0%95%EB%A1%9C27%EB%B2%88%EA%B8%B8%2011" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="ic" data-bav="false" data-search="남양주 서비스 센터 도이치 모터스 경기도 남양주시 다산중앙로 19번길 25-29">
+        <div class="sc-hd">
+          <h3>남양주 서비스 센터</h3>
+          <span class="sc-badge">도이치 모터스</span>
+        </div>
+        <p class="sc-addr">경기도 남양주시 다산중앙로 19번길 25-29</p>
+        <p class="sc-hours">평일 08:30–18:00 · 토 09:00–16:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0315547106">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            031-554-7106
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EB%82%A8%EC%96%91%EC%A3%BC%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EB%82%A8%EC%96%91%EC%A3%BC%EC%8B%9C%20%EB%8B%A4%EC%82%B0%EC%A4%91%EC%95%99%EB%A1%9C%2019%EB%B2%88%EA%B8%B8%2025-29" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EB%82%A8%EC%96%91%EC%A3%BC%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EB%82%A8%EC%96%91%EC%A3%BC%EC%8B%9C%20%EB%8B%A4%EC%82%B0%EC%A4%91%EC%95%99%EB%A1%9C%2019%EB%B2%88%EA%B8%B8%2025-29" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="ic" data-bav="false" data-search="동탄 서비스 센터 삼천리 모터스 경기 오산시 잔다리안길 28">
+        <div class="sc-hd">
+          <h3>동탄 서비스 센터</h3>
+          <span class="sc-badge">삼천리 모터스</span>
+        </div>
+        <p class="sc-addr">경기 오산시 잔다리안길 28</p>
+        <p class="sc-hours">평일 08:30–17:30 · 토 08:30–12:30</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:03180687501">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            031-8068-7501
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EB%8F%99%ED%83%84%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EA%B8%B0%20%EC%98%A4%EC%82%B0%EC%8B%9C%20%EC%9E%94%EB%8B%A4%EB%A6%AC%EC%95%88%EA%B8%B8%2028" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EB%8F%99%ED%83%84%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EA%B8%B0%20%EC%98%A4%EC%82%B0%EC%8B%9C%20%EC%9E%94%EB%8B%A4%EB%A6%AC%EC%95%88%EA%B8%B8%2028" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="ic" data-bav="false" data-search="미사 서비스 센터 도이치 모터스 경기도 하남시 덕풍북로 192">
+        <div class="sc-hd">
+          <h3>미사 서비스 센터</h3>
+          <span class="sc-badge">도이치 모터스</span>
+        </div>
+        <p class="sc-addr">경기도 하남시 덕풍북로 192</p>
+        <p class="sc-hours">평일 08:30–18:00 · 토 09:00–16:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0317947607">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            031-794-7607
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EB%AF%B8%EC%82%AC%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%ED%95%98%EB%82%A8%EC%8B%9C%20%EB%8D%95%ED%92%8D%EB%B6%81%EB%A1%9C%20192" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EB%AF%B8%EC%82%AC%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%ED%95%98%EB%82%A8%EC%8B%9C%20%EB%8D%95%ED%92%8D%EB%B6%81%EB%A1%9C%20192" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="ic" data-bav="false" data-search="부천 서비스 센터 코오롱 모터스 경기도 부천시 신흥로 441번길 26">
+        <div class="sc-hd">
+          <h3>부천 서비스 센터</h3>
+          <span class="sc-badge">코오롱 모터스</span>
+        </div>
+        <p class="sc-addr">경기도 부천시 신흥로 441번길 26</p>
+        <p class="sc-hours">평일 09:00–18:00 · 토 09:00–13:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0326767301">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            032-676-7301
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EB%B6%80%EC%B2%9C%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EB%B6%80%EC%B2%9C%EC%8B%9C%20%EC%8B%A0%ED%9D%A5%EB%A1%9C%20441%EB%B2%88%EA%B8%B8%2026" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EB%B6%80%EC%B2%9C%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EB%B6%80%EC%B2%9C%EC%8B%9C%20%EC%8B%A0%ED%9D%A5%EB%A1%9C%20441%EB%B2%88%EA%B8%B8%2026" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="ic" data-bav="false" data-search="분당 서비스 센터 코오롱 모터스 경기도 성남시 분당구 새마을로51번길 20">
+        <div class="sc-hd">
+          <h3>분당 서비스 센터</h3>
+          <span class="sc-badge">코오롱 모터스</span>
+        </div>
+        <p class="sc-addr">경기도 성남시 분당구 새마을로51번길 20</p>
+        <p class="sc-hours">평일 09:00–18:00 · 토 09:00–13:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0317117401">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            031-711-7401
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EB%B6%84%EB%8B%B9%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%84%B1%EB%82%A8%EC%8B%9C%20%EB%B6%84%EB%8B%B9%EA%B5%AC%20%EC%83%88%EB%A7%88%EC%9D%84%EB%A1%9C51%EB%B2%88%EA%B8%B8%2020" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EB%B6%84%EB%8B%B9%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%84%B1%EB%82%A8%EC%8B%9C%20%EB%B6%84%EB%8B%B9%EA%B5%AC%20%EC%83%88%EB%A7%88%EC%9D%84%EB%A1%9C51%EB%B2%88%EA%B8%B8%2020" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="ic" data-bav="false" data-search="분당(궁내) 서비스 센터 한독 모터스 경기도 성남시 분당구 대왕판교로 331">
+        <div class="sc-hd">
+          <h3>분당(궁내) 서비스 센터</h3>
+          <span class="sc-badge">한독 모터스</span>
+        </div>
+        <p class="sc-addr">경기도 성남시 분당구 대왕판교로 331</p>
+        <p class="sc-hours">평일 08:00–18:00 · 토 09:00–16:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:03180167301">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            031-8016-7301
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EB%B6%84%EB%8B%B9%28%EA%B6%81%EB%82%B4%29%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%84%B1%EB%82%A8%EC%8B%9C%20%EB%B6%84%EB%8B%B9%EA%B5%AC%20%EB%8C%80%EC%99%95%ED%8C%90%EA%B5%90%EB%A1%9C%20331" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EB%B6%84%EB%8B%B9%28%EA%B6%81%EB%82%B4%29%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%84%B1%EB%82%A8%EC%8B%9C%20%EB%B6%84%EB%8B%B9%EA%B5%AC%20%EB%8C%80%EC%99%95%ED%8C%90%EA%B5%90%EB%A1%9C%20331" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="ic" data-bav="false" data-search="성남 서비스 센터 도이치 모터스 경기도 성남시 중원구 둔촌대로 356">
+        <div class="sc-hd">
+          <h3>성남 서비스 센터</h3>
+          <span class="sc-badge">도이치 모터스</span>
+        </div>
+        <p class="sc-addr">경기도 성남시 중원구 둔촌대로 356</p>
+        <p class="sc-hours">평일 08:30–18:00 · 토 09:00–16:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0317217601">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            031-721-7601
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EC%84%B1%EB%82%A8%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%84%B1%EB%82%A8%EC%8B%9C%20%EC%A4%91%EC%9B%90%EA%B5%AC%20%EB%91%94%EC%B4%8C%EB%8C%80%EB%A1%9C%20356" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EC%84%B1%EB%82%A8%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%84%B1%EB%82%A8%EC%8B%9C%20%EC%A4%91%EC%9B%90%EA%B5%AC%20%EB%91%94%EC%B4%8C%EB%8C%80%EB%A1%9C%20356" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="ic" data-bav="false" data-search="수원 서비스 센터 한독 모터스 경기도 용인시 기흥구 중부대로 266">
+        <div class="sc-hd">
+          <h3>수원 서비스 센터</h3>
+          <span class="sc-badge">한독 모터스</span>
+        </div>
+        <p class="sc-addr">경기도 용인시 기흥구 중부대로 266</p>
+        <p class="sc-hours">평일 08:00–18:00 · 토 09:00–16:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0312067501">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            031-206-7501
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EC%88%98%EC%9B%90%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%9A%A9%EC%9D%B8%EC%8B%9C%20%EA%B8%B0%ED%9D%A5%EA%B5%AC%20%EC%A4%91%EB%B6%80%EB%8C%80%EB%A1%9C%20266" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EC%88%98%EC%9B%90%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%9A%A9%EC%9D%B8%EC%8B%9C%20%EA%B8%B0%ED%9D%A5%EA%B5%AC%20%EC%A4%91%EB%B6%80%EB%8C%80%EB%A1%9C%20266" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="ic" data-bav="false" data-search="수원 오토월드 서비스 센터 도이치 모터스 경기 수원시 권선구 권선로 308-5(고색동) 지하 1층 m performance garage">
+        <div class="sc-hd">
+          <h3>수원 오토월드 서비스 센터</h3>
+          <span class="sc-badge">도이치 모터스</span>
+        </div>
+        <p class="sc-addr">경기 수원시 권선구 권선로 308-5(고색동) 지하 1층 M Performance Garage</p>
+        <p class="sc-hours">평일 08:30–18:00 · 토 09:00–16:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:03151737100">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            031-5173-7100
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EC%88%98%EC%9B%90%20%EC%98%A4%ED%86%A0%EC%9B%94%EB%93%9C%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EA%B8%B0%20%EC%88%98%EC%9B%90%EC%8B%9C%20%EA%B6%8C%EC%84%A0%EA%B5%AC%20%EA%B6%8C%EC%84%A0%EB%A1%9C%20308-5%28%EA%B3%A0%EC%83%89%EB%8F%99%29%20%EC%A7%80%ED%95%98%201%EC%B8%B5%20M%20Performance%20Garage" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EC%88%98%EC%9B%90%20%EC%98%A4%ED%86%A0%EC%9B%94%EB%93%9C%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EA%B8%B0%20%EC%88%98%EC%9B%90%EC%8B%9C%20%EA%B6%8C%EC%84%A0%EA%B5%AC%20%EA%B6%8C%EC%84%A0%EB%A1%9C%20308-5%28%EA%B3%A0%EC%83%89%EB%8F%99%29%20%EC%A7%80%ED%95%98%201%EC%B8%B5%20M%20Performance%20Garage" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="ic" data-bav="false" data-search="시흥 서비스 센터 코오롱 모터스 경기도 시흥시 매화산단2길 44">
+        <div class="sc-hd">
+          <h3>시흥 서비스 센터</h3>
+          <span class="sc-badge">코오롱 모터스</span>
+        </div>
+        <p class="sc-addr">경기도 시흥시 매화산단2길 44</p>
+        <p class="sc-hours">평일 09:00–18:00 · 토 09:00–13:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:03180427311">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            031-8042-7311
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EC%8B%9C%ED%9D%A5%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%8B%9C%ED%9D%A5%EC%8B%9C%20%EB%A7%A4%ED%99%94%EC%82%B0%EB%8B%A82%EA%B8%B8%2044" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EC%8B%9C%ED%9D%A5%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%8B%9C%ED%9D%A5%EC%8B%9C%20%EB%A7%A4%ED%99%94%EC%82%B0%EB%8B%A82%EA%B8%B8%2044" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="ic" data-bav="false" data-search="안산 서비스 센터 삼천리 모터스 경기도 안산시 상록구 선진6길 24">
+        <div class="sc-hd">
+          <h3>안산 서비스 센터</h3>
+          <span class="sc-badge">삼천리 모터스</span>
+        </div>
+        <p class="sc-addr">경기도 안산시 상록구 선진6길 24</p>
+        <p class="sc-hours">평일 08:00–17:00 · 토 08:00–12:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:03180688401">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            031-8068-8401
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EC%95%88%EC%82%B0%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%95%88%EC%82%B0%EC%8B%9C%20%EC%83%81%EB%A1%9D%EA%B5%AC%20%EC%84%A0%EC%A7%846%EA%B8%B8%2024" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EC%95%88%EC%82%B0%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%95%88%EC%82%B0%EC%8B%9C%20%EC%83%81%EB%A1%9D%EA%B5%AC%20%EC%84%A0%EC%A7%846%EA%B8%B8%2024" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="ic" data-bav="false" data-search="안양 서비스 센터 삼천리 모터스 경기도 안양시 동안구 시민대로 116(호계동)">
+        <div class="sc-hd">
+          <h3>안양 서비스 센터</h3>
+          <span class="sc-badge">삼천리 모터스</span>
+        </div>
+        <p class="sc-addr">경기도 안양시 동안구 시민대로 116(호계동)</p>
+        <p class="sc-hours">평일 08:00–17:00 · 토 08:30–12:30</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:03180687601">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            031-8068-7601
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EC%95%88%EC%96%91%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%95%88%EC%96%91%EC%8B%9C%20%EB%8F%99%EC%95%88%EA%B5%AC%20%EC%8B%9C%EB%AF%BC%EB%8C%80%EB%A1%9C%20116%28%ED%98%B8%EA%B3%84%EB%8F%99%29" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EC%95%88%EC%96%91%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%95%88%EC%96%91%EC%8B%9C%20%EB%8F%99%EC%95%88%EA%B5%AC%20%EC%8B%9C%EB%AF%BC%EB%8C%80%EB%A1%9C%20116%28%ED%98%B8%EA%B3%84%EB%8F%99%29" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="ic" data-bav="false" data-search="오포 서비스 센터 코오롱 모터스 경기도 광주시 오포읍 신현로 86-5">
+        <div class="sc-hd">
+          <h3>오포 서비스 센터</h3>
+          <span class="sc-badge">코오롱 모터스</span>
+        </div>
+        <p class="sc-addr">경기도 광주시 오포읍 신현로 86-5</p>
+        <p class="sc-hours">평일 09:00–18:00 · 토 휴무</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0317267301">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            031-726-7301
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EC%98%A4%ED%8F%AC%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EA%B4%91%EC%A3%BC%EC%8B%9C%20%EC%98%A4%ED%8F%AC%EC%9D%8D%20%EC%8B%A0%ED%98%84%EB%A1%9C%2086-5" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EC%98%A4%ED%8F%AC%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EA%B4%91%EC%A3%BC%EC%8B%9C%20%EC%98%A4%ED%8F%AC%EC%9D%8D%20%EC%8B%A0%ED%98%84%EB%A1%9C%2086-5" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="ic" data-bav="false" data-search="의정부 서비스 센터 코오롱 모터스 경기도 의정부시 동일로 192번길 11">
+        <div class="sc-hd">
+          <h3>의정부 서비스 센터</h3>
+          <span class="sc-badge">코오롱 모터스</span>
+        </div>
+        <p class="sc-addr">경기도 의정부시 동일로 192번길 11</p>
+        <p class="sc-hours">평일 09:00–18:00 · 토 09:00–13:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0318747301">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            031-874-7301
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EC%9D%98%EC%A0%95%EB%B6%80%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%9D%98%EC%A0%95%EB%B6%80%EC%8B%9C%20%EB%8F%99%EC%9D%BC%EB%A1%9C%20192%EB%B2%88%EA%B8%B8%2011" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EC%9D%98%EC%A0%95%EB%B6%80%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%9D%98%EC%A0%95%EB%B6%80%EC%8B%9C%20%EB%8F%99%EC%9D%BC%EB%A1%9C%20192%EB%B2%88%EA%B8%B8%2011" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="ic" data-bav="false" data-search="판교 패스트레인 서비스 센터 한독 모터스 경기도 성남시 분당구 대왕판교로 381">
+        <div class="sc-hd">
+          <h3>판교 패스트레인 서비스 센터</h3>
+          <span class="sc-badge">한독 모터스</span>
+        </div>
+        <p class="sc-addr">경기도 성남시 분당구 대왕판교로 381</p>
+        <p class="sc-hours">평일 09:00–18:00 · 토 휴무</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0316027301">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            031-602-7301
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%ED%8C%90%EA%B5%90%20%ED%8C%A8%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B8%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%84%B1%EB%82%A8%EC%8B%9C%20%EB%B6%84%EB%8B%B9%EA%B5%AC%20%EB%8C%80%EC%99%95%ED%8C%90%EA%B5%90%EB%A1%9C%20381" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%ED%8C%90%EA%B5%90%20%ED%8C%A8%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B8%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%84%B1%EB%82%A8%EC%8B%9C%20%EB%B6%84%EB%8B%B9%EA%B5%AC%20%EB%8C%80%EC%99%95%ED%8C%90%EA%B5%90%EB%A1%9C%20381" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="ic" data-bav="false" data-search="평택 서비스 센터 내쇼날 모터스 경기도 안성시 원곡면 청원로 1797">
+        <div class="sc-hd">
+          <h3>평택 서비스 센터</h3>
+          <span class="sc-badge">내쇼날 모터스</span>
+        </div>
+        <p class="sc-addr">경기도 안성시 원곡면 청원로 1797</p>
+        <p class="sc-hours">평일 08:30–17:30 · 토 08:30–15:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0316567501">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            031-656-7501
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%ED%8F%89%ED%83%9D%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%95%88%EC%84%B1%EC%8B%9C%20%EC%9B%90%EA%B3%A1%EB%A9%B4%20%EC%B2%AD%EC%9B%90%EB%A1%9C%201797" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%ED%8F%89%ED%83%9D%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%95%88%EC%84%B1%EC%8B%9C%20%EC%9B%90%EA%B3%A1%EB%A9%B4%20%EC%B2%AD%EC%9B%90%EB%A1%9C%201797" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card is-bav" data-region="seoul" data-bav="true" data-search="강서 서비스 센터 바바리안 모터스 서울특별시 강서구 공항대로 59">
+        <div class="sc-hd">
+          <h3>강서 서비스 센터</h3>
+          <span class="sc-badge sc-badge--bav">바바리안모터스</span>
+        </div>
+        <p class="sc-addr">서울특별시 강서구 공항대로 59</p>
+        <p class="sc-hours">평일 08:30–17:30 · 토 09:00–13:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0226617401">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            02-2661-7401
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EA%B0%95%EC%84%9C%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B0%95%EC%84%9C%EA%B5%AC%20%EA%B3%B5%ED%95%AD%EB%8C%80%EB%A1%9C%2059" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EA%B0%95%EC%84%9C%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B0%95%EC%84%9C%EA%B5%AC%20%EA%B3%B5%ED%95%AD%EB%8C%80%EB%A1%9C%2059" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card is-bav" data-region="seoul" data-bav="true" data-search="구로 서비스 센터 바바리안 모터스 서울특별시 구로구 안양천로 537길 16">
+        <div class="sc-hd">
+          <h3>구로 서비스 센터</h3>
+          <span class="sc-badge sc-badge--bav">바바리안모터스</span>
+        </div>
+        <p class="sc-addr">서울특별시 구로구 안양천로 537길 16</p>
+        <p class="sc-hours">평일 08:30–17:30 · 토 09:00–16:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0220397301">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            02-2039-7301
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EA%B5%AC%EB%A1%9C%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EC%95%88%EC%96%91%EC%B2%9C%EB%A1%9C%20537%EA%B8%B8%2016" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EA%B5%AC%EB%A1%9C%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B5%AC%EB%A1%9C%EA%B5%AC%20%EC%95%88%EC%96%91%EC%B2%9C%EB%A1%9C%20537%EA%B8%B8%2016" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card is-bav" data-region="seoul" data-bav="true" data-search="영등포 패스트레인 서비스 센터 바바리안 모터스 서울시 영등포구 영중로 125 (영등포 8가)">
+        <div class="sc-hd">
+          <h3>영등포 패스트레인 서비스 센터</h3>
+          <span class="sc-badge sc-badge--bav">바바리안모터스</span>
+        </div>
+        <p class="sc-addr">서울시 영등포구 영중로 125 (영등포 8가)</p>
+        <p class="sc-hours">평일 09:30–18:30 · 토 09:00–13:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0269567401">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            02-6956-7401
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EC%98%81%EB%93%B1%ED%8F%AC%20%ED%8C%A8%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B8%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%EC%8B%9C%20%EC%98%81%EB%93%B1%ED%8F%AC%EA%B5%AC%20%EC%98%81%EC%A4%91%EB%A1%9C%20125%20%28%EC%98%81%EB%93%B1%ED%8F%AC%208%EA%B0%80%29" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EC%98%81%EB%93%B1%ED%8F%AC%20%ED%8C%A8%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B8%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%EC%8B%9C%20%EC%98%81%EB%93%B1%ED%8F%AC%EA%B5%AC%20%EC%98%81%EC%A4%91%EB%A1%9C%20125%20%28%EC%98%81%EB%93%B1%ED%8F%AC%208%EA%B0%80%29" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="seoul" data-bav="false" data-search="강동 패스트레인 서비스 센터 도이치 모터스 서울 강동구 양재대로 1571 홈플러스강동점 지하 4층">
+        <div class="sc-hd">
+          <h3>강동 패스트레인 서비스 센터</h3>
+          <span class="sc-badge">도이치 모터스</span>
+        </div>
+        <p class="sc-addr">서울 강동구 양재대로 1571 홈플러스강동점 지하 4층</p>
+        <p class="sc-hours">평일 10:00–19:00 · 토 10:00–17:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:024888766">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            02-488-8766
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EA%B0%95%EB%8F%99%20%ED%8C%A8%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B8%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%8F%99%EA%B5%AC%20%EC%96%91%EC%9E%AC%EB%8C%80%EB%A1%9C%201571%20%ED%99%88%ED%94%8C%EB%9F%AC%EC%8A%A4%EA%B0%95%EB%8F%99%EC%A0%90%20%EC%A7%80%ED%95%98%204%EC%B8%B5" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EA%B0%95%EB%8F%99%20%ED%8C%A8%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B8%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%8F%99%EA%B5%AC%20%EC%96%91%EC%9E%AC%EB%8C%80%EB%A1%9C%201571%20%ED%99%88%ED%94%8C%EB%9F%AC%EC%8A%A4%EA%B0%95%EB%8F%99%EC%A0%90%20%EC%A7%80%ED%95%98%204%EC%B8%B5" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="seoul" data-bav="false" data-search="강북 서비스 센터 한독 모터스 서울특별시 강북구 도봉로 101">
+        <div class="sc-hd">
+          <h3>강북 서비스 센터</h3>
+          <span class="sc-badge">한독 모터스</span>
+        </div>
+        <p class="sc-addr">서울특별시 강북구 도봉로 101</p>
+        <p class="sc-hours">평일 08:00–18:00 · 토 09:00–16:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0234447301">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            02-3444-7301
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EA%B0%95%EB%B6%81%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B0%95%EB%B6%81%EA%B5%AC%20%EB%8F%84%EB%B4%89%EB%A1%9C%20101" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EA%B0%95%EB%B6%81%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B0%95%EB%B6%81%EA%B5%AC%20%EB%8F%84%EB%B4%89%EB%A1%9C%20101" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="seoul" data-bav="false" data-search="교대 서비스 센터 코오롱 모터스 서울특별시 서초구 서초동 1596-5">
+        <div class="sc-hd">
+          <h3>교대 서비스 센터</h3>
+          <span class="sc-badge">코오롱 모터스</span>
+        </div>
+        <p class="sc-addr">서울특별시 서초구 서초동 1596-5</p>
+        <p class="sc-hours">평일 09:00–18:00 · 토 09:00–13:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:025863331">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            02-586-3331
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EA%B5%90%EB%8C%80%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EC%84%9C%EC%B4%88%EB%8F%99%201596-5" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EA%B5%90%EB%8C%80%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EC%84%9C%EC%B4%88%EB%8F%99%201596-5" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="seoul" data-bav="false" data-search="대치 서비스 센터 코오롱 모터스 서울특별시 강남구 영동대로 340">
+        <div class="sc-hd">
+          <h3>대치 서비스 센터</h3>
+          <span class="sc-badge">코오롱 모터스</span>
+        </div>
+        <p class="sc-addr">서울특별시 강남구 영동대로 340</p>
+        <p class="sc-hours">평일 09:00–18:00 · 토 09:00–13:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:025697401">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            02-569-7401
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EB%8C%80%EC%B9%98%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%98%81%EB%8F%99%EB%8C%80%EB%A1%9C%20340" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EB%8C%80%EC%B9%98%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%98%81%EB%8F%99%EB%8C%80%EB%A1%9C%20340" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="seoul" data-bav="false" data-search="도곡 패스트레인 서비스 센터 도이치 모터스 서울특별시 강남구 논현로 28길 17">
+        <div class="sc-hd">
+          <h3>도곡 패스트레인 서비스 센터</h3>
+          <span class="sc-badge">도이치 모터스</span>
+        </div>
+        <p class="sc-addr">서울특별시 강남구 논현로 28길 17</p>
+        <p class="sc-hours">평일 08:30–18:00 · 토 09:00–16:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:025757601">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            02-575-7601
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EB%8F%84%EA%B3%A1%20%ED%8C%A8%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B8%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EB%85%BC%ED%98%84%EB%A1%9C%2028%EA%B8%B8%2017" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EB%8F%84%EA%B3%A1%20%ED%8C%A8%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B8%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EB%85%BC%ED%98%84%EB%A1%9C%2028%EA%B8%B8%2017" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="seoul" data-bav="false" data-search="동대문 서비스 센터 도이치 모터스 서울특별시 동대문구 고미술로 91">
+        <div class="sc-hd">
+          <h3>동대문 서비스 센터</h3>
+          <span class="sc-badge">도이치 모터스</span>
+        </div>
+        <p class="sc-addr">서울특별시 동대문구 고미술로 91</p>
+        <p class="sc-hours">평일 08:30–18:00 · 토 09:00–16:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0222447601">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            02-2244-7601
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EB%8F%99%EB%8C%80%EB%AC%B8%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EB%8F%99%EB%8C%80%EB%AC%B8%EA%B5%AC%20%EA%B3%A0%EB%AF%B8%EC%88%A0%EB%A1%9C%2091" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EB%8F%99%EB%8C%80%EB%AC%B8%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EB%8F%99%EB%8C%80%EB%AC%B8%EA%B5%AC%20%EA%B3%A0%EB%AF%B8%EC%88%A0%EB%A1%9C%2091" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="seoul" data-bav="false" data-search="반포 서비스 센터 코오롱 모터스 서울 서초구 신반포로 301">
+        <div class="sc-hd">
+          <h3>반포 서비스 센터</h3>
+          <span class="sc-badge">코오롱 모터스</span>
+        </div>
+        <p class="sc-addr">서울 서초구 신반포로 301</p>
+        <p class="sc-hours">평일 09:00–18:00 · 토 09:00–13:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:025857301">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            02-585-7301
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EB%B0%98%ED%8F%AC%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EC%8B%A0%EB%B0%98%ED%8F%AC%EB%A1%9C%20301" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EB%B0%98%ED%8F%AC%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EC%8B%A0%EB%B0%98%ED%8F%AC%EB%A1%9C%20301" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="seoul" data-bav="false" data-search="방배 서비스 센터 한독 모터스 서울특별시 서초구 방배로 218">
+        <div class="sc-hd">
+          <h3>방배 서비스 센터</h3>
+          <span class="sc-badge">한독 모터스</span>
+        </div>
+        <p class="sc-addr">서울특별시 서초구 방배로 218</p>
+        <p class="sc-hours">평일 08:00–18:00 · 토 09:00–16:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0234777401">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            02-3477-7401
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EB%B0%A9%EB%B0%B0%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EB%B0%A9%EB%B0%B0%EB%A1%9C%20218" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EB%B0%A9%EB%B0%B0%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EB%B0%A9%EB%B0%B0%EB%A1%9C%20218" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="seoul" data-bav="false" data-search="서초 중앙 서비스 센터 한독 모터스 서울특별시 서초구 효령로 55길 45-13">
+        <div class="sc-hd">
+          <h3>서초 중앙 서비스 센터</h3>
+          <span class="sc-badge">한독 모터스</span>
+        </div>
+        <p class="sc-addr">서울특별시 서초구 효령로 55길 45-13</p>
+        <p class="sc-hours">평일 08:00–18:00 · 토 09:00–16:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:024667301">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            02-466-7301
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EC%84%9C%EC%B4%88%20%EC%A4%91%EC%95%99%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%ED%9A%A8%EB%A0%B9%EB%A1%9C%2055%EA%B8%B8%2045-13" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EC%84%9C%EC%B4%88%20%EC%A4%91%EC%95%99%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%ED%9A%A8%EB%A0%B9%EB%A1%9C%2055%EA%B8%B8%2045-13" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="seoul" data-bav="false" data-search="서초 패스트레인 서비스 센터 한독 모터스 서울특별시 서초구 반포대로 72">
+        <div class="sc-hd">
+          <h3>서초 패스트레인 서비스 센터</h3>
+          <span class="sc-badge">한독 모터스</span>
+        </div>
+        <p class="sc-addr">서울특별시 서초구 반포대로 72</p>
+        <p class="sc-hours">평일 08:00–18:00 · 토 09:00–16:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:025217301">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            02-521-7301
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EC%84%9C%EC%B4%88%20%ED%8C%A8%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B8%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EB%B0%98%ED%8F%AC%EB%8C%80%EB%A1%9C%2072" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EC%84%9C%EC%B4%88%20%ED%8C%A8%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B8%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EB%B0%98%ED%8F%AC%EB%8C%80%EB%A1%9C%2072" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="seoul" data-bav="false" data-search="성동 패스트레인 서비스 센터 도이치 모터스 서울특별시 성동구 고산자로 348">
+        <div class="sc-hd">
+          <h3>성동 패스트레인 서비스 센터</h3>
+          <span class="sc-badge">도이치 모터스</span>
+        </div>
+        <p class="sc-addr">서울특별시 성동구 고산자로 348</p>
+        <p class="sc-hours">평일 08:30–18:00 · 토 09:00–16:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0222823580">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            02-2282-3580
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EC%84%B1%EB%8F%99%20%ED%8C%A8%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B8%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EA%B3%A0%EC%82%B0%EC%9E%90%EB%A1%9C%20348" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EC%84%B1%EB%8F%99%20%ED%8C%A8%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B8%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EA%B3%A0%EC%82%B0%EC%9E%90%EB%A1%9C%20348" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="seoul" data-bav="false" data-search="성산 서비스 센터 코오롱 모터스 서울특별시 마포구 월드컵로36길 22">
+        <div class="sc-hd">
+          <h3>성산 서비스 센터</h3>
+          <span class="sc-badge">코오롱 모터스</span>
+        </div>
+        <p class="sc-addr">서울특별시 마포구 월드컵로36길 22</p>
+        <p class="sc-hours">평일 09:00–18:00 · 토 09:00–13:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:023757301">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            02-375-7301
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EC%84%B1%EC%82%B0%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%9B%94%EB%93%9C%EC%BB%B5%EB%A1%9C36%EA%B8%B8%2022" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EC%84%B1%EC%82%B0%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%9B%94%EB%93%9C%EC%BB%B5%EB%A1%9C36%EA%B8%B8%2022" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="seoul" data-bav="false" data-search="성수 서비스 센터 도이치 모터스 서울특별시 성동구 동일로 111">
+        <div class="sc-hd">
+          <h3>성수 서비스 센터</h3>
+          <span class="sc-badge">도이치 모터스</span>
+        </div>
+        <p class="sc-addr">서울특별시 성동구 동일로 111</p>
+        <p class="sc-hours">평일 08:30–18:00 · 토 휴무</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0221707100">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            02-2170-7100
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EC%84%B1%EC%88%98%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EB%8F%99%EC%9D%BC%EB%A1%9C%20111" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EC%84%B1%EC%88%98%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EB%8F%99%EC%9D%BC%EB%A1%9C%20111" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="seoul" data-bav="false" data-search="성수 서비스팩토리 도이치 모터스 서울특별시 성동구 성수이로22길 59">
+        <div class="sc-hd">
+          <h3>성수 서비스팩토리</h3>
+          <span class="sc-badge">도이치 모터스</span>
+        </div>
+        <p class="sc-addr">서울특별시 성동구 성수이로22길 59</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0221707100">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            02-2170-7100
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EC%84%B1%EC%88%98%20%EC%84%9C%EB%B9%84%EC%8A%A4%ED%8C%A9%ED%86%A0%EB%A6%AC%20%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%84%B1%EC%88%98%EC%9D%B4%EB%A1%9C22%EA%B8%B8%2059" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EC%84%B1%EC%88%98%20%EC%84%9C%EB%B9%84%EC%8A%A4%ED%8C%A9%ED%86%A0%EB%A6%AC%20%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%84%B1%EC%88%98%EC%9D%B4%EB%A1%9C22%EA%B8%B8%2059" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="seoul" data-bav="false" data-search="송파 서비스 센터 도이치 모터스 서울특별시 송파구 도곡로 444">
+        <div class="sc-hd">
+          <h3>송파 서비스 센터</h3>
+          <span class="sc-badge">도이치 모터스</span>
+        </div>
+        <p class="sc-addr">서울특별시 송파구 도곡로 444</p>
+        <p class="sc-hours">평일 08:30–18:00 · 토 09:00–16:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:024157601">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            02-415-7601
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EC%86%A1%ED%8C%8C%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EB%8F%84%EA%B3%A1%EB%A1%9C%20444" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EC%86%A1%ED%8C%8C%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EB%8F%84%EA%B3%A1%EB%A1%9C%20444" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="seoul" data-bav="false" data-search="양재 서비스 센터 도이치 모터스 서울특별시 서초구 논현로 7길 7">
+        <div class="sc-hd">
+          <h3>양재 서비스 센터</h3>
+          <span class="sc-badge">도이치 모터스</span>
+        </div>
+        <p class="sc-addr">서울특별시 서초구 논현로 7길 7</p>
+        <p class="sc-hours">평일 08:30–18:00 · 토 09:00–16:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:025757602">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            02-575-7602
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EC%96%91%EC%9E%AC%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EB%85%BC%ED%98%84%EB%A1%9C%207%EA%B8%B8%207" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EC%96%91%EC%9E%AC%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EB%85%BC%ED%98%84%EB%A1%9C%207%EA%B8%B8%207" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="chung" data-bav="false" data-search="강릉 서비스 센터 코오롱 모터스 강원특별자치도 강릉시 율곡로 3064">
+        <div class="sc-hd">
+          <h3>강릉 서비스 센터</h3>
+          <span class="sc-badge">코오롱 모터스</span>
+        </div>
+        <p class="sc-addr">강원특별자치도 강릉시 율곡로 3064</p>
+        <p class="sc-hours">평일 09:00–18:00 · 토 휴무</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0338007301">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            033-800-7301
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EA%B0%95%EB%A6%89%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B0%95%EC%9B%90%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%20%EA%B0%95%EB%A6%89%EC%8B%9C%20%EC%9C%A8%EA%B3%A1%EB%A1%9C%203064" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EA%B0%95%EB%A6%89%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B0%95%EC%9B%90%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%20%EA%B0%95%EB%A6%89%EC%8B%9C%20%EC%9C%A8%EA%B3%A1%EB%A1%9C%203064" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="chung" data-bav="false" data-search="관평 서비스 센터 코오롱 모터스 대전광역시 유성구 테크노중앙로 77-69">
+        <div class="sc-hd">
+          <h3>관평 서비스 센터</h3>
+          <span class="sc-badge">코오롱 모터스</span>
+        </div>
+        <p class="sc-addr">대전광역시 유성구 테크노중앙로 77-69</p>
+        <p class="sc-hours">평일 09:00–18:00 · 토 09:00–13:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0427217301">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            042-721-7301
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EA%B4%80%ED%8F%89%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EB%8C%80%EC%A0%84%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%9C%A0%EC%84%B1%EA%B5%AC%20%ED%85%8C%ED%81%AC%EB%85%B8%EC%A4%91%EC%95%99%EB%A1%9C%2077-69" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EA%B4%80%ED%8F%89%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EB%8C%80%EC%A0%84%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%9C%A0%EC%84%B1%EA%B5%AC%20%ED%85%8C%ED%81%AC%EB%85%B8%EC%A4%91%EC%95%99%EB%A1%9C%2077-69" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="chung" data-bav="false" data-search="대전 서비스 센터 코오롱 모터스 대전광역시 대덕구 신탄진로 315번길 20">
+        <div class="sc-hd">
+          <h3>대전 서비스 센터</h3>
+          <span class="sc-badge">코오롱 모터스</span>
+        </div>
+        <p class="sc-addr">대전광역시 대덕구 신탄진로 315번길 20</p>
+        <p class="sc-hours">평일 09:00–18:00 · 토 휴무</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0426337301">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            042-633-7301
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EB%8C%80%EC%A0%84%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EB%8C%80%EC%A0%84%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%8C%80%EB%8D%95%EA%B5%AC%20%EC%8B%A0%ED%83%84%EC%A7%84%EB%A1%9C%20315%EB%B2%88%EA%B8%B8%2020" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EB%8C%80%EC%A0%84%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EB%8C%80%EC%A0%84%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%8C%80%EB%8D%95%EA%B5%AC%20%EC%8B%A0%ED%83%84%EC%A7%84%EB%A1%9C%20315%EB%B2%88%EA%B8%B8%2020" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="chung" data-bav="false" data-search="대전 유성 서비스 센터 코오롱 모터스 대전광역시 유성구 원신흥남로12번길 38-6">
+        <div class="sc-hd">
+          <h3>대전 유성 서비스 센터</h3>
+          <span class="sc-badge">코오롱 모터스</span>
+        </div>
+        <p class="sc-addr">대전광역시 유성구 원신흥남로12번길 38-6</p>
+        <p class="sc-hours">평일 09:00–18:00 · 토 휴무</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0428267201">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            042-826-7201
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EB%8C%80%EC%A0%84%20%EC%9C%A0%EC%84%B1%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EB%8C%80%EC%A0%84%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%9C%A0%EC%84%B1%EA%B5%AC%20%EC%9B%90%EC%8B%A0%ED%9D%A5%EB%82%A8%EB%A1%9C12%EB%B2%88%EA%B8%B8%2038-6" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EB%8C%80%EC%A0%84%20%EC%9C%A0%EC%84%B1%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EB%8C%80%EC%A0%84%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%9C%A0%EC%84%B1%EA%B5%AC%20%EC%9B%90%EC%8B%A0%ED%9D%A5%EB%82%A8%EB%A1%9C12%EB%B2%88%EA%B8%B8%2038-6" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="chung" data-bav="false" data-search="서산 서비스 센터 내쇼날 모터스 충청남도 서산시 중앙로 323">
+        <div class="sc-hd">
+          <h3>서산 서비스 센터</h3>
+          <span class="sc-badge">내쇼날 모터스</span>
+        </div>
+        <p class="sc-addr">충청남도 서산시 중앙로 323</p>
+        <p class="sc-hours">평일 09:00–18:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0416647501">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            041-664-7501
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EC%84%9C%EC%82%B0%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%B6%A9%EC%B2%AD%EB%82%A8%EB%8F%84%20%EC%84%9C%EC%82%B0%EC%8B%9C%20%EC%A4%91%EC%95%99%EB%A1%9C%20323" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EC%84%9C%EC%82%B0%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%B6%A9%EC%B2%AD%EB%82%A8%EB%8F%84%20%EC%84%9C%EC%82%B0%EC%8B%9C%20%EC%A4%91%EC%95%99%EB%A1%9C%20323" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="chung" data-bav="false" data-search="세종 서비스 센터 삼천리 모터스 세종특별자치시 장군면 장기로 650">
+        <div class="sc-hd">
+          <h3>세종 서비스 센터</h3>
+          <span class="sc-badge">삼천리 모터스</span>
+        </div>
+        <p class="sc-addr">세종특별자치시 장군면 장기로 650</p>
+        <p class="sc-hours">평일 08:30–17:30 · 토 08:30–12:30</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0444103201">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            044-410-3201
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EC%84%B8%EC%A2%85%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%84%B8%EC%A2%85%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EC%8B%9C%20%EC%9E%A5%EA%B5%B0%EB%A9%B4%20%EC%9E%A5%EA%B8%B0%EB%A1%9C%20650" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EC%84%B8%EC%A2%85%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%84%B8%EC%A2%85%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EC%8B%9C%20%EC%9E%A5%EA%B5%B0%EB%A9%B4%20%EC%9E%A5%EA%B8%B0%EB%A1%9C%20650" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="chung" data-bav="false" data-search="원주 서비스 센터 도이치 모터스 강원도 원주시 북원로 2539">
+        <div class="sc-hd">
+          <h3>원주 서비스 센터</h3>
+          <span class="sc-badge">도이치 모터스</span>
+        </div>
+        <p class="sc-addr">강원도 원주시 북원로 2539</p>
+        <p class="sc-hours">평일 08:30–18:00 · 토 09:00–16:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0337347301">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            033-734-7301
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EC%9B%90%EC%A3%BC%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B0%95%EC%9B%90%EB%8F%84%20%EC%9B%90%EC%A3%BC%EC%8B%9C%20%EB%B6%81%EC%9B%90%EB%A1%9C%202539" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EC%9B%90%EC%A3%BC%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B0%95%EC%9B%90%EB%8F%84%20%EC%9B%90%EC%A3%BC%EC%8B%9C%20%EB%B6%81%EC%9B%90%EB%A1%9C%202539" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="chung" data-bav="false" data-search="천안 서비스 센터 삼천리 모터스 충청남도 천안시 서북구 천안대로 1265(신당동)">
+        <div class="sc-hd">
+          <h3>천안 서비스 센터</h3>
+          <span class="sc-badge">삼천리 모터스</span>
+        </div>
+        <p class="sc-addr">충청남도 천안시 서북구 천안대로 1265(신당동)</p>
+        <p class="sc-hours">평일 08:30–17:30 · 토 08:30–14:30</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0415727401">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            041-572-7401
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EC%B2%9C%EC%95%88%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%B6%A9%EC%B2%AD%EB%82%A8%EB%8F%84%20%EC%B2%9C%EC%95%88%EC%8B%9C%20%EC%84%9C%EB%B6%81%EA%B5%AC%20%EC%B2%9C%EC%95%88%EB%8C%80%EB%A1%9C%201265%28%EC%8B%A0%EB%8B%B9%EB%8F%99%29" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EC%B2%9C%EC%95%88%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%B6%A9%EC%B2%AD%EB%82%A8%EB%8F%84%20%EC%B2%9C%EC%95%88%EC%8B%9C%20%EC%84%9C%EB%B6%81%EA%B5%AC%20%EC%B2%9C%EC%95%88%EB%8C%80%EB%A1%9C%201265%28%EC%8B%A0%EB%8B%B9%EB%8F%99%29" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="chung" data-bav="false" data-search="청주 서비스 센터 삼천리 모터스 충청북도 청주시 흥덕구 가로수로 754번길 15">
+        <div class="sc-hd">
+          <h3>청주 서비스 센터</h3>
+          <span class="sc-badge">삼천리 모터스</span>
+        </div>
+        <p class="sc-addr">충청북도 청주시 흥덕구 가로수로 754번길 15</p>
+        <p class="sc-hours">평일 08:30–17:30 · 토 08:30–12:30</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0432367501">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            043-236-7501
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EC%B2%AD%EC%A3%BC%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%B6%A9%EC%B2%AD%EB%B6%81%EB%8F%84%20%EC%B2%AD%EC%A3%BC%EC%8B%9C%20%ED%9D%A5%EB%8D%95%EA%B5%AC%20%EA%B0%80%EB%A1%9C%EC%88%98%EB%A1%9C%20754%EB%B2%88%EA%B8%B8%2015" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EC%B2%AD%EC%A3%BC%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%B6%A9%EC%B2%AD%EB%B6%81%EB%8F%84%20%EC%B2%AD%EC%A3%BC%EC%8B%9C%20%ED%9D%A5%EB%8D%95%EA%B5%AC%20%EA%B0%80%EB%A1%9C%EC%88%98%EB%A1%9C%20754%EB%B2%88%EA%B8%B8%2015" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="chung" data-bav="false" data-search="춘천 서비스 센터 코오롱 모터스 강원특별자치도 춘천시 동면 춘천순환로 852">
+        <div class="sc-hd">
+          <h3>춘천 서비스 센터</h3>
+          <span class="sc-badge">코오롱 모터스</span>
+        </div>
+        <p class="sc-addr">강원특별자치도 춘천시 동면 춘천순환로 852</p>
+        <p class="sc-hours">평일 09:00–18:00 · 토 휴무</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0338307301">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            033-830-7301
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EC%B6%98%EC%B2%9C%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B0%95%EC%9B%90%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%20%EC%B6%98%EC%B2%9C%EC%8B%9C%20%EB%8F%99%EB%A9%B4%20%EC%B6%98%EC%B2%9C%EC%88%9C%ED%99%98%EB%A1%9C%20852" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EC%B6%98%EC%B2%9C%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B0%95%EC%9B%90%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%20%EC%B6%98%EC%B2%9C%EC%8B%9C%20%EB%8F%99%EB%A9%B4%20%EC%B6%98%EC%B2%9C%EC%88%9C%ED%99%98%EB%A1%9C%20852" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="yeongnam" data-bav="false" data-search="구미 서비스 센터 코오롱 모터스 경상북도 구미시 구미대로 198">
+        <div class="sc-hd">
+          <h3>구미 서비스 센터</h3>
+          <span class="sc-badge">코오롱 모터스</span>
+        </div>
+        <p class="sc-addr">경상북도 구미시 구미대로 198</p>
+        <p class="sc-hours">평일 09:00–18:00 · 토 휴무</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0544647301">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            054-464-7301
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EA%B5%AC%EB%AF%B8%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EC%83%81%EB%B6%81%EB%8F%84%20%EA%B5%AC%EB%AF%B8%EC%8B%9C%20%EA%B5%AC%EB%AF%B8%EB%8C%80%EB%A1%9C%20198" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EA%B5%AC%EB%AF%B8%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EC%83%81%EB%B6%81%EB%8F%84%20%EA%B5%AC%EB%AF%B8%EC%8B%9C%20%EA%B5%AC%EB%AF%B8%EB%8C%80%EB%A1%9C%20198" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="yeongnam" data-bav="false" data-search="김해 서비스 센터 코오롱 모터스 경상남도 김해시 김해대로2324번길 40-31">
+        <div class="sc-hd">
+          <h3>김해 서비스 센터</h3>
+          <span class="sc-badge">코오롱 모터스</span>
+        </div>
+        <p class="sc-addr">경상남도 김해시 김해대로2324번길 40-31</p>
+        <p class="sc-hours">평일 09:00–18:00 · 토 휴무</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0553227301">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            055-322-7301
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EA%B9%80%ED%95%B4%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EC%83%81%EB%82%A8%EB%8F%84%20%EA%B9%80%ED%95%B4%EC%8B%9C%20%EA%B9%80%ED%95%B4%EB%8C%80%EB%A1%9C2324%EB%B2%88%EA%B8%B8%2040-31" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EA%B9%80%ED%95%B4%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EC%83%81%EB%82%A8%EB%8F%84%20%EA%B9%80%ED%95%B4%EC%8B%9C%20%EA%B9%80%ED%95%B4%EB%8C%80%EB%A1%9C2324%EB%B2%88%EA%B8%B8%2040-31" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="yeongnam" data-bav="false" data-search="대구 서비스 센터 코오롱 모터스 대구광역시 동구 안심로55길 39">
+        <div class="sc-hd">
+          <h3>대구 서비스 센터</h3>
+          <span class="sc-badge">코오롱 모터스</span>
+        </div>
+        <p class="sc-addr">대구광역시 동구 안심로55길 39</p>
+        <p class="sc-hours">평일 09:00–18:00 · 토 09:00–13:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0535597301">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            053-559-7301
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%8F%99%EA%B5%AC%20%EC%95%88%EC%8B%AC%EB%A1%9C55%EA%B8%B8%2039" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EB%8C%80%EA%B5%AC%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%8F%99%EA%B5%AC%20%EC%95%88%EC%8B%AC%EB%A1%9C55%EA%B8%B8%2039" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="yeongnam" data-bav="false" data-search="대구 수성 패스트레인 서비스 센터 코오롱 모터스 대구광역시 수성구 청수로 50">
+        <div class="sc-hd">
+          <h3>대구 수성 패스트레인 서비스 센터</h3>
+          <span class="sc-badge">코오롱 모터스</span>
+        </div>
+        <p class="sc-addr">대구광역시 수성구 청수로 50</p>
+        <p class="sc-hours">평일 09:00–18:00 · 토 09:00–13:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0537687301">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            053-768-7301
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EB%8C%80%EA%B5%AC%20%EC%88%98%EC%84%B1%20%ED%8C%A8%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B8%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%88%98%EC%84%B1%EA%B5%AC%20%EC%B2%AD%EC%88%98%EB%A1%9C%2050" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EB%8C%80%EA%B5%AC%20%EC%88%98%EC%84%B1%20%ED%8C%A8%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B8%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%88%98%EC%84%B1%EA%B5%AC%20%EC%B2%AD%EC%88%98%EB%A1%9C%2050" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="yeongnam" data-bav="false" data-search="부산 광안리 서비스 센터 코오롱 모터스 부산광역시 수영구 광남로 135">
+        <div class="sc-hd">
+          <h3>부산 광안리 서비스 센터</h3>
+          <span class="sc-badge">코오롱 모터스</span>
+        </div>
+        <p class="sc-addr">부산광역시 수영구 광남로 135</p>
+        <p class="sc-hours">평일 09:00–18:00 · 토 09:00–13:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0513277301">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            051-327-7301
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%20%EA%B4%91%EC%95%88%EB%A6%AC%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%88%98%EC%98%81%EA%B5%AC%20%EA%B4%91%EB%82%A8%EB%A1%9C%20135" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EB%B6%80%EC%82%B0%20%EA%B4%91%EC%95%88%EB%A6%AC%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%88%98%EC%98%81%EA%B5%AC%20%EA%B4%91%EB%82%A8%EB%A1%9C%20135" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="yeongnam" data-bav="false" data-search="부산 금정 서비스 센터 동성 모터스 부산광역시 금정구 중앙대로 1603">
+        <div class="sc-hd">
+          <h3>부산 금정 서비스 센터</h3>
+          <span class="sc-badge">동성 모터스</span>
+        </div>
+        <p class="sc-addr">부산광역시 금정구 중앙대로 1603</p>
+        <p class="sc-hours">평일 09:00–18:00 · 토 09:00–15:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0517127303">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            051-712-7303
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%20%EA%B8%88%EC%A0%95%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EA%B8%88%EC%A0%95%EA%B5%AC%20%EC%A4%91%EC%95%99%EB%8C%80%EB%A1%9C%201603" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EB%B6%80%EC%82%B0%20%EA%B8%88%EC%A0%95%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EA%B8%88%EC%A0%95%EA%B5%AC%20%EC%A4%91%EC%95%99%EB%8C%80%EB%A1%9C%201603" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="yeongnam" data-bav="false" data-search="부산 롯데 패스트레인 서비스 센터 동성 모터스 부산광역시 부산진구 신천대로 241 부산 롯데마트 6f">
+        <div class="sc-hd">
+          <h3>부산 롯데 패스트레인 서비스 센터</h3>
+          <span class="sc-badge">동성 모터스</span>
+        </div>
+        <p class="sc-addr">부산광역시 부산진구 신천대로 241 부산 롯데마트 6F</p>
+        <p class="sc-hours">평일 10:00–19:00 · 토 10:00–15:00 / 10:00–19:00 (주차별)</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0517921810">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            051-792-1810
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%20%EB%A1%AF%EB%8D%B0%20%ED%8C%A8%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B8%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC%20%EC%8B%A0%EC%B2%9C%EB%8C%80%EB%A1%9C%20241%20%EB%B6%80%EC%82%B0%20%EB%A1%AF%EB%8D%B0%EB%A7%88%ED%8A%B8%206F" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EB%B6%80%EC%82%B0%20%EB%A1%AF%EB%8D%B0%20%ED%8C%A8%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B8%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC%20%EC%8B%A0%EC%B2%9C%EB%8C%80%EB%A1%9C%20241%20%EB%B6%80%EC%82%B0%20%EB%A1%AF%EB%8D%B0%EB%A7%88%ED%8A%B8%206F" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="yeongnam" data-bav="false" data-search="부산 사상 서비스 센터 동성 모터스 부산광역시 사상구 가야대로 163">
+        <div class="sc-hd">
+          <h3>부산 사상 서비스 센터</h3>
+          <span class="sc-badge">동성 모터스</span>
+        </div>
+        <p class="sc-addr">부산광역시 사상구 가야대로 163</p>
+        <p class="sc-hours">평일 09:00–18:00 · 토 09:00–15:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0517127309">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            051-712-7309
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%20%EC%82%AC%EC%83%81%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%82%AC%EC%83%81%EA%B5%AC%20%EA%B0%80%EC%95%BC%EB%8C%80%EB%A1%9C%20163" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EB%B6%80%EC%82%B0%20%EC%82%AC%EC%83%81%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%82%AC%EC%83%81%EA%B5%AC%20%EA%B0%80%EC%95%BC%EB%8C%80%EB%A1%9C%20163" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="yeongnam" data-bav="false" data-search="부산 서면 서비스 센터 동성 모터스 부산광역시 부산진구 동성로 135">
+        <div class="sc-hd">
+          <h3>부산 서면 서비스 센터</h3>
+          <span class="sc-badge">동성 모터스</span>
+        </div>
+        <p class="sc-addr">부산광역시 부산진구 동성로 135</p>
+        <p class="sc-hours">평일 10:00–19:00 · 토 10:00–15:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0518197301">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            051-819-7301
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%20%EC%84%9C%EB%A9%B4%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC%20%EB%8F%99%EC%84%B1%EB%A1%9C%20135" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EB%B6%80%EC%82%B0%20%EC%84%9C%EB%A9%B4%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%B6%80%EC%82%B0%EC%A7%84%EA%B5%AC%20%EB%8F%99%EC%84%B1%EB%A1%9C%20135" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="yeongnam" data-bav="false" data-search="부산 해운대 서비스 센터 동성 모터스 부산광역시 해운대구 해운대해변로 299">
+        <div class="sc-hd">
+          <h3>부산 해운대 서비스 센터</h3>
+          <span class="sc-badge">동성 모터스</span>
+        </div>
+        <p class="sc-addr">부산광역시 해운대구 해운대해변로 299</p>
+        <p class="sc-hours">평일 10:00–19:00 · 토 10:00–15:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0517317303">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            051-731-7303
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%20%ED%95%B4%EC%9A%B4%EB%8C%80%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC%20%ED%95%B4%EC%9A%B4%EB%8C%80%ED%95%B4%EB%B3%80%EB%A1%9C%20299" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EB%B6%80%EC%82%B0%20%ED%95%B4%EC%9A%B4%EB%8C%80%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC%20%ED%95%B4%EC%9A%B4%EB%8C%80%ED%95%B4%EB%B3%80%EB%A1%9C%20299" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="yeongnam" data-bav="false" data-search="서대구 중앙 서비스 센터 한독 모터스 대구광역시 서구 와룡로 425">
+        <div class="sc-hd">
+          <h3>서대구 중앙 서비스 센터</h3>
+          <span class="sc-badge">한독 모터스</span>
+        </div>
+        <p class="sc-addr">대구광역시 서구 와룡로 425</p>
+        <p class="sc-hours">평일 08:00–18:00 · 토 09:00–16:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0536557301">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            053-655-7301
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EC%84%9C%EB%8C%80%EA%B5%AC%20%EC%A4%91%EC%95%99%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%84%9C%EA%B5%AC%20%EC%99%80%EB%A3%A1%EB%A1%9C%20425" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EC%84%9C%EB%8C%80%EA%B5%AC%20%EC%A4%91%EC%95%99%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%84%9C%EA%B5%AC%20%EC%99%80%EB%A3%A1%EB%A1%9C%20425" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="yeongnam" data-bav="false" data-search="서대구 패스트레인 서비스 센터 한독 모터스 대구광역시 서구 달구벌대로 1841">
+        <div class="sc-hd">
+          <h3>서대구 패스트레인 서비스 센터</h3>
+          <span class="sc-badge">한독 모터스</span>
+        </div>
+        <p class="sc-addr">대구광역시 서구 달구벌대로 1841</p>
+        <p class="sc-hours">평일 09:00–18:00 · 토 휴무</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0536537301">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            053-653-7301
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EC%84%9C%EB%8C%80%EA%B5%AC%20%ED%8C%A8%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B8%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%84%9C%EA%B5%AC%20%EB%8B%AC%EA%B5%AC%EB%B2%8C%EB%8C%80%EB%A1%9C%201841" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EC%84%9C%EB%8C%80%EA%B5%AC%20%ED%8C%A8%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B8%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%84%9C%EA%B5%AC%20%EB%8B%AC%EA%B5%AC%EB%B2%8C%EB%8C%80%EB%A1%9C%201841" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="yeongnam" data-bav="false" data-search="울산 서비스 센터 동성 모터스 울산광역시 남구 돋질로 147">
+        <div class="sc-hd">
+          <h3>울산 서비스 센터</h3>
+          <span class="sc-badge">동성 모터스</span>
+        </div>
+        <p class="sc-addr">울산광역시 남구 돋질로 147</p>
+        <p class="sc-hours">평일 10:00–19:00 · 토 10:00–15:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0522687306">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            052-268-7306
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EC%9A%B8%EC%82%B0%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EB%8F%8B%EC%A7%88%EB%A1%9C%20147" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EC%9A%B8%EC%82%B0%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EB%8F%8B%EC%A7%88%EB%A1%9C%20147" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="yeongnam" data-bav="false" data-search="울산 진장 롯데 패스트레인 동성 모터스 울산 북구 진장유통로 64 롯데마트 진장점 3층">
+        <div class="sc-hd">
+          <h3>울산 진장 롯데 패스트레인</h3>
+          <span class="sc-badge">동성 모터스</span>
+        </div>
+        <p class="sc-addr">울산 북구 진장유통로 64 롯데마트 진장점 3층</p>
+        <p class="sc-hours">평일 10:00–19:00 · 토 10:00–15:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0527028361">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            052-702-8361
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EC%9A%B8%EC%82%B0%20%EC%A7%84%EC%9E%A5%20%EB%A1%AF%EB%8D%B0%20%ED%8C%A8%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B8%20%EC%9A%B8%EC%82%B0%20%EB%B6%81%EA%B5%AC%20%EC%A7%84%EC%9E%A5%EC%9C%A0%ED%86%B5%EB%A1%9C%2064%20%EB%A1%AF%EB%8D%B0%EB%A7%88%ED%8A%B8%20%EC%A7%84%EC%9E%A5%EC%A0%90%203%EC%B8%B5" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EC%9A%B8%EC%82%B0%20%EC%A7%84%EC%9E%A5%20%EB%A1%AF%EB%8D%B0%20%ED%8C%A8%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B8%20%EC%9A%B8%EC%82%B0%20%EB%B6%81%EA%B5%AC%20%EC%A7%84%EC%9E%A5%EC%9C%A0%ED%86%B5%EB%A1%9C%2064%20%EB%A1%AF%EB%8D%B0%EB%A7%88%ED%8A%B8%20%EC%A7%84%EC%9E%A5%EC%A0%90%203%EC%B8%B5" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="yeongnam" data-bav="false" data-search="진주 서비스 센터 동성 모터스 경남 진주시 내동면 내동로123">
+        <div class="sc-hd">
+          <h3>진주 서비스 센터</h3>
+          <span class="sc-badge">동성 모터스</span>
+        </div>
+        <p class="sc-addr">경남 진주시 내동면 내동로123</p>
+        <p class="sc-hours">평일 10:00–19:00 · 토 10:00–15:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0557447301">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            055-744-7301
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EC%A7%84%EC%A3%BC%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EB%82%A8%20%EC%A7%84%EC%A3%BC%EC%8B%9C%20%EB%82%B4%EB%8F%99%EB%A9%B4%20%EB%82%B4%EB%8F%99%EB%A1%9C123" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EC%A7%84%EC%A3%BC%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EB%82%A8%20%EC%A7%84%EC%A3%BC%EC%8B%9C%20%EB%82%B4%EB%8F%99%EB%A9%B4%20%EB%82%B4%EB%8F%99%EB%A1%9C123" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="yeongnam" data-bav="false" data-search="창원 서비스 센터 동성 모터스 경상남도 창원시 마산회원구 봉양로 163">
+        <div class="sc-hd">
+          <h3>창원 서비스 센터</h3>
+          <span class="sc-badge">동성 모터스</span>
+        </div>
+        <p class="sc-addr">경상남도 창원시 마산회원구 봉양로 163</p>
+        <p class="sc-hours">평일 10:00–19:00 · 토 10:00–15:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0552567301">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            055-256-7301
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EC%B0%BD%EC%9B%90%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EC%83%81%EB%82%A8%EB%8F%84%20%EC%B0%BD%EC%9B%90%EC%8B%9C%20%EB%A7%88%EC%82%B0%ED%9A%8C%EC%9B%90%EA%B5%AC%20%EB%B4%89%EC%96%91%EB%A1%9C%20163" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EC%B0%BD%EC%9B%90%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EC%83%81%EB%82%A8%EB%8F%84%20%EC%B0%BD%EC%9B%90%EC%8B%9C%20%EB%A7%88%EC%82%B0%ED%9A%8C%EC%9B%90%EA%B5%AC%20%EB%B4%89%EC%96%91%EB%A1%9C%20163" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="yeongnam" data-bav="false" data-search="포항 서비스 센터 동성 모터스 경상북도 포항시 북구 새천년대로 569">
+        <div class="sc-hd">
+          <h3>포항 서비스 센터</h3>
+          <span class="sc-badge">동성 모터스</span>
+        </div>
+        <p class="sc-addr">경상북도 포항시 북구 새천년대로 569</p>
+        <p class="sc-hours">평일 10:00–19:00 · 토 10:00–15:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0542727306">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            054-272-7306
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%ED%8F%AC%ED%95%AD%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EC%83%81%EB%B6%81%EB%8F%84%20%ED%8F%AC%ED%95%AD%EC%8B%9C%20%EB%B6%81%EA%B5%AC%20%EC%83%88%EC%B2%9C%EB%85%84%EB%8C%80%EB%A1%9C%20569" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%ED%8F%AC%ED%95%AD%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B2%BD%EC%83%81%EB%B6%81%EB%8F%84%20%ED%8F%AC%ED%95%AD%EC%8B%9C%20%EB%B6%81%EA%B5%AC%20%EC%83%88%EC%B2%9C%EB%85%84%EB%8C%80%EB%A1%9C%20569" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="honam" data-bav="false" data-search="광주 광천 패스트레인 서비스 센터 코오롱 모터스 광주광역시 서구 농성동 460-17">
+        <div class="sc-hd">
+          <h3>광주 광천 패스트레인 서비스 센터</h3>
+          <span class="sc-badge">코오롱 모터스</span>
+        </div>
+        <p class="sc-addr">광주광역시 서구 농성동 460-17</p>
+        <p class="sc-hours">평일 09:00–18:00 · 토 휴무</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0623677301">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            062-367-7301
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EA%B4%91%EC%B2%9C%20%ED%8C%A8%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B8%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B4%91%EC%A3%BC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%84%9C%EA%B5%AC%20%EB%86%8D%EC%84%B1%EB%8F%99%20460-17" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EA%B4%91%EC%A3%BC%20%EA%B4%91%EC%B2%9C%20%ED%8C%A8%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B8%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B4%91%EC%A3%BC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%84%9C%EA%B5%AC%20%EB%86%8D%EC%84%B1%EB%8F%99%20460-17" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="honam" data-bav="false" data-search="광주 상무 패스트레인 서비스 센터 한독 모터스 광주광역시 서구 상무대로 855">
+        <div class="sc-hd">
+          <h3>광주 상무 패스트레인 서비스 센터</h3>
+          <span class="sc-badge">한독 모터스</span>
+        </div>
+        <p class="sc-addr">광주광역시 서구 상무대로 855</p>
+        <p class="sc-hours">평일 09:00–18:00 · 토 휴무</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0623847301">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            062-384-7301
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%83%81%EB%AC%B4%20%ED%8C%A8%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B8%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B4%91%EC%A3%BC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%84%9C%EA%B5%AC%20%EC%83%81%EB%AC%B4%EB%8C%80%EB%A1%9C%20855" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EA%B4%91%EC%A3%BC%20%EC%83%81%EB%AC%B4%20%ED%8C%A8%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B8%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B4%91%EC%A3%BC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EC%84%9C%EA%B5%AC%20%EC%83%81%EB%AC%B4%EB%8C%80%EB%A1%9C%20855" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="honam" data-bav="false" data-search="광주 서비스 센터 코오롱 모터스 광주광역시 남구 송암로24번길 55">
+        <div class="sc-hd">
+          <h3>광주 서비스 센터</h3>
+          <span class="sc-badge">코오롱 모터스</span>
+        </div>
+        <p class="sc-addr">광주광역시 남구 송암로24번길 55</p>
+        <p class="sc-hours">평일 09:00–18:00 · 토 09:00–13:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0626757301">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            062-675-7301
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B4%91%EC%A3%BC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EC%86%A1%EC%95%94%EB%A1%9C24%EB%B2%88%EA%B8%B8%2055" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EA%B4%91%EC%A3%BC%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B4%91%EC%A3%BC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EB%82%A8%EA%B5%AC%20%EC%86%A1%EC%95%94%EB%A1%9C24%EB%B2%88%EA%B8%B8%2055" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="honam" data-bav="false" data-search="광주 평동 서비스 센터 한독 모터스 광주광역시 광산구 평동산단로 170-19">
+        <div class="sc-hd">
+          <h3>광주 평동 서비스 센터</h3>
+          <span class="sc-badge">한독 모터스</span>
+        </div>
+        <p class="sc-addr">광주광역시 광산구 평동산단로 170-19</p>
+        <p class="sc-hours">평일 08:00–18:00 · 토 09:00–16:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0623837301">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            062-383-7301
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EA%B4%91%EC%A3%BC%20%ED%8F%89%EB%8F%99%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B4%91%EC%A3%BC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EA%B4%91%EC%82%B0%EA%B5%AC%20%ED%8F%89%EB%8F%99%EC%82%B0%EB%8B%A8%EB%A1%9C%20170-19" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EA%B4%91%EC%A3%BC%20%ED%8F%89%EB%8F%99%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EA%B4%91%EC%A3%BC%EA%B4%91%EC%97%AD%EC%8B%9C%20%EA%B4%91%EC%82%B0%EA%B5%AC%20%ED%8F%89%EB%8F%99%EC%82%B0%EB%8B%A8%EB%A1%9C%20170-19" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="honam" data-bav="false" data-search="군산 서비스 센터 내쇼날 모터스 전라북도 군산시 번영로 62">
+        <div class="sc-hd">
+          <h3>군산 서비스 센터</h3>
+          <span class="sc-badge">내쇼날 모터스</span>
+        </div>
+        <p class="sc-addr">전라북도 군산시 번영로 62</p>
+        <p class="sc-hours">평일 09:00–18:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0634517501">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            063-451-7501
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EA%B5%B0%EC%82%B0%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%A0%84%EB%9D%BC%EB%B6%81%EB%8F%84%20%EA%B5%B0%EC%82%B0%EC%8B%9C%20%EB%B2%88%EC%98%81%EB%A1%9C%2062" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EA%B5%B0%EC%82%B0%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%A0%84%EB%9D%BC%EB%B6%81%EB%8F%84%20%EA%B5%B0%EC%82%B0%EC%8B%9C%20%EB%B2%88%EC%98%81%EB%A1%9C%2062" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="honam" data-bav="false" data-search="목포 서비스 센터 내쇼날 모터스 전라남도 목포시 대양로 101">
+        <div class="sc-hd">
+          <h3>목포 서비스 센터</h3>
+          <span class="sc-badge">내쇼날 모터스</span>
+        </div>
+        <p class="sc-addr">전라남도 목포시 대양로 101</p>
+        <p class="sc-hours">평일 09:00–18:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0612877501">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            061-287-7501
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EB%AA%A9%ED%8F%AC%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%A0%84%EB%9D%BC%EB%82%A8%EB%8F%84%20%EB%AA%A9%ED%8F%AC%EC%8B%9C%20%EB%8C%80%EC%96%91%EB%A1%9C%20101" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EB%AA%A9%ED%8F%AC%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%A0%84%EB%9D%BC%EB%82%A8%EB%8F%84%20%EB%AA%A9%ED%8F%AC%EC%8B%9C%20%EB%8C%80%EC%96%91%EB%A1%9C%20101" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="honam" data-bav="false" data-search="순천 서비스 센터 코오롱 모터스 전라남도 순천시 서면 백강로 609">
+        <div class="sc-hd">
+          <h3>순천 서비스 센터</h3>
+          <span class="sc-badge">코오롱 모터스</span>
+        </div>
+        <p class="sc-addr">전라남도 순천시 서면 백강로 609</p>
+        <p class="sc-hours">평일 09:00–18:00 · 토 휴무</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0617457301">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            061-745-7301
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EC%88%9C%EC%B2%9C%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%A0%84%EB%9D%BC%EB%82%A8%EB%8F%84%20%EC%88%9C%EC%B2%9C%EC%8B%9C%20%EC%84%9C%EB%A9%B4%20%EB%B0%B1%EA%B0%95%EB%A1%9C%20609" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EC%88%9C%EC%B2%9C%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%A0%84%EB%9D%BC%EB%82%A8%EB%8F%84%20%EC%88%9C%EC%B2%9C%EC%8B%9C%20%EC%84%9C%EB%A9%B4%20%EB%B0%B1%EA%B0%95%EB%A1%9C%20609" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="honam" data-bav="false" data-search="전주 서비스 센터 내쇼날 모터스 전북 전주시 덕진구 신복로 180">
+        <div class="sc-hd">
+          <h3>전주 서비스 센터</h3>
+          <span class="sc-badge">내쇼날 모터스</span>
+        </div>
+        <p class="sc-addr">전북 전주시 덕진구 신복로 180</p>
+        <p class="sc-hours">평일 08:30–17:30 · 토 08:30–15:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0632110505">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            063-211-0505
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EC%A0%84%EC%A3%BC%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%A0%84%EB%B6%81%20%EC%A0%84%EC%A3%BC%EC%8B%9C%20%EB%8D%95%EC%A7%84%EA%B5%AC%20%EC%8B%A0%EB%B3%B5%EB%A1%9C%20180" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EC%A0%84%EC%A3%BC%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%A0%84%EB%B6%81%20%EC%A0%84%EC%A3%BC%EC%8B%9C%20%EB%8D%95%EC%A7%84%EA%B5%AC%20%EC%8B%A0%EB%B3%B5%EB%A1%9C%20180" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      <article class="sc-card" data-region="honam" data-bav="false" data-search="제주 서비스 센터 도이치 모터스 제주특별자치도 제주시 동화로 66-2">
+        <div class="sc-hd">
+          <h3>제주 서비스 센터</h3>
+          <span class="sc-badge">도이치 모터스</span>
+        </div>
+        <p class="sc-addr">제주특별자치도 제주시 동화로 66-2</p>
+        <p class="sc-hours">평일 08:30–18:00 · 토 09:00–16:00</p>
+        <div class="sc-acts">
+          <a class="sc-btn sc-btn--tel" href="tel:0647577601">
+            <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+            064-757-7601
+          </a>
+          <a class="sc-btn" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%A0%9C%EC%A3%BC%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%20%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EB%8F%99%ED%99%94%EB%A1%9C%2066-2" target="_blank" rel="noopener">네이버지도</a>
+          <a class="sc-btn" href="https://map.kakao.com/?q=%EC%A0%9C%EC%A3%BC%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%84%BC%ED%84%B0%20%EC%A0%9C%EC%A3%BC%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%20%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EB%8F%99%ED%99%94%EB%A1%9C%2066-2" target="_blank" rel="noopener">카카오맵</a>
+        </div>
+      </article>
+      </div>
+      <p class="sc-empty" id="scEmpty" hidden>검색 결과가 없습니다. 지역명이나 센터 이름 일부만 넣어 다시 찾아보세요.</p>
+
+      <div class="w-cta">
+        <div>
+          <h3>가까운 센터를 못 찾으셨다면</h3>
+          <p>차종과 증상만 알려주시면 예약 가능한 센터와 가장 빠른 시간을 제가 확인해 드립니다. 보증·BSI 정비는 공식 센터 어디서나 가능합니다.</p>
+        </div>
+        <div class="w-cta-btns">
+          <a class="btn btn--dark" href="tel:01092690714">전화 상담</a>
+          <a class="btn btn--kakao" href="https://open.kakao.com/o/sHtSsUZi" target="_blank" rel="noopener">카카오톡 상담</a>
+        </div>
+      </div>
+      <p class="sc-note">기준 2026년 12월 · BMW 코리아 공식 홈페이지(BMW 공식 딜러 위치 &gt; 서비스 센터)와 바바리안모터스 공식 홈페이지에 안내된 센터만 담았습니다. 영업시간·운영 여부는 지점 사정에 따라 달라질 수 있으니 방문 전에 전화로 확인하시는 게 좋습니다. 지도는 각 지도 서비스의 검색 결과로 연결됩니다.</p>
+    </div>
+  </section>
+
   <footer>
     <div class="wrap">
       <div class="ft">
@@ -1773,6 +3146,42 @@ document.getElementById('shareBtn').addEventListener('click', async ()=>{
 });
 shareModal.addEventListener('click', e=>{ if(e.target.closest('[data-share-close]')) closeShareFallback(); });
 document.addEventListener('keydown', e=>{ if(e.key === 'Escape' && shareModal.classList.contains('open')) closeShareFallback(); });
+
+/* service centers */
+(function(){
+  const grid = document.getElementById('scGrid');
+  if(!grid) return;
+  const cards = [...grid.querySelectorAll('.sc-card')];
+  const tabs = [...document.querySelectorAll('.sc-tabs .chip')];
+  const input = document.getElementById('scSearch');
+  const countEl = document.getElementById('scCount');
+  const emptyEl = document.getElementById('scEmpty');
+  let region = 'ic';
+  function apply(){
+    const raw = (input.value || '').trim();
+    const term = raw.replace(/\s+/g, ' ').toLowerCase();
+    let n = 0;
+    cards.forEach(c=>{
+      const on = term ? c.dataset.search.indexOf(term) !== -1
+                      : (region === 'all' || c.dataset.region === region);
+      c.classList.toggle('hide', !on);
+      if(on) n++;
+    });
+    countEl.textContent = n + '곳 표시 중' + (term ? ' · "' + raw + '"' : '');
+    emptyEl.hidden = n !== 0;
+  }
+  tabs.forEach(t=>{
+    t.addEventListener('click', ()=>{
+      region = t.dataset.region;
+      tabs.forEach(o=>o.setAttribute('aria-pressed', String(o === t)));
+      if(input.value) input.value = '';
+      apply();
+    });
+  });
+  input.addEventListener('input', apply);
+  input.addEventListener('search', apply);
+  apply();
+})();
 </script>
 </body>
 </html>
