@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>390 preview</title>
+<style>
+  body{margin:0;background:#dfe1e4;font-family:system-ui,sans-serif;display:flex;gap:18px;padding:18px;align-items:flex-start}
+  figure{margin:0}
+  figcaption{font-size:12px;color:#333;padding:4px 2px 6px;font-weight:600}
+  iframe{border:1px solid #9aa0a6;background:#fff;display:block}
+</style>
+</head>
+<body>
+<figure><figcaption>390px</figcaption><iframe id="f390" width="390" height="844"></iframe></figure>
+<figure><figcaption>360px</figcaption><iframe id="f360" width="360" height="780"></iframe></figure>
+<script>
+  var t = Date.now();
+  document.getElementById('f390').src = './index.html?v=' + t;
+  document.getElementById('f360').src = './index.html?v=' + t;
+</script>
+</body>
+</html>
