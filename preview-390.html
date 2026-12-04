@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>390 preview</title>
+<style>html,body{margin:0;background:#222}iframe{width:390px;height:844px;border:0;display:block;margin:0 auto;background:#fff}</style>
+</head><body><iframe id="f" src="index.html"></iframe>
+<script>
+document.getElementById('f').addEventListener('load', function(){
+  var w = this.contentWindow, d = this.contentDocument;
+  var q = new URLSearchParams(location.search);
+  var fil = q.get('filter');
+  if (fil) { var chip = d.querySelector('.chip[data-filter="' + fil + '"]'); if (chip) chip.click(); }
+  var mid = q.get('model');
+  if (mid) {
+    var card = d.querySelector('.card[data-id="' + mid + '"]');
+    if (card) card.click();
+    setTimeout(function(){
+      var sheet = d.querySelector('.sheet');
+      if (sheet) sheet.scrollTop = parseInt(q.get('my') || '0', 10);
+    }, 400);
+    return;
+  }
+  var target = d.querySelector(q.get('anchor') || '#lineup');
+  var y = parseInt(q.get('y') || '0', 10);
+  w.scrollTo(0, (target ? target.offsetTop - 56 : 0) + y);
+});
+</script>
+</body></html>
