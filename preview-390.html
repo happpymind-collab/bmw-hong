@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>390px 미리보기 (임시)</title>
+<style>
+  html,body{margin:0;background:#E9EAEC;font:12px/1.4 Pretendard,sans-serif;color:#333}
+  .row{display:flex;gap:14px;padding:10px}
+  figure{margin:0}
+  figcaption{padding:3px 2px;font-weight:700}
+  iframe{width:390px;height:820px;border:1px solid #B9BDC3;background:#fff;display:block}
+</style>
+</head>
+<body>
+<div class="row">
+  <figure><figcaption>1 · 390px 프로필</figcaption><iframe src="./index.html" id="fr1" title="프로필"></iframe></figure>
+  <figure><figcaption>2 · 보증 배너</figcaption><iframe src="./index.html" id="fr2" title="배너"></iframe></figure>
+  <figure><figcaption>3 · 보증 섹션</figcaption><iframe src="./index.html#warranty" title="보증 섹션"></iframe></figure>
+</div>
+<script>
+  const f1 = document.getElementById('fr1');
+  f1.addEventListener('load', () => {
+    const el = f1.contentDocument.querySelector('.intro');
+    if (el) f1.contentWindow.scrollTo(0, el.getBoundingClientRect().top + f1.contentWindow.scrollY - 140);
+  });
+  const f2 = document.getElementById('fr2');
+  f2.addEventListener('load', () => {
+    const el = f2.contentDocument.querySelector('.w-band');
+    if (el) f2.contentWindow.scrollTo(0, el.getBoundingClientRect().top + f2.contentWindow.scrollY - 260);
+  });
+</script>
+</body>
+</html>
