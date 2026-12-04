@@ -77,12 +77,15 @@
   .hd-tel{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:8px 14px;border:1px solid var(--line);border-radius:999px;white-space:nowrap}
   .hd-tel:hover{border-color:var(--ink)}
   .hd-cta{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:9px 16px;border-radius:999px;background:var(--ink);color:#fff;white-space:nowrap}
+  .hd-link{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:8px 13px;border:1px solid var(--line);border-radius:999px;color:var(--ink-2);white-space:nowrap}
+  .hd-link:hover{border-color:var(--ink);color:var(--ink)}
   @media (max-width:640px){
     .hd{height:56px;gap:10px}
     .brand span{display:none}
     .hd-tel span{display:none}
     .hd-tel{padding:8px 10px}
     .hd-cta{padding:9px 13px;font-size:12.5px}
+    .hd-link{padding:7px 10px;font-size:11.5px}
   }
 
   /* ── layout ───────────────────────────── */
@@ -241,6 +244,45 @@
   .svc h3{font-size:16px;font-weight:700;margin-top:8px;letter-spacing:-.02em;line-height:1.4}
   .svc p{font-size:12.8px;color:var(--gray);margin-top:8px;line-height:1.72}
 
+  /* ── warranty ─────────────────────────── */
+  .warranty{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(34px,4.6vw,58px) 0 clamp(28px,3.6vw,44px);scroll-margin-top:70px}
+  .w-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:24px}
+  .w-head h2{font-size:clamp(24px,3.2vw,32px);font-weight:700;letter-spacing:-.035em;margin-top:8px;line-height:1.2}
+  .w-head p{font-size:12.8px;color:var(--gray);max-width:58ch;margin-top:9px;line-height:1.72}
+  .w-jump{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;font-size:12.5px;font-weight:600;border:1px solid var(--line);background:#fff;border-radius:var(--radius);white-space:nowrap}
+  .w-jump:hover{border-color:var(--ink)}
+  .w-jump svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  .w-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.3vw,16px)}
+  @media (max-width:1080px){ .w-grid{grid-template-columns:1fr 1fr} }
+  @media (max-width:600px){ .w-grid{grid-template-columns:1fr} }
+
+  .w-card{background:#fff;border:1px solid var(--line);border-top:3px solid var(--line-2);padding:18px 16px 16px;display:flex;flex-direction:column}
+  .w-card.key{border-top-color:var(--ink)}
+  .w-card.dealer{border-top-color:var(--m-navy)}
+  .w-tag{display:inline-block;align-self:flex-start;font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--gray);background:var(--soft-2);padding:4px 8px}
+  .w-tag.paid{background:rgba(28,105,212,.1);color:var(--blue-dk)}
+  .w-tag.own{background:rgba(0,30,80,.08);color:var(--m-navy)}
+  .w-card h3{font-size:15.5px;font-weight:700;letter-spacing:-.025em;margin-top:12px;line-height:1.35}
+  .w-card .en{font-size:9.5px;letter-spacing:.1em;color:var(--gray-2);font-weight:600;margin-top:4px}
+  .w-period{margin-top:12px;padding:10px 0;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
+  .w-period b{display:block;font-size:18px;font-weight:700;letter-spacing:-.03em;line-height:1.25}
+  .w-period span{display:block;font-size:10.5px;color:var(--gray);margin-top:4px;line-height:1.5}
+  .w-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:7px}
+  .w-list li{position:relative;padding-left:11px;font-size:11.8px;color:var(--ink-2);line-height:1.55}
+  .w-list li::before{content:"";position:absolute;left:0;top:6px;width:3px;height:3px;border-radius:50%;background:var(--gray-2)}
+  .w-list li b{font-weight:700;color:var(--ink)}
+  .w-list li em{font-style:normal;display:block;font-size:10.5px;color:var(--gray-2);margin-top:1px}
+  .w-foot{margin-top:auto;padding-top:12px;font-size:10.3px;color:var(--gray-2);line-height:1.6}
+
+  .w-cta{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:clamp(16px,2vw,22px);padding:18px clamp(16px,2.4vw,24px);background:#fff;border:1px solid var(--line);scroll-margin-top:70px}
+  .w-cta h3{font-size:15.5px;font-weight:700;letter-spacing:-.025em}
+  .w-cta p{font-size:12px;color:var(--gray);margin-top:5px;line-height:1.6;max-width:52ch}
+  .w-cta-btns{display:flex;gap:8px;flex-wrap:wrap}
+  .w-cta-btns .btn{height:44px;padding:0 18px;font-size:13px}
+  .w-note{font-size:10.3px;color:var(--gray-2);line-height:1.7;margin-top:14px;max-width:98ch}
+  @media (max-width:520px){ .w-cta-btns{width:100%} .w-cta-btns .btn{flex:1 1 44%} }
+
   /* ── footer ───────────────────────────── */
   footer{background:var(--ink);color:#fff;padding:clamp(30px,4vw,46px) 0 calc(30px + env(safe-area-inset-bottom))}
   .ft{display:grid;grid-template-columns:1.2fr 1fr;gap:26px}
@@ -316,6 +358,7 @@
       <span>바바리안모터스 · 인천전시장 영업팀</span>
     </div>
     <div class="hd-right">
+      <a class="hd-link" href="#warranty">보증 · BSI</a>
       <a class="hd-tel" href="tel:01092690714" aria-label="홍현정 과장 전화 걸기">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
         <span>010-9269-0714</span>
@@ -475,6 +518,93 @@
           <p>사고 접수부터 정비 예약까지 한 라인에서 처리합니다. 필요하실 때 바로 연락할 수 있는 번호를 따로 안내해 드립니다.</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- warranty & care -->
+  <section class="warranty" id="warranty">
+    <div class="wrap">
+      <div class="w-head">
+        <div>
+          <div class="eyebrow">Warranty &amp; Care</div>
+          <h2>출고 뒤 5년을 정하는<br>보증과 케어 프로그램</h2>
+          <p>BMW 워런티와 BSI는 새 차에 기본으로 따라오고, WPP와 BWC는 더 길게 타실 때 고르는 연장 상품입니다. 실제로 받으시는 보장만 정리했습니다.</p>
+        </div>
+        <a class="w-jump" href="#warranty-cta">잔여 보증 확인
+          <svg viewBox="0 0 24 24"><path d="M12 5v13M6 13l6 6 6-6"/></svg>
+        </a>
+      </div>
+
+      <div class="w-grid">
+        <div class="w-card key">
+          <span class="w-tag">기본 제공</span>
+          <h3>BMW 워런티</h3>
+          <div class="en">BMW WARRANTY</div>
+          <div class="w-period"><b>2년 / 주행거리 무제한</b><span>차체 · 일반 부품 (신차 기본 보증)</span></div>
+          <ul class="w-list">
+            <li><b>엔진·동력전달 주요부품</b> 3년 / 6만km</li>
+            <li><b>배출가스 관련 부품</b> 5년 / 8만km<em>촉매 · 엔진 ECU 등은 7년 / 12만km</em></li>
+            <li><b>고전압 배터리</b> PHEV 8년 / 20만km</li>
+            <li><b>BMW i</b> 동력전달 5년 / 17만km<em>고전압 배터리 8년 / 16만km</em></li>
+          </ul>
+          <p class="w-foot">2021년 1월 이후 인도 차량 기준. i 모델 동력전달은 2026년 1월 이후 인도 차량.</p>
+        </div>
+
+        <div class="w-card key">
+          <span class="w-tag">기본 제공</span>
+          <h3>BSI · 서비스 인클루시브</h3>
+          <div class="en">BMW SERVICE INCLUSIVE</div>
+          <div class="w-period"><b>5년 / 10만km</b><span>차량 인도일 기준 · 먼저 오는 쪽까지</span></div>
+          <ul class="w-list">
+            <li>엔진 오일 · 오일필터 (보충 포함)</li>
+            <li>에어필터 · 마이크로필터</li>
+            <li>브레이크 오일 · 브레이크 패드 · 디스크</li>
+            <li>스파크플러그(또는 연료필터)</li>
+            <li>와이퍼 블레이드(연 1회) · 정기 점검</li>
+          </ul>
+          <p class="w-foot">THE 1·2는 패드·디스크·와이퍼가 빠진 Standard. 다음 차주에게 그대로 양도됩니다.</p>
+        </div>
+
+        <div class="w-card">
+          <span class="w-tag paid">유료 · 선택</span>
+          <h3>WPP · 워런티 플러스</h3>
+          <div class="en">WARRANTY PLUS PROGRAM</div>
+          <div class="w-period"><b>최대 5년 / 30만km</b><span>BMW 코리아 보증 연장 · 3가지 상품</span></div>
+          <ul class="w-list">
+            <li><b>Premium</b> 5년·30만km<em>+ 신차교환 · 토탈바디케어 · 자기부담금</em></li>
+            <li><b>Lite</b> 5년·25만km<em>+ 보증연장 · 모빌리티</em></li>
+            <li><b>Standard</b> 5년·25만km<em>+ 파츠케어 · 자기부담금</em></li>
+            <li>공통 픽업&amp;딜리버리 · 긴급출동 · 사고차 견인</li>
+          </ul>
+          <p class="w-foot">Premium·Lite는 인도 90일 이내, Standard는 90일 이후 ~ 보증 만료 전 가입.</p>
+        </div>
+
+        <div class="w-card dealer">
+          <span class="w-tag own">바바리안 전용</span>
+          <h3>BWC · 바바리안 워런티</h3>
+          <div class="en">BAVARIAN WARRANTY CARE</div>
+          <div class="w-period"><b>신차 5년 / 30만km</b><span>바바리안모터스 자체 보증 연장</span></div>
+          <ul class="w-list">
+            <li><b>BWC Premium</b> 5년·30만km<em>+ 평생 무상 엔진오일 (전기차는 브레이크액)</em></li>
+            <li>신차교환 (수리비 30% 이상) · Full Care 최대 600만원</li>
+            <li><b>보증 끝난 차</b> 등록 6년·12만km 이내<em>→ 최대 2년·4만km 더</em></li>
+            <li>렌터카 연 3회 · 수리 시 자기부담금 없음</li>
+          </ul>
+          <p class="w-foot">신차 기준 출고 90일 이내 가입. 바바리안모터스 서비스센터에서만 적용됩니다.</p>
+        </div>
+      </div>
+
+      <div class="w-cta" id="warranty-cta">
+        <div>
+          <h3>내 차종 보증 · WPP/BWC 상담하기</h3>
+          <p>차종과 출고일만 알려주시면 남은 보증 기간, BSI 잔여분, WPP·BWC 가입 가능 여부와 금액을 차대번호로 조회해 바로 안내드립니다.</p>
+        </div>
+        <div class="w-cta-btns">
+          <a class="btn btn--dark" href="tel:01092690714">전화 상담</a>
+          <a class="btn btn--kakao" href="https://open.kakao.com/o/sHtSsUZi" target="_blank" rel="noopener">카카오톡 상담</a>
+        </div>
+      </div>
+      <p class="w-note">기준 2026년 12월 · BMW 코리아 공식 서비스 패키지·워런티 플러스 안내, 바바리안모터스 워런티 안내. 보증 기간은 차량 인도일(최초 등록일)부터 계산하며 모델·연식·프로모션에 따라 달라질 수 있습니다. 표에 없는 세부 조건과 가입 금액은 차량 확인 후 안내드립니다.</p>
     </div>
   </section>
 
