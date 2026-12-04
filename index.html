@@ -467,6 +467,11 @@
   .svc-centers{position:relative;background:#fff;border-bottom:1px solid var(--line);padding:clamp(38px,4.8vw,62px) 0 clamp(26px,3.4vw,42px);scroll-margin-top:74px}
   .sc-tools{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin-bottom:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
   .sc-tabs{margin:0;padding:0;border:0;flex:1 1 380px;min-width:0}
+  .sc-chip{flex:0 0 auto;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--gray);background:#fff;white-space:nowrap;transition:all .16s ease}
+  .sc-chip small{font-size:10.5px;color:var(--gray-2);margin-left:5px;font-weight:700}
+  .sc-chip:hover{color:var(--ink);border-color:#c9ccd0}
+  .sc-chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .sc-chip[aria-pressed="true"] small{color:rgba(255,255,255,.6)}
   .sc-search{position:relative;flex:0 1 260px;min-width:0}
   .sc-search input{width:100%;height:38px;padding:0 36px 0 14px;border:1px solid var(--line);border-radius:999px;background:var(--soft);font:inherit;font-size:12.5px;color:var(--ink)}
   .sc-search input::placeholder{color:var(--gray-2)}
@@ -1490,12 +1495,12 @@
 
       <div class="sc-tools">
         <div class="filters sc-tabs" role="group" aria-label="지역 선택">
-        <button class="chip" type="button" data-region="ic" aria-pressed="true">인천·경기<small>25</small></button>
-        <button class="chip" type="button" data-region="seoul" aria-pressed="false">서울<small>19</small></button>
-        <button class="chip" type="button" data-region="chung" aria-pressed="false">충청·강원<small>10</small></button>
-        <button class="chip" type="button" data-region="yeongnam" aria-pressed="false">영남<small>17</small></button>
-        <button class="chip" type="button" data-region="honam" aria-pressed="false">호남·제주<small>9</small></button>
-        <button class="chip" type="button" data-region="all" aria-pressed="false">전체<small>80</small></button>
+        <button class="sc-chip" type="button" data-region="ic" aria-pressed="true">인천·경기<small>25</small></button>
+        <button class="sc-chip" type="button" data-region="seoul" aria-pressed="false">서울<small>19</small></button>
+        <button class="sc-chip" type="button" data-region="chung" aria-pressed="false">충청·강원<small>10</small></button>
+        <button class="sc-chip" type="button" data-region="yeongnam" aria-pressed="false">영남<small>17</small></button>
+        <button class="sc-chip" type="button" data-region="honam" aria-pressed="false">호남·제주<small>9</small></button>
+        <button class="sc-chip" type="button" data-region="all" aria-pressed="false">전체<small>80</small></button>
         </div>
         <div class="sc-search">
           <input type="search" id="scSearch" placeholder="지역·센터명 검색 (예: 송도, 부산)" aria-label="지역·센터명 검색" autocomplete="off">
@@ -3152,7 +3157,7 @@ document.addEventListener('keydown', e=>{ if(e.key === 'Escape' && shareModal.cl
   const grid = document.getElementById('scGrid');
   if(!grid) return;
   const cards = [...grid.querySelectorAll('.sc-card')];
-  const tabs = [...document.querySelectorAll('.sc-tabs .chip')];
+  const tabs = [...document.querySelectorAll('.sc-tabs .sc-chip')];
   const input = document.getElementById('scSearch');
   const countEl = document.getElementById('scCount');
   const emptyEl = document.getElementById('scEmpty');
