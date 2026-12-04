@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>390px 미리보기 (임시)</title>
+<style>
+  html,body{margin:0;background:#E9EAEC;font:12px/1.4 Pretendard,sans-serif;color:#333}
+  .row{display:flex;gap:14px;padding:10px}
+  figure{margin:0}
+  figcaption{padding:3px 2px;font-weight:700}
+  iframe{width:390px;height:820px;border:1px solid #B9BDC3;background:#fff;display:block}
+</style>
+</head>
+<body>
+<div class="row">
+  <figure><figcaption>390px · 프로필 버튼</figcaption><iframe src="./index.html" id="fr1" title="프로필"></iframe></figure>
+</div>
+<script>
+  const f1 = document.getElementById('fr1');
+  f1.addEventListener('load', () => {
+    const el = f1.contentDocument.querySelector('.cta-rows');
+    if (el) f1.contentWindow.scrollTo(0, el.getBoundingClientRect().top + f1.contentWindow.scrollY - 170);
+  });
+</script>
+</body>
+</html>
