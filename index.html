@@ -1294,7 +1294,17 @@ chips.forEach(ch=>{
 });
 
 function won(p){
-  if(typeof p !== 'number') return p + '만원';
+  if(typeof p !== 'number'){
+    const parts = String(p).split('~');
+    if(parts.length === 2 && parts[0] && parts[1]){
+      const a = +parts[0], b = +parts[1];
+      if(a >= 10000 && b >= 10000 && Math.floor(a/10000) === Math.floor(b/10000)){
+        return Math.floor(a/10000) + '억 ' + (a%10000).toLocaleString('ko-KR') + '~' + (b%10000).toLocaleString('ko-KR') + '만원';
+      }
+      return won(a) + ' ~ ' + won(b);
+    }
+    return p + '만원';
+  }
   if(p >= 10000){ const eok = Math.floor(p/10000), man = p%10000; return eok + '억 ' + (man ? man.toLocaleString('ko-KR') + '만원' : '원'); }
   return p.toLocaleString('ko-KR') + '만원';
 }
