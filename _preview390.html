@@ -5,13 +5,26 @@
 <title>390px preview</title>
 <style>
   html,body{margin:0;background:#e9eaec;font:12px system-ui,sans-serif;color:#555}
-  .bar{padding:8px 12px}
-  .phone{width:390px;height:844px;margin:0 auto 16px;background:#fff;border:1px solid #c9ccd0;overflow:hidden}
+  .bar{padding:6px 10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .bar button{font:11px system-ui;padding:4px 8px;border:1px solid #b9bcc0;background:#fff;border-radius:4px}
+  .phone{width:390px;height:844px;margin:0 auto 12px;background:#fff;border:1px solid #c9ccd0;overflow:hidden}
   iframe{width:390px;height:844px;border:0;display:block}
 </style>
 </head>
 <body>
-<div class="bar">bmw-hong · 390 × 844</div>
-<div class="phone"><iframe src="./index.html?v=12" title="390px preview"></iframe></div>
+<div class="bar">
+  <span>bmw-hong · 390 × 844</span>
+  <button onclick="go('#lineup')">라인업</button>
+  <button onclick="go('[data-id=&quot;x5&quot;]')">X5 카드</button>
+  <button onclick="go('#service-centers')">서비스센터</button>
+</div>
+<div class="phone"><iframe id="f" src="./index.html?v=12" title="390px preview"></iframe></div>
+<script>
+function go(sel){
+  const d = document.getElementById('f').contentDocument;
+  const el = d.querySelector(sel);
+  if(el) el.scrollIntoView({block:'start'});
+}
+</script>
 </body>
 </html>
