@@ -483,6 +483,58 @@
   .share-btn:active{transform:scale(.99); background:rgba(20,115,95,.16)}
   .pwa-hint{margin:7px 0 0; font-size:10.5px; color:var(--ink-3); line-height:1.55; letter-spacing:.01em; word-break:keep-all}
 
+  /* ── 생일 간편 입력·기억 ─────────────────── */
+  .birth-stub{display:block; margin-top:14px; padding-top:12px; border-top:1px dashed var(--line)}
+  .birth-head{display:flex; align-items:center; justify-content:space-between; gap:8px}
+  .birth-head .lab{display:block; font-size:11.5px; color:var(--ink-3); letter-spacing:.02em; line-height:1.3}
+  .birth-head .lab b{display:block; font-size:12.5px; color:var(--ink-2); font-weight:600; margin-bottom:1px}
+  .sample-tag[hidden]{display:none}
+  .remember-badge{display:inline-flex; align-items:center; gap:3px; font-size:9.5px; font-weight:700; letter-spacing:.01em; color:var(--emerald); padding:4px 8px; border-radius:999px; background:rgba(20,115,95,.1); border:1px solid rgba(20,115,95,.26); white-space:nowrap}
+  :root[data-theme="dark"] .remember-badge{color:var(--gold-2); background:rgba(217,179,88,.1); border-color:rgba(217,179,88,.3)}
+  .remember-badge[hidden]{display:none}
+  .birth-row{display:flex; align-items:stretch; gap:7px; margin-top:8px}
+  .num-field{position:relative; flex:1 1 auto; min-width:0; display:flex; align-items:center; gap:7px; height:44px; padding:0 5px 0 11px; border-radius:12px; border:1px solid var(--line); background:rgba(255,255,255,.5); transition:border-color .2s ease, box-shadow .2s ease}
+  :root[data-theme="dark"] .num-field{background:rgba(255,255,255,.05)}
+  .num-field:focus-within{border-color:rgba(217,179,88,.8); box-shadow:0 0 0 3px rgba(217,179,88,.16)}
+  .num-field.bad{border-color:rgba(189,58,44,.6); box-shadow:0 0 0 3px rgba(189,58,44,.1)}
+  .num-field input[type="text"]{flex:1 1 auto; width:100%; min-width:0; border:none; background:transparent; color:var(--ink); font-family:'JetBrains Mono', ui-monospace, monospace; font-size:15px; letter-spacing:.01em; padding:0}
+  .num-field input[type="text"]::placeholder{color:var(--ink-3); opacity:.7; font-size:13.5px; letter-spacing:.08em}
+  .num-field input[type="text"]:focus{outline:none}
+  .cal-btn{position:relative; flex:0 0 34px; width:34px; height:34px; border-radius:9px; display:grid; place-items:center; color:var(--ink-2); background:rgba(122,94,48,.08); border:1px solid var(--line-soft); overflow:hidden}
+  :root[data-theme="dark"] .cal-btn{background:rgba(255,255,255,.07)}
+  .cal-btn svg{width:17px; height:17px; pointer-events:none}
+  .cal-btn input[type="date"]{position:absolute; inset:0; width:100%; height:100%; opacity:0; border:none; padding:0; margin:0; -webkit-appearance:none; appearance:none; cursor:pointer}
+  .cal-btn input[type="date"]::-webkit-calendar-picker-indicator{position:absolute; inset:0; width:100%; height:100%; margin:0; padding:0; opacity:0; cursor:pointer}
+  .apply-btn{flex:0 0 auto; height:44px; padding:0 16px; border-radius:12px; font-size:13px; font-weight:700; letter-spacing:.02em; color:var(--btn-ink); background:linear-gradient(140deg,#14735f,var(--emerald-2)); box-shadow:inset 0 0 0 1px rgba(217,179,88,.34); transition:transform .12s ease}
+  .apply-btn:active{transform:scale(.98)}
+  .birth-error{margin:7px 1px 0; font-size:11px; line-height:1.5; color:var(--vermilion); letter-spacing:.01em; display:flex; gap:5px; align-items:flex-start; word-break:keep-all}
+  .birth-error[hidden]{display:none}
+  .birth-error::before{content:'!'; flex:0 0 13px; width:13px; height:13px; margin-top:1px; border-radius:50%; background:rgba(189,58,44,.14); font-size:9px; font-weight:800; display:grid; place-items:center}
+  .saved-wrap{display:flex; flex-direction:column; align-items:flex-start; gap:6px; margin-top:9px}
+  .save-birth-btn{display:inline-flex; align-items:center; gap:4px; height:27px; padding:0 10px; border-radius:999px; font-size:11px; font-weight:600; color:var(--ink-2); border:1px dashed var(--line); background:rgba(255,255,255,.3)}
+  :root[data-theme="dark"] .save-birth-btn{background:rgba(255,255,255,.04)}
+  .save-birth-btn:active{background:rgba(217,179,88,.14)}
+  .save-birth-btn[hidden]{display:none}
+  .saved-chips{display:flex; align-items:center; flex-wrap:wrap; gap:5px; width:100%; min-width:0}
+  .saved-chips[hidden]{display:none}
+  .bchip{display:inline-flex; align-items:center; height:27px; max-width:100%; border-radius:999px; border:1px solid var(--line-soft); background:rgba(255,255,255,.34); overflow:hidden}
+  :root[data-theme="dark"] .bchip{background:rgba(255,255,255,.05)}
+  .bchip.on{border-color:rgba(217,179,88,.7); background:rgba(217,179,88,.16)}
+  .bchip-main{display:inline-flex; align-items:baseline; gap:4px; min-width:0; padding:0 2px 0 10px; height:100%}
+  .bchip-main b{font-size:11.5px; font-weight:700; color:var(--ink); max-width:74px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .bchip-main i{font-style:normal; font-family:'JetBrains Mono', monospace; font-size:9.5px; color:var(--ink-3); letter-spacing:0}
+  .bchip.on .bchip-main i{color:var(--gold)}
+  .bchip-x{width:22px; height:100%; display:grid; place-items:center; font-size:10px; color:var(--ink-3); border-left:1px solid var(--line-soft)}
+  .bchip-x:active{color:var(--vermilion); background:rgba(189,58,44,.1)}
+  .name-form{display:flex; align-items:center; gap:6px; margin-top:8px}
+  .name-form[hidden]{display:none}
+  .name-input{flex:1 1 auto; min-width:0; height:36px; padding:0 11px; border-radius:10px; font-size:12.5px; color:var(--ink); border:1px solid var(--line); background:rgba(255,255,255,.5)}
+  :root[data-theme="dark"] .name-input{background:rgba(255,255,255,.05)}
+  .name-input:focus{outline:none; border-color:rgba(217,179,88,.8); box-shadow:0 0 0 3px rgba(217,179,88,.16)}
+  .mini-ok{flex:0 0 auto; height:36px; padding:0 13px; border-radius:10px; font-size:12px; font-weight:700; color:var(--btn-ink); background:linear-gradient(140deg,#14735f,var(--emerald-2)); box-shadow:inset 0 0 0 1px rgba(217,179,88,.32)}
+  .mini-x{flex:0 0 32px; height:36px; border-radius:10px; font-size:12px; color:var(--ink-3); border:1px solid var(--line-soft)}
+  .stub-note{margin:8px 0 0; font-size:10.5px; line-height:1.5; color:var(--ink-3); text-align:left; letter-spacing:.01em; word-break:keep-all}
+
   /* ── 시트 ───────────────────────────────── */
   .sheet-wrap{
     position:fixed; inset:0; z-index:40; display:flex; align-items:flex-end; justify-content:center;
@@ -637,8 +689,8 @@
         </div>
 
         <div class="sample-banner" id="sampleBanner">
-          <p>지금은 <b>예시 생일(1990. 01. 01.)</b> 기준이에요. 아래에서 내 생일을 고르면 내 운세와 행운 번호로 바뀝니다.</p>
-          <button id="samplePickBtn" type="button">내 생년월일 고르기</button>
+          <p>지금은 <b>예시 생일(1990. 01. 01.)</b> 기준이에요. 아래에 내 생년월일 숫자 8자리를 넣으면 내 운세와 행운 번호로 바뀝니다.</p>
+          <button id="samplePickBtn" type="button">내 생년월일 넣기</button>
         </div>
 
         <div class="fortune-main">
@@ -699,19 +751,35 @@
         </div>
 
         <div class="birth-stub">
-          <label class="lab" for="birth"><b>내 생년월일</b>사주 기준</label>
-          <div class="birth-right">
-            <span class="sample-tag" id="sampleTag">예시</span>
-            <div class="date-field" id="dateField">
-              <span class="date-text" id="birthText">생년월일 선택</span>
-              <svg class="cal-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                <rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3.2v3.6M16 3.2v3.6M3.8 10h16.4"/>
-              </svg>
-              <input type="date" id="birth" value="" min="1920-01-01" aria-label="생년월일">
-            </div>
+          <div class="birth-head">
+            <label class="lab" for="birthNum"><b>내 생년월일</b>사주 기준 · 숫자 8자리</label>
+            <span class="sample-tag" id="sampleTag" hidden>예시</span>
+            <span class="remember-badge" id="rememberBadge" hidden>✓ 이 기기에 기억됨</span>
           </div>
+          <div class="birth-row">
+            <div class="num-field" id="numField">
+              <input type="text" id="birthNum" inputmode="numeric" maxlength="10" placeholder="19820714" autocomplete="bday" enterkeyhint="done" spellcheck="false" aria-label="생년월일 숫자 8자리" aria-describedby="birthError">
+              <label class="cal-btn" id="calBtn" title="달력에서 고르기" aria-label="달력에서 생년월일 고르기">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+                  <rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3.2v3.6M16 3.2v3.6M3.8 10h16.4"/>
+                </svg>
+                <input type="date" id="birth" value="" min="1920-01-01" tabindex="-1" aria-label="달력에서 생년월일 고르기">
+              </label>
+            </div>
+            <button class="apply-btn" id="birthApply" type="button">확인</button>
+          </div>
+          <p class="birth-error" id="birthError" role="status" hidden></p>
+          <div class="saved-wrap">
+            <button class="save-birth-btn" id="saveBirthBtn" type="button">＋ 이 생일 저장</button>
+            <div class="saved-chips" id="savedChips" hidden></div>
+          </div>
+          <div class="name-form" id="nameForm" hidden>
+            <input class="name-input" id="nameInput" type="text" maxlength="8" placeholder="이름 (나, 엄마, 친구…)" autocomplete="off" aria-label="저장할 생일 이름">
+            <button class="mini-ok" id="nameOk" type="button">저장</button>
+            <button class="mini-x" id="nameCancel" type="button" aria-label="이름 입력 취소">✕</button>
+          </div>
+          <p class="stub-note" id="stubNote">숫자 8자리만 넣으면 바로 바뀌어요.</p>
         </div>
-        <p class="stub-note" id="stubNote">예시 생일 기준이에요. 내 생일을 넣으면 바로 바뀝니다.</p>
       </section>
     </div>
 
@@ -811,7 +879,7 @@
   'use strict';
 
   var $ = function(s, r){ return (r || document).querySelector(s); };
-  var K = { birth:'lf.birth', mode:'lf.mode', theme:'lf.theme', log:'lf.log.' };
+  var K = { birth:'lf.birth', saved:'lf.saved_births', mode:'lf.mode', theme:'lf.theme', log:'lf.log.' };
   var SAMPLE_BIRTH = '1990-01-01';
   var SHARE_TITLE = '운세로또 · 오늘의 운세와 행운 번호';
   var SHARE_TEXT = '내 생일로 오늘의 운세를 보고 행운 숫자가 담긴 로또 5게임을 뽑아보세요 🍀';
@@ -1336,25 +1404,115 @@
   function get(key){ try{ return localStorage.getItem(key); }catch(e){ return null; } }
   function set(key, val){ try{ localStorage.setItem(key, val); return true; }catch(e){ return false; } }
 
-  function validBirth(v){
-    return /^\d{4}-\d{2}-\d{2}$/.test(v) && parseInt(v.slice(0,4),10) >= 1920 && v <= dateKey();
+  function esc(s){
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
+  function digitsOf(s){ return String(s || '').replace(/\D/g, '').slice(0, 8); }
+  function maskDigits(d){
+    if (d.length <= 4) return d;
+    if (d.length <= 6) return d.slice(0,4) + '.' + d.slice(4);
+    return d.slice(0,4) + '.' + d.slice(4,6) + '.' + d.slice(6,8);
+  }
+  function isoFromDigits(d){
+    return d.length === 8 ? (d.slice(0,4) + '-' + d.slice(4,6) + '-' + d.slice(6,8)) : '';
+  }
+  function checkBirth(iso){
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || '')) return { ok:false, msg:'생년월일 숫자 8자리를 넣어주세요. 예) 19820714' };
+    var y = parseInt(iso.slice(0,4), 10), m = parseInt(iso.slice(5,7), 10), d = parseInt(iso.slice(8,10), 10);
+    if (y < 1920) return { ok:false, msg:'1920년 이후 생년월일로 넣어주세요.' };
+    if (m < 1 || m > 12) return { ok:false, msg: m + '월은 없어요. 생년월일을 다시 확인해 주세요.' };
+    var last = new Date(y, m, 0).getDate();
+    if (d < 1 || d > last) return { ok:false, msg: m + '월은 ' + last + '일까지예요. 날짜를 다시 확인해 주세요.' };
+    if (iso > dateKey()) return { ok:false, msg:'아직 오지 않은 날이에요. 생년월일을 다시 확인해 주세요.' };
+    return { ok:true, msg:'' };
+  }
+  function validBirth(v){ return checkBirth(v).ok; }
   function birthText(v){
     var p = v.split('-');
     return p[0] + '. ' + p[1] + '. ' + p[2] + '.';
   }
 
-  /* ── 생년월일 UI (공개용: 예시값으로 시작) ─ */
+  /* ── 생일 UI: 입력·기억·빠른 전환 ───────── */
+  function showBirthError(msg){
+    var el = $('#birthError');
+    if (el){ el.textContent = msg || '생년월일을 다시 확인해 주세요'; el.hidden = false; }
+    var f = $('#numField'); if (f) f.classList.add('bad');
+  }
+  function hideBirthError(){
+    var el = $('#birthError'); if (el) el.hidden = true;
+    var f = $('#numField'); if (f) f.classList.remove('bad');
+  }
+
   function updateBirthUI(){
-    var tag = $('#sampleTag');
-    if (tag) tag.hidden = !state.sample;
-    var banner = $('#sampleBanner');
-    if (banner) banner.hidden = !state.sample;
-    $('#birthText').textContent = state.sample ? '생년월일 선택' : birthText(state.birth);
-    $('#stubNote').textContent = state.sample
-      ? '예시 생일 기준이에요. 내 생일을 넣으면 바로 바뀝니다.'
-      : '생일을 바꾸면 그 사람의 오늘 운세로 바로 바뀌어요.';
-    $('#birth').value = state.sample ? '' : state.birth;
+    var tag = $('#sampleTag'); if (tag) tag.hidden = !state.sample;
+    var banner = $('#sampleBanner'); if (banner) banner.hidden = !state.sample;
+    var remembered = !!get(K.birth);
+    var badge = $('#rememberBadge'); if (badge) badge.hidden = state.sample || !remembered;
+    var num = $('#birthNum');
+    if (num && document.activeElement !== num) num.value = state.sample ? '' : maskDigits(state.birth.replace(/\D/g,''));
+    var nativeDate = $('#birth'); if (nativeDate) nativeDate.value = state.sample ? '' : state.birth;
+    var note = $('#stubNote');
+    if (note){
+      note.textContent = state.sample
+        ? '예시 생일 기준이에요. 내 생년월일 숫자 8자리를 넣으면 바로 바뀝니다.'
+        : (remembered
+            ? '생일은 이 기기에 기억돼요. 다음에 열면 바로 내 운세로 열립니다.'
+            : '숫자 8자리만 넣으면 바로 바뀌어요. 생일은 이 기기에 기억됩니다.');
+    }
+    renderSavedBirths();
+  }
+
+  function applyBirth(iso, opts){
+    opts = opts || {};
+    var chk = checkBirth(iso);
+    if (!chk.ok){ showBirthError(chk.msg); return false; }
+    hideBirthError();
+    var firstSave = !get(K.birth) || state.sample;
+    state.birth = iso;
+    state.sample = false;
+    set(K.birth, iso);
+    state.draws = 0;
+    state.games = null;
+    updateBirthUI();
+    refreshAll(true, true);
+    toast(opts.toast || (firstSave ? '생일을 이 기기에 기억했어요 · 오늘 운세를 새로 봤어요' : '오늘 운세를 새로 봤어요'));
+    return true;
+  }
+
+  function readSavedBirths(){
+    try{
+      var a = JSON.parse(get(K.saved) || '[]');
+      if (!Array.isArray(a)) return [];
+      return a.filter(function(s){ return s && typeof s.name === 'string' && checkBirth(s.birth).ok; }).slice(0, 6);
+    }catch(e){ return []; }
+  }
+  function writeSavedBirths(list){ set(K.saved, JSON.stringify(list.slice(0, 6))); }
+
+  var NAME_SUGGEST = ['나', '가족', '친구', '엄마', '아빠', '동생'];
+  function suggestBirthName(){
+    var list = readSavedBirths();
+    for (var i = 0; i < NAME_SUGGEST.length; i++){
+      var taken = list.some(function(s){ return s.name === NAME_SUGGEST[i]; });
+      if (!taken) return NAME_SUGGEST[i];
+    }
+    return '생일' + (list.length + 1);
+  }
+
+  function renderSavedBirths(){
+    var box = $('#savedChips');
+    if (!box) return;
+    var list = readSavedBirths();
+    if (!list.length){ box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    box.innerHTML = list.map(function(s, i){
+      var on = !state.sample && s.birth === state.birth;
+      return '<span class="bchip' + (on ? ' on' : '') + '">' +
+        '<button class="bchip-main" type="button" data-pick="' + i + '" aria-pressed="' + on + '" aria-label="' + esc(s.name) + ' 생일로 보기">' +
+          '<b>' + esc(s.name) + '</b><i>' + s.birth.slice(2).replace(/-/g, '.') + '</i>' +
+        '</button>' +
+        '<button class="bchip-x" type="button" data-drop="' + i + '" aria-label="' + esc(s.name) + ' 생일 저장 지우기">✕</button>' +
+      '</span>';
+    }).join('');
   }
 
   /* ── 공유 (카톡 등 공유 시트 → 복사 폴백) ─ */
@@ -1422,15 +1580,10 @@
 
     $('#shareBtn').addEventListener('click', shareApp);
 
-    function openBirthPicker(){
-      var b = $('#birth');
-      try{
-        if (typeof b.showPicker === 'function'){ b.showPicker(); return; }
-      }catch(e){}
-      b.focus();
-      try{ b.click(); }catch(e){}
-    }
-    $('#samplePickBtn').addEventListener('click', openBirthPicker);
+    $('#samplePickBtn').addEventListener('click', function(){
+      var n = $('#birthNum');
+      if (n){ n.focus(); try{ n.setSelectionRange(n.value.length, n.value.length); }catch(e){} }
+    });
 
     $('#selectAllBtn').addEventListener('click', function(){
       var a = $('#copyArea');
@@ -1462,29 +1615,136 @@
       if (wrap) closeSheet(wrap.id);
     });
 
-    var birth = $('#birth');
-    birth.addEventListener('change', function(){
-      var v = birth.value;
-      if (!validBirth(v)){
-        toast('생년월일을 다시 확인해 주세요');
-        birth.value = state.sample ? '' : state.birth;
-        return;
-      }
-      state.birth = v;
-      state.sample = false;
-      updateBirthUI();
-      set(K.birth, v);
-      state.draws = 0;
-      state.games = null;
-      refreshAll(true, true);
-      toast('생일을 바꿔 오늘 운세를 다시 봤어요');
-    });
-    if (typeof birth.showPicker === 'function'){
-      $('#dateField').classList.add('overlay');
-      birth.addEventListener('click', function(){
-        try{ birth.showPicker(); }catch(err){}
+    /* ── 생년월일: 숫자 8자리 · 달력 · 저장 칩 ── */
+    var numIn = $('#birthNum');
+    var nativeDate = $('#birth');
+
+    function submitBirthInput(){
+      var d = digitsOf(numIn ? numIn.value : '');
+      if (d.length < 8){ showBirthError('생년월일 숫자 8자리를 다 넣어주세요. 예) 19820714'); if (numIn) numIn.focus(); return; }
+      var iso = isoFromDigits(d);
+      var chk = checkBirth(iso);
+      if (!chk.ok){ showBirthError(chk.msg); return; }
+      if (iso === state.birth && !state.sample && get(K.birth)){ hideBirthError(); toast('이미 ' + iso.replace(/-/g,'.') + ' 생일로 보고 있어요'); return; }
+      applyBirth(iso, {});
+    }
+
+    if (numIn){
+      numIn.addEventListener('input', function(){
+        var caret = numIn.selectionStart == null ? numIn.value.length : numIn.selectionStart;
+        var before = digitsOf(numIn.value.slice(0, caret)).length;
+        var d = digitsOf(numIn.value);
+        numIn.value = maskDigits(d);
+        try{
+          var pos = 0, seen = 0;
+          while (pos < numIn.value.length && seen < before){
+            var c = numIn.value.charAt(pos);
+            if (c >= '0' && c <= '9') seen++;
+            pos++;
+          }
+          numIn.setSelectionRange(pos, pos);
+        }catch(e){}
+        if (d.length === 8){
+          var chk = checkBirth(isoFromDigits(d));
+          if (!chk.ok){ showBirthError(chk.msg); return; }
+          hideBirthError();
+          var iso = isoFromDigits(d);
+          if (iso !== state.birth || state.sample || !get(K.birth)){
+            applyBirth(iso, { toast: iso.replace(/-/g,'.') + ' 생일로 오늘 운세를 새로 봤어요' });
+          }
+        } else {
+          hideBirthError();
+        }
+      });
+      numIn.addEventListener('keydown', function(e){
+        if (e.key === 'Enter'){ e.preventDefault(); submitBirthInput(); }
+      });
+      numIn.addEventListener('blur', function(){ hideBirthError(); });
+    }
+    var applyBtn = $('#birthApply');
+    if (applyBtn) applyBtn.addEventListener('click', submitBirthInput);
+
+    if (nativeDate){
+      nativeDate.addEventListener('change', function(){
+        if (!nativeDate.value) return;
+        var chk = checkBirth(nativeDate.value);
+        if (!chk.ok){ showBirthError(chk.msg); nativeDate.value = ''; return; }
+        applyBirth(nativeDate.value, {});
       });
     }
+    var calBtn = $('#calBtn');
+    if (calBtn && nativeDate && typeof nativeDate.showPicker === 'function'){
+      calBtn.addEventListener('click', function(){
+        try{ nativeDate.showPicker(); }catch(err){}
+      });
+    }
+
+    var chipsBox = $('#savedChips');
+    if (chipsBox){
+      chipsBox.addEventListener('click', function(e){
+        var pick = e.target.closest && e.target.closest('[data-pick]');
+        if (pick){
+          var s = readSavedBirths()[parseInt(pick.getAttribute('data-pick'), 10)];
+          if (!s) return;
+          if (!state.sample && s.birth === state.birth){ toast(s.name + ' 생일로 보고 있어요'); return; }
+          applyBirth(s.birth, { toast: s.name + ' 생일(' + s.birth.replace(/-/g,'.') + ')로 바꿨어요' });
+          return;
+        }
+        var drop = e.target.closest && e.target.closest('[data-drop]');
+        if (drop){
+          var i = parseInt(drop.getAttribute('data-drop'), 10);
+          var list = readSavedBirths();
+          var gone = list[i];
+          list.splice(i, 1);
+          writeSavedBirths(list);
+          renderSavedBirths();
+          if (gone) toast('‘' + gone.name + '’ 생일 저장을 지웠어요');
+        }
+      });
+    }
+
+    var saveBirthBtn = $('#saveBirthBtn');
+    var nameForm = $('#nameForm');
+    var nameInput = $('#nameInput');
+
+    function openNameForm(){
+      if (state.sample || !state.birth){ showBirthError('먼저 생년월일을 넣어주세요.'); if (numIn) numIn.focus(); return; }
+      var list = readSavedBirths();
+      var exist = null;
+      for (var i = 0; i < list.length; i++) if (list[i].birth === state.birth) exist = list[i];
+      if (!exist && list.length >= 6){ toast('생일은 6개까지 저장돼요. 하나 지우고 저장해 주세요'); return; }
+      if (nameInput) nameInput.value = exist ? exist.name : suggestBirthName();
+      if (nameForm) nameForm.hidden = false;
+      if (saveBirthBtn) saveBirthBtn.hidden = true;
+      if (nameInput){ nameInput.focus(); nameInput.select(); }
+    }
+    function closeNameForm(){
+      if (nameForm) nameForm.hidden = true;
+      if (saveBirthBtn) saveBirthBtn.hidden = false;
+    }
+    function commitBirthName(){
+      var list = readSavedBirths();
+      var name = (nameInput && nameInput.value ? nameInput.value : '').trim().replace(/\s+/g, ' ').slice(0, 8);
+      if (!name) name = suggestBirthName();
+      var idx = -1;
+      for (var i = 0; i < list.length; i++) if (list[i].birth === state.birth){ idx = i; break; }
+      if (idx >= 0){ list[idx].name = name; }
+      else {
+        if (list.length >= 6){ toast('생일은 6개까지 저장돼요'); return; }
+        list.push({ name: name, birth: state.birth });
+      }
+      writeSavedBirths(list);
+      closeNameForm();
+      renderSavedBirths();
+      toast('‘' + name + '’ 생일을 저장했어요');
+    }
+    if (saveBirthBtn) saveBirthBtn.addEventListener('click', openNameForm);
+    if ($('#nameOk')) $('#nameOk').addEventListener('click', commitBirthName);
+    if ($('#nameCancel')) $('#nameCancel').addEventListener('click', closeNameForm);
+    if (nameInput) nameInput.addEventListener('keydown', function(e){
+      if (e.key === 'Enter'){ e.preventDefault(); commitBirthName(); }
+      else if (e.key === 'Escape'){ closeNameForm(); }
+    });
 
     $('#themeBtn').addEventListener('click', function(){
       var cur = document.documentElement.getAttribute('data-theme');
@@ -1507,7 +1767,7 @@
     var hasSaved = !!(savedBirth && validBirth(savedBirth));
     state.birth = hasSaved ? savedBirth : SAMPLE_BIRTH;
     state.sample = !hasSaved;
-    $('#birth').max = dateKey();
+    if ($('#birth')) $('#birth').max = dateKey();
     updateBirthUI();
 
     var savedMode = get(K.mode);
