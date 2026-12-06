@@ -8,7 +8,10 @@
 <body>
 <iframe id="f" title="운세로또"></iframe>
 <script>
-  var p = new URLSearchParams(location.search).get('p') || 'index.html';
-  document.getElementById('f').src = p;
+  var q = new URLSearchParams(location.search);
+  var p = q.get('p') || 'index.html';
+  var f = document.getElementById('f');
+  if (q.get('sb') === '1'){ f.setAttribute('sandbox', 'allow-scripts allow-forms allow-modals allow-popups'); }
+  f.src = p;
 </script>
 </body></html>
