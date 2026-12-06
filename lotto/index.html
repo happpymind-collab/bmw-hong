@@ -282,6 +282,45 @@
   .date-field.overlay input[type="date"]:focus{box-shadow:none}
   .stub-note{margin:7px 0 0; font-size:10.5px; color:var(--ink-3); text-align:right; letter-spacing:.01em}
 
+  /* ── 상세 운세 ──────────────────────────── */
+  .fortune-detail{
+    display:flex; flex-direction:column; gap:6px;
+    margin-top:13px; padding-top:12px; border-top:1px dashed var(--line-soft);
+  }
+  .fd{
+    display:flex; gap:8px; align-items:flex-start;
+    padding:8px 10px 9px; border-radius:11px;
+    background:rgba(122,94,48,.045); border:1px solid var(--line-soft);
+  }
+  :root[data-theme="dark"] .fd{background:rgba(255,255,255,.025)}
+  .fd-ico{flex:0 0 16px; font-size:13.5px; line-height:1.4; text-align:center}
+  .fd-body{min-width:0}
+  .fd-body b{
+    display:block; margin-bottom:2px;
+    font-size:9.5px; font-weight:700; letter-spacing:.1em; color:var(--gold);
+  }
+  .fd-body p{margin:0; font-size:12.6px; line-height:1.64; color:var(--ink-2); word-break:keep-all}
+  .fd.point{background:rgba(217,179,88,.085); border-color:rgba(217,179,88,.3)}
+  :root[data-theme="dark"] .fd.point{background:rgba(217,179,88,.06)}
+  .fd.point .fd-body p{font-size:12.2px}
+
+  /* ── 예시 생일 안내 (공개용) ─────────────── */
+  .sample-banner{
+    margin-top:12px; padding:10px 11px 11px; border-radius:12px;
+    background:rgba(217,179,88,.14); border:1px dashed rgba(217,179,88,.6);
+  }
+  :root[data-theme="dark"] .sample-banner{background:rgba(217,179,88,.1); border-color:rgba(217,179,88,.5)}
+  .sample-banner[hidden]{display:none}
+  .sample-banner p{margin:0; font-size:11.5px; line-height:1.6; color:var(--ink-2); word-break:keep-all}
+  .sample-banner p b{color:var(--gold); font-weight:700}
+  .sample-banner button{
+    width:100%; height:37px; margin-top:8px; border-radius:10px;
+    font-size:12.5px; font-weight:700; color:var(--btn-ink);
+    background:linear-gradient(140deg, #14735f, var(--emerald-2));
+    box-shadow:inset 0 0 0 1px rgba(217,179,88,.38);
+  }
+  .sample-banner button:active{transform:scale(.99)}
+
   /* ── 티켓 ───────────────────────────────── */
   .ticket{padding:16px 15px 18px; overflow:hidden}
   .ticket-serial{
@@ -432,15 +471,6 @@
   }
   :root[data-theme="dark"] .sample-tag{background:rgba(255,255,255,.04)}
   .sample-tag[hidden]{display:none}
-  .pick-btn{
-    display:none; align-items:center; justify-content:center; gap:5px;
-    width:100%; margin-top:8px; height:34px; border-radius:10px;
-    font-size:12px; font-weight:600; color:var(--gold);
-    border:1px solid rgba(217,179,88,.5); background:rgba(217,179,88,.1);
-    transition:transform .12s ease, background .2s ease;
-  }
-  .pick-btn.on{display:flex}
-  .pick-btn:active{transform:scale(.99); background:rgba(217,179,88,.18)}
   .share-btn{
     display:flex; align-items:center; justify-content:center; gap:7px;
     width:100%; height:47px; margin-top:8px; border-radius:13px;
@@ -606,6 +636,11 @@
           <div class="seal" aria-hidden="true">吉</div>
         </div>
 
+        <div class="sample-banner" id="sampleBanner">
+          <p>지금은 <b>예시 생일(1990. 01. 01.)</b> 기준이에요. 아래에서 내 생일을 고르면 내 운세와 행운 번호로 바뀝니다.</p>
+          <button id="samplePickBtn" type="button">내 생년월일 고르기</button>
+        </div>
+
         <div class="fortune-main">
           <div class="score-ring">
             <svg viewBox="0 0 120 120" aria-hidden="true">
@@ -628,6 +663,25 @@
         </div>
 
         <p class="reading" id="reading">생년월일을 넣으면 오늘의 운세가 여기에 나와요.</p>
+
+        <div class="fortune-detail" id="fortuneDetail">
+          <div class="fd">
+            <span class="fd-ico" aria-hidden="true">🔮</span>
+            <div class="fd-body"><b>총운 요약</b><p id="fdSummary">오늘의 흐름을 읽는 중이에요.</p></div>
+          </div>
+          <div class="fd">
+            <span class="fd-ico" aria-hidden="true">💰</span>
+            <div class="fd-body"><b>금전·재물운</b><p id="fdMoney">—</p></div>
+          </div>
+          <div class="fd">
+            <span class="fd-ico" aria-hidden="true">💼</span>
+            <div class="fd-body"><b>일·대인운</b><p id="fdWork">—</p></div>
+          </div>
+          <div class="fd point">
+            <span class="fd-ico" aria-hidden="true">🍀</span>
+            <div class="fd-body"><b>오늘의 행운 포인트</b><p id="fdPoint">—</p></div>
+          </div>
+        </div>
 
         <div class="lucky-grid">
           <div class="lucky-cell">
@@ -657,7 +711,6 @@
             </div>
           </div>
         </div>
-        <button class="pick-btn on" id="pickBtn" type="button">내 생일로 바꾸기</button>
         <p class="stub-note" id="stubNote">예시 생일 기준이에요. 내 생일을 넣으면 바로 바뀝니다.</p>
       </section>
     </div>
@@ -876,6 +929,65 @@
     '고민은 종이에 써보세요. 절반은 글자에서 사라져요.'
   ];
 
+  var SUMMARIES = {
+    high: [
+      '기다리던 일이 생각보다 쉽게 풀리는 날이에요. 먼저 움직이면 주변도 나를 따라와요.',
+      '오늘의 선택이 다음 주까지 좋은 흐름으로 이어져요. 망설이던 일이 있다면 지금이 적기예요.',
+      '사람과 일 모두 나에게 유리하게 기울어요. 욕심내지 않아도 충분히 얻는 날이에요.'
+    ],
+    good: [
+      '큰 변화보다 한 걸음씩 쌓는 게 잘 맞는 날이에요. 정성 들인 만큼 그대로 돌아와요.',
+      '조용하지만 단단한 하루예요. 오늘 정리한 것이 다음 주의 여유가 돼요.',
+      '작은 용기가 좋은 결과로 이어져요. 평소보다 한 번 더 나서보면 좋아요.'
+    ],
+    mid: [
+      '서두르면 놓치고, 차분하면 얻는 날이에요. 순서를 정해두면 마음이 편해져요.',
+      '특별한 일보다 평소의 루틴이 나를 지켜주는 날이에요. 무리한 확장은 잠시 미뤄두세요.',
+      '흐름이 잠잠한 만큼 쉬어갈 자리가 생겨요. 오늘 비운 자리에 다음 기회가 들어와요.'
+    ],
+    low: [
+      '오늘은 앞으로 나가기보다 몸과 마음을 챙기는 쪽이 이득이에요. 쉬는 것도 일의 일부예요.',
+      '작은 일에 마음이 흔들릴 수 있어요. 결정은 내일로 미뤄도 충분한 날이에요.',
+      '힘을 아껴두면 다음 날 더 멀리 갈 수 있어요. 오늘은 나를 먼저 챙겨주세요.'
+    ]
+  };
+
+  var MONEY_LINES = [
+    '들어오는 돈보다 나가는 돈을 한 번 점검하면 새는 곳이 보여요. 작은 지출을 막는 게 오늘의 재테크예요.',
+    '미뤄둔 정산이나 청구가 있다면 오늘 정리하면 깔끔하게 끝나요. 숫자는 적어두세요.',
+    '예상보다 작게 나온 금액에 실망할 필요는 없어요. 다음 주에 더 나은 자리가 와요.',
+    '충동구매 하나만 참아도 오늘 지갑이 두 배로 두둑해져요. 장바구니는 하루만 묵혀두세요.',
+    '누군가와 돈 이야기를 꺼내기 좋은 날이에요. 미리 금액을 정해두면 편하게 말할 수 있어요.',
+    '작은 부수입이 생길 수 있는 날이에요. 귀찮아서 미뤄둔 일이 돈이 되는지 살펴보세요.',
+    '고정 지출을 하나만 줄이면 그게 1년 내내 이자처럼 쌓여요. 구독 목록을 훑어보세요.',
+    '오늘 결제한 것은 며칠 뒤에도 만족스러울 거예요. 다만 영수증은 꼭 챙기세요.',
+    '빌려준 돈은 오늘 독촉하지 마세요. 대신 다음 약속 날짜만 정해두면 관계도 돈도 지켜져요.',
+    '큰 결정보다 작은 저축이 오늘의 복이에요. 만 원이라도 옮겨두면 기분이 달라져요.',
+    '재물운이 조용한 대신 안정적이에요. 지키는 전략이 통하는 날이니 무리한 투자는 피하세요.',
+    '현금이든 포인트든 묵혀둔 것을 찾아 쓰기 좋은 날이에요. 잊고 있던 잔액이 나올 수 있어요.',
+    '오늘은 값보다 사람을 보세요. 좋은 인연이 다음 달의 수입으로 이어져요.',
+    '지출 기록을 한 줄만 남겨보세요. 오늘 적은 숫자가 다음 달의 여유가 돼요.',
+    '세일 문구에 마음이 흔들릴 수 있어요. 정말 필요한 것인지 한 번만 물어보세요.'
+  ];
+
+  var WORK_LINES = [
+    '함께 일하는 사람에게 먼저 말을 걸면 생각보다 쉽게 풀려요. 오늘은 내가 문을 여는 쪽이에요.',
+    '미뤄둔 보고 하나를 오전에 끝내면 오후가 가벼워져요. 순서만 바꿔도 일이 술술 풀려요.',
+    '상사나 동료의 말이 다르게 들릴 수 있어요. 한 번 더 확인하면 오해가 사라져요.',
+    '내 의견을 조금만 부드럽게 말해보세요. 같은 내용도 훨씬 잘 받아들여져요.',
+    '새로운 사람을 만나면 명함 대신 인상이 남아요. 웃는 얼굴이 오늘의 최고 스펙이에요.',
+    '거절해야 할 일은 오늘 거절하는 게 서로에게 좋아요. 이유는 짧게 말해도 충분해요.',
+    '회의에서 한 번만 더 물어보세요. 그 질문이 모두의 시간을 아껴줘요.',
+    '칭찬할 일이 보이면 바로 말하세요. 오늘의 한마디가 내 평가로 돌아와요.',
+    '혼자 하는 일보다 같이 하는 일이 잘 풀려요. 손을 내밀면 반드시 잡아주는 사람이 있어요.',
+    '약속 시간을 5분 일찍 잡아보세요. 여유가 오늘의 운을 데려와요.',
+    '실수는 숨기지 말고 먼저 말하세요. 오늘은 솔직함이 신뢰로 남아요.',
+    '고객이나 거래처의 작은 요청을 챙기면 다음 일이 자연스럽게 이어져요.',
+    '집중이 흐트러지면 자리를 한 번 바꿔보세요. 환경이 바뀌면 머리도 맑아져요.',
+    '말이 많은 자리에서는 한 발짝 물러나세요. 오늘은 듣는 쪽이 이기는 날이에요.',
+    '누군가의 부탁을 거절해도 관계는 끊기지 않아요. 오늘은 내 일정을 먼저 지키세요.'
+  ];
+
   var COLORS = [
     { name:'황금색', hex:'#d9a730' }, { name:'크림색', hex:'#efe0be' },
     { name:'연둣빛', hex:'#a8c66c' }, { name:'하늘빛', hex:'#86c5e8' },
@@ -914,12 +1026,21 @@
     }
     lucky.sort(function(a,b){ return a-b; });
 
+    var summary = SUMMARIES[band][Math.floor(rnd() * SUMMARIES[band].length)];
+    var money = MONEY_LINES[Math.floor(rnd() * MONEY_LINES.length)];
+    var work = WORK_LINES[Math.floor(rnd() * WORK_LINES.length)];
+
     var todayElem = ELEM_ORDER[fnv(todayStr + '|elem') % 5];
     var s = sajuOf(birth);
     var rel = relationOf(s.stemElem, todayElem);
 
+    var point = s.stem + s.branch + '년 ' + s.stemElem + '(' + HAN[s.stemElem] + ') 기운과 오늘의 ' +
+      todayElem + '(' + HAN[todayElem] + ') 흐름이 만나 ' + lucky.join('·') + '에 기운이 모였어요. ' +
+      color.name + '과 ' + time.label + '에 그 기운을 얹어보세요.';
+
     return {
       score: score, band: band, headline: headline, reading: reading,
+      summary: summary, money: money, work: work, point: point,
       color: color, time: time, lucky: lucky,
       saju: s, todayElem: todayElem, rel: rel
     };
@@ -955,8 +1076,14 @@
     head.textContent = f.headline;
     var read = $('#reading');
     read.textContent = f.reading;
+
+    $('#fdSummary').textContent = f.summary;
+    $('#fdMoney').textContent = f.money;
+    $('#fdWork').textContent = f.work;
+    $('#fdPoint').textContent = f.point;
+
     if (animate){
-      [head, read].forEach(function(el){
+      [head, read, $('#fortuneDetail')].forEach(function(el){
         el.classList.remove('swap');
         void el.offsetWidth;
         el.classList.add('swap');
@@ -1219,9 +1346,10 @@
 
   /* ── 생년월일 UI (공개용: 예시값으로 시작) ─ */
   function updateBirthUI(){
-    var tag = $('#sampleTag'), pick = $('#pickBtn');
+    var tag = $('#sampleTag');
     if (tag) tag.hidden = !state.sample;
-    if (pick) pick.classList.toggle('on', state.sample);
+    var banner = $('#sampleBanner');
+    if (banner) banner.hidden = !state.sample;
     $('#birthText').textContent = state.sample ? '생년월일 선택' : birthText(state.birth);
     $('#stubNote').textContent = state.sample
       ? '예시 생일 기준이에요. 내 생일을 넣으면 바로 바뀝니다.'
@@ -1294,13 +1422,15 @@
 
     $('#shareBtn').addEventListener('click', shareApp);
 
-    $('#pickBtn').addEventListener('click', function(){
+    function openBirthPicker(){
       var b = $('#birth');
       try{
         if (typeof b.showPicker === 'function'){ b.showPicker(); return; }
       }catch(e){}
       b.focus();
-    });
+      try{ b.click(); }catch(e){}
+    }
+    $('#samplePickBtn').addEventListener('click', openBirthPicker);
 
     $('#selectAllBtn').addEventListener('click', function(){
       var a = $('#copyArea');
