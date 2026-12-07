@@ -1,0 +1,118 @@
+name: 운세로또 테스트 APK 빌드
+
+# android-build 브랜치에 푸시되면 디버그 APK를 만들어 아티팩트로 올립니다.
+# main(GitHub Pages) 브랜치는 건드리지 않습니다.
+
+on:
+  push:
+    branches: [android-build]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: 저장소 받기
+        uses: actions/checkout@v4
+
+      - name: Node 24 설치
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: JDK 21 설치
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Android SDK 준비
+        uses: android-actions/setup-android@v3
+
+      - name: Capacitor 설치 · 안드로이드 폴더 생성
+        working-directory: capacitor-app
+        run: |
+          npm install --no-audit --no-fund
+          npx cap add android
+
+      - name: 필요한 Android SDK 플랫폼 · 빌드 도구 설치
+        run: |
+          VARS=capacitor-app/android/variables.gradle
+          CS=$(grep -oE 'compileSdkVersion[[:space:]]*=[[:space:]]*[0-9]+' "$VARS" | grep -oE '[0-9]+$' || true)
+          CS=${CS:-37}
+          echo "compileSdk=$CS"
+          sdkmanager --licenses < /dev/null > /dev/null 2>&1 || true
+          sdkmanager "platform-tools" > /dev/null 2>&1 || true
+          for cand in "platforms;android-$CS.0" "platforms;android-$CS" "platforms;android-$((CS-1)).0"; do
+            echo "시도: $cand"
+            if sdkmanager "$cand" > /dev/null 2>&1; then echo "설치됨: $cand"; break; fi
+          done
+          sdkmanager "build-tools;37.0.0" > /dev/null 2>&1 || true
+
+      - name: AdMob 앱 ID · 앱 이름 반영
+        working-directory: capacitor-app/android
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          app_id = "ca-app-pub-2286119329834359~1994927614"
+
+          res = pathlib.Path("app/src/main/res/values/strings.xml")
+          s = res.read_text(encoding="utf-8")
+          if "admob_app_id" not in s:
+              s = s.replace("</resources>",
+                            '    <string name="admob_app_id">%s</string>\n</resources>' % app_id)
+          if 'name="app_name"' in s:
+              s = re.sub(r'<string name="app_name">.*?</string>',
+                         '<string name="app_name">운세로또</string>', s, flags=re.S)
+          res.write_text(s, encoding="utf-8")
+
+          man = pathlib.Path("app/src/main/AndroidManifest.xml")
+          m = man.read_text(encoding="utf-8")
+          meta = ('<meta-data\n            android:name="com.google.android.gms.ads.APPLICATION_ID"\n'
+                  '            android:value="@string/admob_app_id" />')
+          if "com.google.android.gms.ads.APPLICATION_ID" not in m:
+              m = m.replace("    </application>", "        %s\n    </application>" % meta)
+          man.write_text(m, encoding="utf-8")
+          print(res.read_text(encoding="utf-8"))
+          print(man.read_text(encoding="utf-8"))
+          PY
+
+      - name: 앱 아이콘 교체 (실패해도 빌드는 계속)
+        working-directory: capacitor-app
+        run: |
+          SRC=assets/icon-512.png
+          if [ ! -f "$SRC" ] || ! command -v convert >/dev/null 2>&1; then
+            echo "아이콘 교체 건너뜀 - 기본 아이콘 유지"
+            exit 0
+          fi
+          for pair in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+            d=${pair%%:*}; px=${pair##*:}
+            dir=android/app/src/main/res/mipmap-$d
+            [ -d "$dir" ] || continue
+            convert "$SRC" -resize "${px}x${px}" "$dir/ic_launcher.png" 2>/dev/null || continue
+            cp "$dir/ic_launcher.png" "$dir/ic_launcher_round.png"
+            [ -f "$dir/ic_launcher_foreground.png" ] && cp "$dir/ic_launcher.png" "$dir/ic_launcher_foreground.png"
+          done
+          rm -rf android/app/src/main/res/mipmap-anydpi-v26
+          echo "아이콘 교체 완료"
+
+      - name: 웹 화면 · 플러그인 동기화
+        working-directory: capacitor-app
+        run: npx cap sync android
+
+      - name: 디버그 APK 빌드
+        working-directory: capacitor-app/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: APK 확인 · 업로드
+        uses: actions/upload-artifact@v4
+        with:
+          name: lotto-debug-apk
+          path: capacitor-app/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
