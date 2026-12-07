@@ -1,0 +1,26 @@
+{
+  "name": "lotto-fortune-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "운세로또 - 내 운세를 믿어보자 (Capacitor Android shell)",
+  "license": "UNLICENSED",
+  "scripts": {
+    "add:android": "cap add android",
+    "sync": "cap sync android",
+    "copy": "cap copy android",
+    "open:android": "cap open android",
+    "build:debug": "cd android && ./gradlew assembleDebug",
+    "build:release": "cd android && ./gradlew bundleRelease"
+  },
+  "dependencies": {
+    "@capacitor-community/admob": "9.0.0",
+    "@capacitor/android": "9.1.0",
+    "@capacitor/core": "9.1.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.1.0"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

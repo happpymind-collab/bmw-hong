@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>개인정보처리방침 · 운세로또</title>
+<meta name="description" content="운세로또(내 운세를 믿어보자) 개인정보처리방침. 생년월일과 저장 기록은 서버로 전송하지 않고 기기 안에만 저장합니다.">
+<meta name="theme-color" content="#f2e7d3">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<style>
+  :root{
+    --paper:#f2e7d3;
+    --paper-2:#fbf4e5;
+    --card:#fdf8ec;
+    --ink:#2b241c;
+    --ink-2:#5f5344;
+    --ink-3:#8d806c;
+    --line:rgba(122,94,48,.24);
+    --line-soft:rgba(122,94,48,.13);
+    --gold:#b3872a;
+    --emerald:#0f5a4b;
+    --vermilion:#bd3a2c;
+    --radius:18px;
+    --shadow:0 24px 46px -30px rgba(74,52,18,.55);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 600px at 50% -10%, #fff8e9 0%, rgba(255,248,233,0) 60%),
+      var(--paper);
+    color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    line-height:1.75;
+    font-size:16px;
+    word-break:keep-all;
+    overflow-wrap:anywhere;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:36px 22px 72px}
+  .top{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+  .top img{width:44px;height:44px;border-radius:12px;box-shadow:0 6px 14px -8px rgba(0,0,0,.4)}
+  .top .brand{font-weight:700;letter-spacing:.02em}
+  .top .brand small{display:block;font-weight:500;font-size:12.5px;color:var(--ink-3);letter-spacing:.14em}
+  header.doc{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:26px 24px 22px;
+    box-shadow:var(--shadow);
+    margin-bottom:26px;
+    position:relative;
+    overflow:hidden;
+  }
+  header.doc::after{
+    content:"";position:absolute;inset:10px;border:1px solid var(--line-soft);border-radius:12px;pointer-events:none;
+  }
+  .eyebrow{font-size:12px;letter-spacing:.22em;color:var(--gold);font-weight:700;margin:0 0 8px}
+  h1{
+    margin:0 0 10px;
+    font-family:"Noto Serif KR","Nanum Myeongjo",serif;
+    font-size:clamp(26px,6vw,34px);
+    line-height:1.3;
+    letter-spacing:-.01em;
+    color:var(--emerald);
+  }
+  .meta{margin:0;font-size:13.5px;color:var(--ink-2)}
+  .meta span{display:inline-block;margin-right:14px}
+  .summary{
+    display:flex;gap:12px;
+    background:linear-gradient(180deg,#0f5a4b,#0b4a3e);
+    color:#f7efdd;
+    border-radius:14px;
+    padding:16px 18px;
+    margin:18px 0 0;
+    font-size:14.5px;
+    line-height:1.65;
+    box-shadow:0 14px 26px -20px rgba(15,90,75,.9);
+  }
+  .summary p{color:#f2ead8;margin:0}
+  .summary b{color:#f3d792}
+  .summary .ico{font-size:20px;line-height:1.2;flex:none}
+  nav.toc{
+    background:var(--paper-2);
+    border:1px solid var(--line-soft);
+    border-radius:14px;
+    padding:16px 18px;
+    margin:0 0 30px;
+    font-size:14px;
+  }
+  nav.toc strong{display:block;font-size:12px;letter-spacing:.16em;color:var(--gold);margin-bottom:8px}
+  nav.toc ol{margin:0;padding-left:18px;columns:2;column-gap:26px}
+  nav.toc li{margin:3px 0;break-inside:avoid}
+  nav.toc a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid transparent}
+  nav.toc a:hover{color:var(--emerald);border-bottom-color:var(--line)}
+  section{margin:0 0 30px;scroll-margin-top:16px}
+  h2{
+    display:flex;align-items:baseline;gap:10px;
+    margin:0 0 12px;
+    font-family:"Noto Serif KR","Nanum Myeongjo",serif;
+    font-size:19px;
+    line-height:1.45;
+    color:var(--ink);
+  }
+  h2 .no{
+    flex:none;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:12px;font-weight:700;color:var(--gold);
+    border:1px solid var(--line);border-radius:6px;
+    padding:1px 6px;transform:translateY(-2px);
+  }
+  h3{margin:20px 0 8px;font-size:15.5px;color:var(--emerald)}
+  p{margin:0 0 10px;color:var(--ink-2)}
+  p.lead{color:var(--ink)}
+  ul,ol{margin:0 0 10px;padding-left:20px;color:var(--ink-2)}
+  li{margin:5px 0}
+  li b,p b{color:var(--ink)}
+  .box{
+    background:var(--paper-2);
+    border:1px solid var(--line-soft);
+    border-left:3px solid var(--gold);
+    border-radius:10px;
+    padding:13px 16px;
+    margin:12px 0 4px;
+    font-size:14.5px;
+  }
+  .box.warn{border-left-color:var(--vermilion)}
+  .box p:last-child{margin-bottom:0}
+  table{width:100%;border-collapse:collapse;margin:10px 0 6px;font-size:14px}
+  caption{caption-side:top;text-align:left;font-size:12.5px;color:var(--ink-3);margin-bottom:6px}
+  th,td{border:1px solid var(--line-soft);padding:9px 10px;vertical-align:top;text-align:left;color:var(--ink-2)}
+  th{background:var(--paper-2);color:var(--ink);font-weight:600;white-space:nowrap}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;background:var(--paper-2);border:1px solid var(--line-soft);border-radius:5px;padding:1px 5px;color:var(--emerald)}
+  a{color:var(--emerald);text-underline-offset:2px}
+  .contact{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:20px 22px;
+    box-shadow:var(--shadow);
+  }
+  .fill{
+    display:inline-block;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:13.5px;color:var(--vermilion);
+    background:#fdf3ef;border:1px dashed rgba(189,58,44,.45);
+    border-radius:6px;padding:1px 8px;margin:0 2px;
+  }
+  footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line-soft);font-size:12.5px;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between}
+  footer a{color:var(--ink-3)}
+  @media (max-width:520px){
+    .wrap{padding:24px 16px 56px}
+    header.doc{padding:22px 18px 18px}
+    nav.toc ol{columns:1}
+    table,thead,tbody,tr,th,td{display:block}
+    caption{display:block;width:100%;margin-bottom:8px}
+    thead{display:none}
+    tr{border:1px solid var(--line-soft);border-radius:8px;margin-bottom:8px;background:var(--paper-2)}
+    th,td{border:0;padding:6px 12px}
+    td[data-label]::before{content:attr(data-label);display:block;font-size:11px;letter-spacing:.04em;color:var(--ink-3);margin-bottom:1px}
+    td:first-child{font-weight:600;color:var(--ink);padding-top:10px}
+  }
+  @media print{
+    body{background:#fff}
+    header.doc,.contact,.summary{box-shadow:none}
+    nav.toc{display:none}
+    .wrap{max-width:none;padding:0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <img src="icon-192.png" alt="운세로또 아이콘" width="44" height="44">
+    <div class="brand"><small>내 운세를 믿어보자</small>운세로또</div>
+  </div>
+
+  <header class="doc">
+    <p class="eyebrow">PRIVACY POLICY</p>
+    <h1>개인정보처리방침</h1>
+    <p class="meta"><span>시행일 2026년 12월 7일</span><span>버전 1.0</span></p>
+    <div class="summary">
+      <span class="ico" aria-hidden="true">🔒</span>
+      <p><b>운세로또는 이용자의 생년월일과 저장한 기록을 서버로 보내지 않습니다.</b><br>
+      입력한 생년월일과 뽑은 번호 기록은 이용자 기기 안(앱 저장 공간)에만 남고, 앱을 지우면 함께 지워집니다.</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="목차">
+    <strong>CONTENTS</strong>
+    <ol>
+      <li><a href="#s1">총칙</a></li>
+      <li><a href="#s2">수집하는 개인정보</a></li>
+      <li><a href="#s3">기기 안에 저장되는 정보</a></li>
+      <li><a href="#s4">광고와 제3자 서비스</a></li>
+      <li><a href="#s5">개인정보의 제3자 제공 및 국외 이전</a></li>
+      <li><a href="#s6">이용자의 권리와 행사 방법</a></li>
+      <li><a href="#s7">아동의 개인정보</a></li>
+      <li><a href="#s8">안전성 확보 조치</a></li>
+      <li><a href="#s9">처리방침의 변경</a></li>
+      <li><a href="#s10">문의처</a></li>
+    </ol>
+  </nav>
+
+  <section id="s1">
+    <h2><span class="no">01</span>총칙</h2>
+    <p class="lead">운세로또(이하 “앱”)는 이용자의 개인정보를 소중하게 생각하며, 「개인정보 보호법」 등 관련 법령을 지키기 위해 이 개인정보처리방침을 두고 있습니다.</p>
+    <p>이 방침은 앱이 어떤 정보를 어떤 목적으로 다루고, 이용자가 그 정보를 어떻게 확인·삭제할 수 있는지를 설명합니다. 앱을 설치하거나 사용하면 이 방침의 내용에 동의한 것으로 봅니다.</p>
+  </section>
+
+  <section id="s2">
+    <h2><span class="no">02</span>수집하는 개인정보</h2>
+    <p class="lead">앱은 회원가입이 없고, 개발자의 서버로 전송되어 보관되는 개인정보가 없습니다.</p>
+    <ul>
+      <li><b>수집하지 않는 정보</b> — 이름, 전화번호, 이메일, 주소, 계정 정보, 위치 정보, 연락처, 사진, 결제 정보</li>
+      <li><b>서버 전송 없음</b> — 생년월일과 뽑은 번호 기록은 기기 밖으로 나가지 않으며, 개발자는 이를 열람할 수 없습니다.</li>
+      <li><b>광고</b> — 앱에 구글 AdMob 광고가 게재되는 경우, 광고 제공을 위해 구글의 광고 SDK가 기기 식별자 등을 처리할 수 있습니다. 자세한 내용은 <a href="#s4">4. 광고와 제3자 서비스</a>를 봐 주세요.</li>
+    </ul>
+  </section>
+
+  <section id="s3">
+    <h2><span class="no">03</span>기기 안에 저장되는 정보</h2>
+    <p>앱은 서비스 제공을 위해 아래 정보를 이용자 기기의 앱 저장 공간(<code>localStorage</code>)에만 저장합니다.</p>
+    <table>
+      <caption>기기 내 저장 항목 (모두 이용자가 지우거나 앱을 삭제할 때까지 기기 안에만 보관)</caption>
+      <thead><tr><th>항목</th><th>쓰는 이유</th></tr></thead>
+      <tbody>
+        <tr><td>생년월일</td><td>사주 기준 오늘의 운세와 행운 숫자를 계산</td></tr>
+        <tr><td>뽑은 번호 기록</td><td>최근에 뽑은 5게임을 다시 보여 주기 위해 (최대 30개)</td></tr>
+        <tr><td>화면 설정</td><td>밝은 화면·어두운 화면 선택 유지</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>이 정보는 <b>암호화되지 않은 일반 텍스트</b>로 기기 안에 저장되며, 개발자나 다른 사람에게 전송되지 않습니다.</li>
+      <li>앱의 <b>‘기록 저장’ 목록에서 삭제</b>하거나, 휴대폰 설정에서 <b>앱 데이터를 삭제</b> 또는 <b>앱을 삭제</b>하면 함께 지워집니다.</li>
+      <li>기기 백업 기능을 켜 두었다면 백업본에 포함될 수 있습니다. 이는 이용자의 휴대폰·계정 설정에 따릅니다.</li>
+    </ul>
+    <div class="box">
+      <p>운세는 입력한 생년월일의 숫자를 조합해 계산하며, 생년월일 자체를 다른 곳에 조회하거나 저장하지 않습니다.</p>
+    </div>
+  </section>
+
+  <section id="s4">
+    <h2><span class="no">04</span>광고와 제3자 서비스</h2>
+    <p>앱은 무료로 제공되며, 운영을 위해 <b>구글 AdMob</b> 광고를 게재할 수 있습니다. 광고가 게재될 때 구글과 그 광고 파트너는 아래와 같은 정보를 처리할 수 있습니다.</p>
+    <ul>
+      <li><b>처리될 수 있는 정보</b> — 광고 ID(Android 광고 ID)·앱 세트 ID, IP 주소로 추정한 대략적인 지역, 기기 종류·운영체제·언어, 앱 실행·탭·광고 노출·클릭 같은 이용 기록, 앱과 SDK의 성능·오류 진단 정보</li>
+      <li><b>목적</b> — 광고 게재와 빈도 제한, 부정한 광고 클릭·이용 방지, 광고 효과와 앱 성능 측정</li>
+      <li><b>개발자가 받는 것</b> — 개발자는 개별 이용자를 알아볼 수 있는 정보를 받지 않고, 광고 수익에 대한 통계만 받습니다.</li>
+    </ul>
+    <p>구글의 정보 처리에 대한 자세한 내용과 선택 방법은 아래에서 확인할 수 있습니다.</p>
+    <ul>
+      <li>Google 개인정보처리방침 — <a href="https://policies.google.com/privacy?hl=ko" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a></li>
+      <li>Google 광고 및 맞춤 광고 안내 — <a href="https://policies.google.com/technologies/ads?hl=ko" target="_blank" rel="noopener noreferrer">policies.google.com/technologies/ads</a></li>
+      <li>광고 ID 재설정·삭제 — 휴대폰 <b>설정 → Google → 광고</b>에서 ‘광고 ID 삭제’ 또는 ‘광고 ID 재설정’을 선택</li>
+    </ul>
+    <p>앱은 유럽 경제 지역 등 동의가 필요한 지역에서 구글의 동의 관리 도구(UMP)를 통해 광고 동의를 받을 수 있습니다.</p>
+    <div class="box warn">
+      <p>앱은 <b>광고를 클릭하도록 유도하는 배치</b>를 하지 않습니다. 광고는 화면 아래 배너 또는 번호를 다시 뽑을 때 가끔 나오는 전면 광고 형태로만 표시됩니다.</p>
+    </div>
+  </section>
+
+  <section id="s5">
+    <h2><span class="no">05</span>개인정보의 제3자 제공 및 국외 이전</h2>
+    <p>개발자는 이용자의 개인정보를 판매하거나 제3자에게 제공하지 않습니다. 다만 광고 게재를 위해 아래와 같이 국외 사업자에게 정보가 처리될 수 있습니다.</p>
+    <table>
+      <thead><tr><th>이전받는 자</th><th>이전 국가</th><th>항목</th><th>목적·보유 기간</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Google LLC (AdMob, Google Mobile Ads SDK)</td>
+          <td data-label="이전 국가">미국</td>
+          <td data-label="이전 항목">광고 ID·앱 세트 ID, IP 기반 대략적 지역, 기기·앱 정보, 앱 이용·광고 노출·클릭 기록, 진단 정보</td>
+          <td data-label="목적·보유 기간">광고 게재·측정·부정 이용 방지. 보유 기간은 구글의 개인정보처리방침에 따름.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>국외 이전을 원하지 않는 경우 휴대폰 설정에서 광고 ID를 삭제할 수 있습니다. 다만 이 경우에도 광고는 표시될 수 있으며, 맞춤 광고가 아닌 일반 광고로 제공됩니다.</p>
+  </section>
+
+  <section id="s6">
+    <h2><span class="no">06</span>이용자의 권리와 행사 방법</h2>
+    <p>이용자는 언제든지 자신의 정보를 확인하고 지울 수 있습니다.</p>
+    <ul>
+      <li><b>기기 안의 정보 삭제</b> — 앱의 ‘저장한 기록’에서 기록을 지우거나, 휴대폰 설정 → 애플리케이션 → 운세로또 → 저장 공간 → 데이터 삭제, 또는 앱 삭제</li>
+      <li><b>생년월일 변경</b> — 앱에서 새 생년월일을 입력하면 이전 값이 바뀝니다.</li>
+      <li><b>광고 맞춤 설정</b> — 휴대폰 설정 → Google → 광고에서 광고 ID를 재설정하거나 삭제</li>
+      <li><b>문의</b> — 아래 문의처로 요청하면 확인 후 처리해 드립니다.</li>
+    </ul>
+    <p>개발자는 서버에 이용자 정보를 보관하지 않으므로, 개발자에게 삭제를 요청할 별도의 서버 기록은 없습니다.</p>
+  </section>
+
+  <section id="s7">
+    <h2><span class="no">07</span>아동의 개인정보</h2>
+    <p>앱은 만 14세 미만 아동을 대상으로 하지 않으며, 아동의 개인정보를 알면서 수집하지 않습니다. 보호자가 아동의 정보가 처리되었다고 판단되면 문의처로 알려 주세요. 확인 후 지체 없이 조치하겠습니다.</p>
+  </section>
+
+  <section id="s8">
+    <h2><span class="no">08</span>안전성 확보 조치</h2>
+    <ul>
+      <li>개발자는 이용자의 생년월일과 기록을 서버에 저장하지 않아, 유출될 서버 데이터가 없습니다.</li>
+      <li>앱은 HTTPS로 배포되며, 광고 SDK와의 통신도 구글의 보안 연결을 사용합니다.</li>
+      <li>기기 안의 정보는 이용자 기기의 잠금·암호 설정에 따라 보호됩니다.</li>
+    </ul>
+  </section>
+
+  <section id="s9">
+    <h2><span class="no">09</span>처리방침의 변경</h2>
+    <p>앱의 기능이나 광고 방식이 바뀌면 이 방침을 고칠 수 있습니다. 중요한 변경이 있을 때는 앱 화면 또는 이 페이지를 통해 알리고, 시행일 전에 최소 7일 이상 미리 안내합니다. 변경된 방침은 이 페이지에 게시한 날부터 적용됩니다.</p>
+  </section>
+
+  <section id="s10">
+    <h2><span class="no">10</span>문의처</h2>
+    <div class="contact">
+      <p class="lead"><b>운세로또 개인정보 담당</b></p>
+      <ul>
+        <li>개인정보처리자(운영자): 윤리</li>
+        <li>이메일: <a href="mailto:jezuz@naver.com">jezuz@naver.com</a></li>
+        <li>앱: 운세로또 — 내 운세를 믿어보자</li>
+      </ul>
+      <p>문의하실 때 앱 이름과 함께 휴대폰 기종·안드로이드 버전을 적어 주시면 더 빠르게 도와드릴 수 있습니다.</p>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 운세로또. 재미와 참고용 앱이며, 복권을 판매·구매하지 않습니다.</span>
+    <a href="./">앱으로 돌아가기</a>
+  </footer>
+
+</div>
+</body>
+</html>

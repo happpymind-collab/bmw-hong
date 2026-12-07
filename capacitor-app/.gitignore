@@ -1,0 +1,15 @@
+# 의존성·빌드 산출물
+node_modules/
+package-lock.json
+
+# 안드로이드 빌드 산출물
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/capacitor-cordova-android-plugins/
+
+# 서명 키는 절대 올리지 않습니다
+*.jks
+*.keystore
+keystore.properties

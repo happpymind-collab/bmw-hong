@@ -1,0 +1,11 @@
+{
+  "appId": "com.happpymind.lottofortune",
+  "appName": "운세로또",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
