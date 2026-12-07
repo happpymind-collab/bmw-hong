@@ -615,6 +615,128 @@
   .toast.on{opacity:1; transform:translate(-50%, 0)}
 
   /* ── 넓은 화면 ──────────────────────────── */
+  /* ── 오늘의 운세 자세히 보기 ─────────────── */
+  .detail-btn{
+    width:100%; margin-top:13px; padding:10px 12px 11px; border-radius:14px;
+    display:flex; align-items:center; gap:10px; text-align:left;
+    background:linear-gradient(140deg, rgba(217,179,88,.22), rgba(217,179,88,.06));
+    border:1px solid rgba(217,179,88,.55);
+    transition:transform .12s ease, background .2s ease;
+  }
+  :root[data-theme="dark"] .detail-btn{background:linear-gradient(140deg, rgba(217,179,88,.16), rgba(217,179,88,.04))}
+  .detail-btn:active{transform:scale(.99); background:rgba(217,179,88,.26)}
+  .detail-btn .db-ico{
+    flex:0 0 30px; width:30px; height:30px; border-radius:10px; display:grid; place-items:center;
+    font-size:15px; background:rgba(255,255,255,.55); border:1px solid rgba(217,179,88,.35);
+  }
+  :root[data-theme="dark"] .detail-btn .db-ico{background:rgba(255,255,255,.07)}
+  .detail-btn .db-txt{flex:1 1 auto; min-width:0}
+  .detail-btn .db-txt b{display:block; font-size:13.5px; font-weight:700; color:var(--ink); letter-spacing:-.01em}
+  .detail-btn .db-txt small{display:block; margin-top:2px; font-size:10.5px; color:var(--ink-3); letter-spacing:.01em}
+  .detail-btn .db-arrow{flex:0 0 auto; font-size:13px; font-weight:700; color:var(--gold)}
+
+  #detailSheet .sheet{max-height:90vh; padding:10px 16px calc(16px + env(safe-area-inset-bottom))}
+  .fs-hero{
+    position:relative; overflow:hidden; border-radius:16px; padding:13px 14px 14px;
+    background:linear-gradient(160deg, rgba(217,179,88,.2), rgba(217,179,88,.05));
+    border:1px solid rgba(217,179,88,.4);
+  }
+  .fs-hero::after{
+    content:'運'; position:absolute; right:-6px; bottom:-36px;
+    font-family:'Hahmlet', serif; font-size:96px; line-height:1;
+    color:var(--ink); opacity:.04; pointer-events:none;
+  }
+  .fs-saju{display:flex; flex-wrap:wrap; gap:5px; position:relative}
+  .fs-saju span{
+    font-size:10.5px; font-weight:600; color:var(--ink-2); padding:3px 8px; border-radius:999px;
+    background:rgba(255,255,255,.5); border:1px solid var(--line-soft); white-space:nowrap;
+  }
+  :root[data-theme="dark"] .fs-saju span{background:rgba(255,255,255,.06)}
+  .fs-saju span.hot{color:var(--gold); border-color:rgba(217,179,88,.48); background:rgba(217,179,88,.18)}
+  .fs-scoreline{display:flex; align-items:baseline; gap:6px; margin-top:11px; position:relative}
+  .fs-scoreline b{font-family:'JetBrains Mono', monospace; font-size:30px; font-weight:700; line-height:1}
+  .fs-scoreline i{font-style:normal; font-size:11.5px; color:var(--ink-3)}
+  .fs-scoreline em{margin-left:auto; font-style:normal; font-size:10.5px; font-weight:700; color:var(--gold); letter-spacing:.02em}
+  .fs-headline{
+    margin:7px 0 0; font-family:'Hahmlet', serif; font-size:16.5px; font-weight:600;
+    line-height:1.45; letter-spacing:-.02em; word-break:keep-all; position:relative;
+  }
+  .fs-oneline{margin:6px 0 0; font-size:12.2px; line-height:1.62; color:var(--ink-2); word-break:keep-all; position:relative}
+
+  .fs-sec{margin-top:18px}
+  .fs-sec-head{display:flex; align-items:center; gap:7px; margin-bottom:9px}
+  .fs-sec-head h4{margin:0; font-family:'Hahmlet', serif; font-size:14.5px; font-weight:600; letter-spacing:-.01em; white-space:nowrap}
+  .fs-sec-head .rule{flex:1 1 auto; min-width:6px; height:1px; background:var(--line-soft)}
+  .fs-sec-head .tag{font-size:9px; color:var(--ink-3); letter-spacing:.1em; white-space:nowrap}
+  .fs-body{margin:0; font-size:12.7px; line-height:1.78; color:var(--ink-2); word-break:keep-all}
+  .fs-body + .fs-body{margin-top:7px}
+
+  .fs-flow{display:flex; flex-direction:column; gap:7px; margin-top:11px}
+  .flow{display:flex; gap:9px; padding:9px 10px 10px; border-radius:12px; background:rgba(122,94,48,.05); border:1px solid var(--line-soft)}
+  :root[data-theme="dark"] .flow{background:rgba(255,255,255,.03)}
+  .flow-ico{
+    flex:0 0 23px; width:23px; height:23px; border-radius:8px; display:grid; place-items:center;
+    font-size:12px; background:rgba(217,179,88,.17); border:1px solid rgba(217,179,88,.3);
+  }
+  .flow-body{min-width:0}
+  .flow-body b{display:block; font-size:10px; font-weight:700; letter-spacing:.05em; color:var(--gold); margin-bottom:2px}
+  .flow-body p{margin:0; font-size:12.1px; line-height:1.62; color:var(--ink-2); word-break:keep-all}
+
+  .cat{display:flex; flex-direction:column; gap:7px}
+  .cat-card{padding:10px 11px 11px; border-radius:13px; background:rgba(122,94,48,.045); border:1px solid var(--line-soft)}
+  :root[data-theme="dark"] .cat-card{background:rgba(255,255,255,.028)}
+  .cat-head{display:flex; align-items:center; gap:7px}
+  .cat-head .ci{flex:0 0 17px; font-size:14px; text-align:center}
+  .cat-head b{font-size:12.5px; font-weight:700; letter-spacing:-.01em; min-width:0}
+  .cat-stars{margin-left:auto; flex:0 0 auto; font-size:11px; letter-spacing:1.2px; color:var(--gold-2); white-space:nowrap}
+  .cat-stars .off{color:var(--ink-3); opacity:.4}
+  .cat-card p{margin:6px 0 0; font-size:12.2px; line-height:1.72; color:var(--ink-2); word-break:keep-all}
+
+  .tick-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .tick{padding:10px 11px 11px; border-radius:13px; border:1px solid var(--line-soft); background:rgba(122,94,48,.045); min-width:0}
+  :root[data-theme="dark"] .tick{background:rgba(255,255,255,.028)}
+  .tick.keep{border-color:rgba(20,115,95,.36); background:rgba(20,115,95,.08)}
+  :root[data-theme="dark"] .tick.keep{border-color:rgba(28,125,104,.5); background:rgba(28,125,104,.13)}
+  .tick.avoid{border-color:rgba(189,58,44,.32); background:rgba(189,58,44,.07)}
+  :root[data-theme="dark"] .tick.avoid{border-color:rgba(226,88,74,.42); background:rgba(226,88,74,.1)}
+  .tick h5{margin:0 0 7px; font-size:11px; font-weight:700; letter-spacing:.02em; display:flex; align-items:center; gap:4px}
+  .tick.keep h5{color:var(--emerald)}
+  :root[data-theme="dark"] .tick.keep h5{color:#5cbfa3}
+  .tick.avoid h5{color:var(--vermilion)}
+  .tick ul{margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:6px}
+  .tick li{font-size:11.7px; line-height:1.55; color:var(--ink-2); word-break:keep-all; padding-left:8px; position:relative}
+  .tick li::before{content:''; position:absolute; left:0; top:7px; width:3px; height:3px; border-radius:50%; background:currentColor; opacity:.5}
+  .tick li b{display:block; font-size:9.5px; font-weight:700; letter-spacing:.06em; color:var(--ink-3); margin-bottom:1px}
+
+  .luck-box{padding:11px 11px 12px; border-radius:14px; background:rgba(217,179,88,.1); border:1px solid rgba(217,179,88,.4)}
+  .luck-row{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:5px}
+  .luck-cell2{min-width:0; text-align:center; padding:7px 3px 8px; border-radius:10px; background:rgba(255,255,255,.45); border:1px solid var(--line-soft)}
+  :root[data-theme="dark"] .luck-cell2{background:rgba(255,255,255,.05)}
+  .luck-cell2 .lb{display:block; font-size:8.5px; letter-spacing:.02em; color:var(--ink-3); margin-bottom:4px; white-space:nowrap}
+  .luck-cell2 .vl{display:block; font-size:11.5px; font-weight:700; color:var(--ink); line-height:1.3; word-break:keep-all}
+  .luck-cell2 .vl.num{font-family:'JetBrains Mono', monospace; color:var(--gold); font-size:10.5px; letter-spacing:-.02em}
+  .luck-cell2 .dot{
+    display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:3px; vertical-align:middle;
+    box-shadow:inset 0 -1px 2px rgba(0,0,0,.25), 0 0 0 1px rgba(255,255,255,.6);
+  }
+  .fs-note{margin:9px 0 0; font-size:12.2px; line-height:1.76; color:var(--ink-2); word-break:keep-all}
+
+  .fs-cta{
+    width:100%; height:50px; border-radius:14px;
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    font-family:'Hahmlet', serif; font-size:15.5px; font-weight:600; color:var(--btn-ink);
+    background:linear-gradient(140deg, #14735f, var(--emerald) 45%, var(--emerald-2));
+    box-shadow:inset 0 0 0 1px rgba(217,179,88,.45), 0 10px 20px -14px rgba(10,63,53,.95);
+  }
+  .fs-cta:active{transform:translateY(1px) scale(.995)}
+  .fs-cta .clover{width:18px; height:18px; color:#ecd394; flex:0 0 18px}
+  .fs-foot-close{
+    width:100%; height:42px; margin-top:8px; border-radius:12px; font-size:12.5px; font-weight:600;
+    color:var(--ink-3); border:1px solid var(--line-soft); background:rgba(255,255,255,.25);
+  }
+  :root[data-theme="dark"] .fs-foot-close{background:rgba(255,255,255,.04)}
+  .fs-stamp{margin:11px 0 2px; text-align:center; font-family:'JetBrains Mono', monospace; font-size:9px; letter-spacing:.2em; color:var(--ink-3); opacity:.55}
+
   @media (min-width: 780px){
     .page{max-width:1040px; padding:30px 32px calc(42px + env(safe-area-inset-bottom))}
     .brand h1{font-size:24px}
@@ -715,6 +837,15 @@
         </div>
 
         <p class="reading" id="reading">생년월일을 넣으면 오늘의 운세가 여기에 나와요.</p>
+
+        <button class="detail-btn" id="detailBtn" type="button" aria-haspopup="dialog">
+          <span class="db-ico" aria-hidden="true">📖</span>
+          <span class="db-txt">
+            <b>오늘의 운세 자세히 보기</b>
+            <small>총운 · 시간대 흐름 · 4대 운세 · 행운 풀이</small>
+          </span>
+          <span class="db-arrow" aria-hidden="true">›</span>
+        </button>
 
         <div class="fortune-detail" id="fortuneDetail">
           <div class="fd">
@@ -869,6 +1000,63 @@
       <button class="x-btn" type="button" data-close="recSheet" aria-label="닫기">✕</button>
     </div>
     <div class="rec-list" id="recList"></div>
+  </div>
+</div>
+
+<!-- 상세 운세 시트 -->
+<div class="sheet-wrap" id="detailSheet" role="dialog" aria-modal="true" aria-label="오늘의 운세 자세히 보기">
+  <div class="sheet">
+    <div class="grabber"></div>
+    <div class="sheet-head">
+      <h3>📖 오늘의 운세 자세히<span class="sub" id="dsDate">사주 흐름 풀이</span></h3>
+      <button class="x-btn" type="button" data-close="detailSheet" aria-label="닫기">✕</button>
+    </div>
+
+    <div class="fs-hero">
+      <div class="fs-saju" id="dsSaju"></div>
+      <div class="fs-scoreline"><b id="dsScore">0</b><i>점 / 100</i><em id="dsGrade">—</em></div>
+      <p class="fs-headline" id="dsHeadline">—</p>
+      <p class="fs-oneline" id="dsOneline"></p>
+    </div>
+
+    <div class="fs-sec">
+      <div class="fs-sec-head"><h4>🔮 오늘의 총운</h4><span class="rule"></span><span class="tag">TOTAL</span></div>
+      <div id="dsTotal"></div>
+      <div class="fs-flow" id="dsFlow"></div>
+    </div>
+
+    <div class="fs-sec">
+      <div class="fs-sec-head"><h4>4대 운세</h4><span class="rule"></span><span class="tag">BY CATEGORY</span></div>
+      <div class="cat" id="dsCats"></div>
+    </div>
+
+    <div class="fs-sec">
+      <div class="fs-sec-head"><h4>오늘의 선택</h4><span class="rule"></span><span class="tag">DO / DON'T</span></div>
+      <div class="tick-grid" id="dsTick"></div>
+    </div>
+
+    <div class="fs-sec">
+      <div class="fs-sec-head"><h4>🍀 행운 번호 · 기운 풀이</h4><span class="rule"></span><span class="tag">LUCK</span></div>
+      <div class="luck-box">
+        <div class="luck-row" id="dsLuckRow"></div>
+        <p class="fs-note" id="dsLuckNote"></p>
+      </div>
+    </div>
+
+    <div class="fs-sec">
+      <button class="fs-cta" id="dsDrawBtn" type="button">
+        <svg class="clover" viewBox="0 0 24 24" aria-hidden="true">
+          <g fill="currentColor">
+            <circle cx="8.6" cy="8.6" r="5"/><circle cx="15.4" cy="8.6" r="5"/>
+            <circle cx="8.6" cy="15.4" r="5"/><circle cx="15.4" cy="15.4" r="5"/>
+          </g>
+          <path class="stem" d="M12 16.2c0 3-1 4.9-3.1 6.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+        <span>이 기운으로 로또 번호 뽑기</span>
+      </button>
+      <button class="fs-foot-close" type="button" data-close="detailSheet">닫기</button>
+      <p class="fs-stamp">운세로또 · 재미로 보는 풀이</p>
+    </div>
   </div>
 </div>
 
@@ -1071,6 +1259,565 @@
     { label:'오후 7–9시', tag:'휴식' }, { label:'밤 9–11시', tag:'영감' }
   ];
 
+  /* ── 상세 운세: 문장 풀 ────────────────── */
+  var D_OPEN = {
+    high: [
+      '오늘은 기다리던 일이 생각보다 수월하게 풀리는 날이에요.',
+      '하루의 문이 조금 넓게 열려 있어요. 평소보다 한 걸음 더 나가도 괜찮아요.',
+      '막혀 있던 자리가 스르르 풀리고, 손에 쥐는 것이 생기는 하루예요.',
+      '오늘의 기운이 등을 밀어줘요. 시작한 일이 끝까지 이어지기 좋은 날이에요.',
+      '작은 결심이 큰 결과로 이어지는 날이에요. 미뤄둔 일을 꺼내기 좋아요.'
+    ],
+    good: [
+      '큰 굴곡 없이 잔잔하게 흐르는 날이에요.',
+      '한 걸음씩 쌓는 만큼 그대로 남는 하루예요.',
+      '조용하지만 단단한 날이에요. 정성 들인 일이 모양을 갖춰요.',
+      '평소의 루틴이 나를 지켜주는 날이에요. 무리하지 않으면 충분히 좋아요.',
+      '사람과 일 사이의 온도가 고르게 유지되는 하루예요.'
+    ],
+    mid: [
+      '흐름이 잠잠한 대신, 쉬어갈 자리가 생기는 날이에요.',
+      '서두르면 놓치고 차분하면 얻는 날이에요.',
+      '특별한 일보다 평소대로가 잘 맞는 하루예요.',
+      '정리하고 비우면 트이는 날이에요. 비운 자리에 다음이 들어와요.',
+      '마음이 조금 분주할 수 있어요. 순서를 정해두면 편안해져요.'
+    ],
+    low: [
+      '오늘은 앞으로 나가기보다 몸과 마음을 챙기는 쪽이 이득이에요.',
+      '힘을 아껴두는 게 오히려 지혜로운 날이에요.',
+      '작은 일에 마음이 흔들릴 수 있어요. 결정은 내일로 미뤄도 괜찮아요.',
+      '잠깐 멈춰 서면 보이지 않던 것이 보이는 하루예요.',
+      '속도를 낮추면 길이 넓어지는 날이에요.'
+    ]
+  };
+
+  var D_CORE = [
+    '아침에 정한 순서대로 하나씩 처리하면, 저녁에는 생각보다 많은 것을 해낸 자신을 발견하게 돼요.',
+    '말을 아끼고 표정을 부드럽게 하면 오늘 꼬일 뻔한 일도 두세 번은 넘어가요.',
+    '누군가에게 먼저 손을 내미는 쪽이 결국 더 많이 얻어요.',
+    '돈이 오가는 자리에서는 한 번 더 확인하는 습관이 오늘의 운을 지켜줘요.',
+    '몸이 보내는 작은 신호를 무시하지 마세요. 물 한 잔이 운의 속도를 바꿔요.',
+    '미뤄둔 연락 하나가 생각지 못한 기회를 데려와요.',
+    '고민은 종이에 써보세요. 절반은 글자 위에서 사라져요.',
+    '익숙한 길에서 한 번쯤 고개를 들어보면 새 간판이 눈에 들어와요.',
+    '칭찬할 일이 보이면 그 자리에서 말하세요. 그 한마디가 오래 남아요.',
+    '오늘의 실수는 숨기지 말고 먼저 말하는 쪽이 유리해요.',
+    '결정을 미룰수록 답이 흐려져요. 오전에 하나만 정해보세요.',
+    '사람을 챙기는 데 쓴 시간은 결국 이자처럼 돌아와요.',
+    '계획의 여든만 채워도 충분한 날이에요. 나머지는 여유로 남겨두세요.',
+    '물건을 살 때는 값보다 오래 쓸 수 있는지를 먼저 보세요.',
+    '한 번 웃고 넘기면 될 일이 크게 번지지 않아요.'
+  ];
+
+  var D_CLOSE = [
+    '오늘 남긴 작은 친절이 다음 주의 좋은 소식이 돼요.',
+    '저녁에는 오늘 잘된 일 하나만 떠올려보세요. 그 기억이 내일의 힘이 돼요.',
+    '잠들기 전에 내일 할 일 세 개만 적어두면 아침이 가벼워져요.',
+    '오늘의 흐름을 거스르지 말고 따라가면 생각보다 편안해요.',
+    '필요한 것은 대부분 이미 손 닿는 곳에 있어요.',
+    '속도를 조금 늦추면 오늘의 운이 더 오래 머물러요.',
+    '누군가의 부탁을 거절해도 관계는 끊기지 않아요.',
+    '오늘 확인한 숫자와 약속은 반드시 메모해두세요.',
+    '한 번 쉬어간 자리에서 다음 방향이 보여요.',
+    '오늘의 선택이 다음 주까지 좋은 흐름으로 이어져요.',
+    '몸을 따뜻하게 하고 일찍 잠드는 것이 오늘의 마무리예요.',
+    '내일의 나에게 오늘 하루를 설명할 수 있게, 지금 한 가지만 더 해보세요.'
+  ];
+
+  var D_FLOW = {
+    morning: [
+      '오전에는 머리가 맑아요. 미뤄둔 정산과 서류를 먼저 꺼내면 술술 풀려요.',
+      '아침의 첫 대화가 하루의 온도를 정해요. 인사를 조금 더 밝게 해보세요.',
+      '오전 9시에서 11시 사이에 중요한 결정을 하세요. 판단이 가장 또렷한 시간이에요.',
+      '오전은 몸이 덜 깨어 있어요. 따뜻한 물 한 잔으로 시작하면 달라져요.',
+      '오전에 예약이나 약속을 잡으면 오후가 훨씬 여유로워져요.',
+      '오전에는 연락이 잘 닿아요. 미뤄둔 전화를 지금 걸어보세요.',
+      '아침에 정한 순서가 하루를 지켜줘요. 세 가지만 적고 시작하세요.',
+      '오전에는 작은 실수가 나올 수 있어요. 서두르지 않으면 괜찮아요.',
+      '오전에 정리한 자리에서 좋은 아이디어가 나와요.',
+      '아침 햇빛을 10분만 쬐면 오후의 집중이 달라져요.',
+      '오전에는 돈보다 일의 흐름을 보세요. 오후에 돈 이야기가 자연스럽게 붙어요.',
+      '오전의 칭찬 한마디가 하루 종일 도는 날이에요.',
+      '오전에 확인한 숫자는 오후에 다시 보지 않아도 돼요. 대신 적어두세요.',
+      '오전에는 몸이 무거울 수 있어요. 스트레칭 3분으로 깨워보세요.'
+    ],
+    afternoon: [
+      '오후에는 사람을 만나기에 좋은 시간이에요. 약속이 있다면 그 자리에서 답이 나와요.',
+      '점심 직후에는 판단이 흐려져요. 중요한 결정은 2시 이후로 미루세요.',
+      '오후 1시에서 3시는 집중이 잘 되는 구간이에요. 어려운 일을 이 시간에 두세요.',
+      '오후에는 말이 길어지기 쉬워요. 결론부터 말하면 관계가 편해져요.',
+      '오후에 들어온 부탁은 바로 답하지 말고 한 번 쉬었다 답해도 늦지 않아요.',
+      '오후 3시 이후에 좋은 소식이 붙을 수 있어요. 전화를 받을 준비를 해두세요.',
+      '오후에는 몸이 잠깐 처져요. 10분만 쉬면 저녁까지 갑니다.',
+      '오후에는 거래나 협의가 잘 풀려요. 숫자를 들고 가면 더 좋아요.',
+      '오후에는 감정이 앞서기 쉬워요. 한 번 숨을 고르면 말이 달라져요.',
+      '점심 약속이 있다면 그 자리에서 다음 약속을 잡아보세요.',
+      '오후에는 집중이 흩어져요. 한 가지 일만 남기고 나머지는 내려두세요.',
+      '오후 4시쯤 결제가 몰리는 날이에요. 목록을 보고 사면 새지 않아요.',
+      '오후에는 손님이나 동료의 말에서 힌트를 얻어요. 잘 들어보세요.',
+      '오후의 작은 친절이 저녁의 좋은 분위기로 돌아와요.'
+    ],
+    evening: [
+      '저녁에는 긴장이 풀려요. 오늘 잘된 일 하나만 떠올리면 마음이 가벼워져요.',
+      '밤에는 큰 결정을 하지 마세요. 내일 아침의 판단이 더 정확해요.',
+      '저녁 약속은 즐겁게 하되 일찍 마무리하세요. 내일이 편해져요.',
+      '밤 9시 이후의 연락은 답이 늦어도 괜찮아요. 대신 아침에 한 줄 남기세요.',
+      '저녁에는 몸을 따뜻하게 하세요. 그게 오늘의 운을 닫는 방법이에요.',
+      '밤에는 생각이 많아져요. 고민을 종이에 써두면 절반이 사라져요.',
+      '저녁에는 가족과의 짧은 대화가 큰 힘이 돼요. 폰을 잠깐 내려두세요.',
+      '밤 10시 이후의 결제는 대부분 후회로 남아요. 오늘은 넘기세요.',
+      '저녁에는 내일 할 일 세 개만 적어두세요. 아침이 달라져요.',
+      '저녁 산책 15분이 오늘의 피로를 정리해줘요.',
+      '밤에는 영감이 오는 시간이에요. 떠오른 생각은 바로 메모하세요.',
+      '저녁에는 누군가의 하루를 물어봐 주세요. 그 질문이 관계를 이어줘요.',
+      '늦은 카페인은 오늘의 숙면을 가져가요. 따뜻한 물로 바꿔보세요.',
+      '잠들기 전 오늘의 실수는 내려놓으세요. 내일의 나에게 맡겨도 돼요.'
+    ]
+  };
+
+  var MONEY_SEE = [
+    '오늘은 큰돈이 움직이기보다 작은 돈이 오가는 자리가 눈에 띄어요. 나가는 쪽을 한 번 훑어보면 새는 곳이 보여요.',
+    '들어올 돈은 조용하고 나갈 돈은 유난히 잘 보이는 날이에요. 결제 전에 한 번 멈추면 그만큼 남아요.',
+    '예상보다 작게 잡힌 숫자에 마음이 상할 수 있지만, 오늘의 아쉬움은 다음 주에 채워지는 흐름이에요.',
+    '재물운이 안정 구간에 있어요. 크게 벌기보다 지키는 쪽이 유리한 날이에요.',
+    '묵혀둔 포인트나 잔액이 생각나기 좋은 날이에요. 찾아 쓰면 기분 좋은 작은 횡재가 돼요.',
+    '누군가와 돈 이야기를 꺼내기 편한 날이에요. 금액을 먼저 정해두면 말이 짧아지고 관계도 편해져요.',
+    '충동이 올라오는 날이라 장바구니가 위험해요. 하루만 묵혀두면 절반은 필요 없다는 걸 알게 돼요.',
+    '수입의 흐름이 고르지는 않지만 바닥은 단단해요. 오늘 무리한 투자만 피하면 안전해요.',
+    '고정 지출이 눈에 들어오는 날이에요. 하나만 줄여도 1년 내내 이자처럼 남아요.',
+    '작은 부수입의 씨앗이 보이는 날이에요. 귀찮아서 미뤄둔 일이 돈이 될 수 있어요.',
+    '빌려준 돈이나 미뤄둔 정산이 마음에 걸려요. 오늘은 독촉보다 날짜를 정하는 쪽이 좋아요.',
+    '현금보다 카드가 편하게 느껴지는 날이에요. 다만 영수증은 꼭 챙기면 나중에 도움이 돼요.',
+    '오늘 산 물건은 며칠 뒤에도 만족스러울 가능성이 높아요. 값보다 오래 쓰는 물건인지 보세요.',
+    '재물운이 사람을 통해 열려요. 오늘 나눈 대화가 다음 달의 수입으로 이어질 수 있어요.'
+  ];
+  var MONEY_DO = [
+    '지출 내역을 한 줄만 적어두세요. 오늘 적은 숫자가 다음 달의 여유가 돼요.',
+    '결제 버튼을 누르기 전에 3초만 세어보세요. 그 3초가 지갑을 지켜요.',
+    '구독 목록을 훑어보세요. 쓰지 않는 하나를 정리하면 바로 이득이에요.',
+    '미뤄둔 정산은 오전에 끝내는 게 좋아요. 숫자는 기억보다 기록이 정확해요.',
+    '큰 지출은 오늘 결정하지 마세요. 하루 뒤에도 같은 마음이면 그때 움직여도 늦지 않아요.',
+    '가까운 사람과의 돈 문제는 금액을 적어서 말하세요. 말로만 오가면 서로 다르게 기억해요.',
+    '세일 문구보다 필요한 목록을 먼저 보세요. 목록에 없으면 오늘은 넘겨도 괜찮아요.',
+    '잔액을 확인하고 하루를 시작하면 마음이 가벼워져요.',
+    '작은 금액이라도 옮겨두세요. 만 원의 습관이 1년을 바꿔요.',
+    '누가 사겠다고 하면 고맙게 받되, 다음에 돌려줄 자리를 미리 만들어 두세요.',
+    '오늘은 값보다 사람을 보세요. 좋은 인연이 결국 남는 재산이에요.',
+    '영수증과 계약서는 사진으로 남겨두세요. 나중에 확인할 일이 생기면 그 한 장이 구해줘요.',
+    '고민되는 결제는 장바구니에 하루 묵혀두세요. 식으면 사라지는 게 진짜 필요한 게 아니에요.',
+    '돈이 오가는 자리에서 한 번 더 물어보세요. 확인이 손해를 막는 가장 싼 방법이에요.'
+  ];
+  var MONEY_TIP = [
+    '오늘은 만 원권 하나를 따로 빼두면 그게 시작이 돼요.',
+    '커피 한 잔 값을 아끼면 저녁에 작은 보너스가 생겨요.',
+    '포인트 3천 점이 묵혀 있지 않은지 앱을 한 번 열어보세요.',
+    '자동이체 목록에서 안 쓰는 항목 하나만 끊어도 한 달이 달라져요.',
+    '점심값을 현금으로 내보세요. 지출이 몸에 남아 기억이 오래가요.',
+    '중고로 팔 수 있는 물건 하나를 오늘 사진 찍어두세요.',
+    '보험과 통신 요금 고지서를 한 번만 비교해보면 새는 돈이 보여요.',
+    '오늘은 5천 원대 결제가 많은 날이에요. 작은 것부터 세어보세요.',
+    '적립금이 붙는 결제 수단을 오늘만 써보세요.',
+    '저녁 장보기는 목록을 들고 가세요. 목록이 없으면 두 배로 사게 돼요.',
+    '받을 돈이 있다면 오늘 날짜만 정해두세요. 금액은 다음에 말해도 돼요.',
+    '오늘 쓴 돈을 잠들기 전에 한 번만 합산해보세요.',
+    '값이 오른 물건은 오늘 사지 않아도 괜찮아요. 다음 주에 더 나은 조건이 와요.',
+    '지갑 속 오래된 영수증을 버리세요. 자리만 비워도 새 돈이 들어와요.'
+  ];
+
+  var WORK_SEE = [
+    '함께 일하는 사람과의 호흡이 오늘의 핵심이에요. 내가 먼저 말을 걸면 판이 풀려요.',
+    '미뤄둔 보고 하나가 마음의 무게를 크게 차지하고 있어요. 오전에 끝내면 오후가 가벼워져요.',
+    '전달이 어긋나기 쉬운 날이에요. 한 번 더 확인하면 오해의 절반이 사라져요.',
+    '회의에서 말이 많아지는 날이에요. 오늘은 듣는 쪽이 더 좋은 평가를 받아요.',
+    '내 의견을 조금 부드럽게 바꾸면 같은 내용도 훨씬 잘 받아들여져요.',
+    '새로운 사람을 만나면 명함보다 인상이 남아요. 웃는 얼굴이 오늘의 스펙이에요.',
+    '계약이나 일정은 숫자와 날짜를 눈으로 확인하는 게 좋아요. 구두 약속은 남기지 마세요.',
+    '혼자 하는 일보다 같이 하는 일이 잘 풀려요. 손을 내밀면 잡아주는 사람이 있어요.',
+    '실수가 드러날 수 있는 날이에요. 숨기지 말고 먼저 말하면 신뢰가 돼요.',
+    '집중이 흐트러지면 자리를 한 번 바꿔보세요. 환경이 바뀌면 머리도 맑아져요.',
+    '상사의 말이 다르게 들릴 수 있어요. 기분보다 사실을 확인하세요.',
+    '오늘의 결정은 내일까지 미뤄도 되는 게 많아요. 급한 것만 처리하면 충분해요.',
+    '고객이나 거래처의 작은 요청이 다음 일로 이어져요. 하나만 더 챙겨보세요.',
+    '일의 우선순위가 흔들리는 날이에요. 세 가지만 적어두면 마음이 정리돼요.'
+  ];
+  var WORK_DO = [
+    '아침에 가장 하기 싫은 일을 먼저 하세요. 그 하나로 하루가 달라져요.',
+    '약속 시간은 5분 일찍 잡으세요. 여유가 오늘의 운을 데려와요.',
+    '메일은 보내기 전에 한 번만 소리 내어 읽어보세요.',
+    '거절해야 할 일은 오늘 거절하는 게 서로에게 좋아요. 이유는 짧게 말해도 충분해요.',
+    '회의 전에 질문 세 개를 미리 적어가세요. 그 세 개가 회의를 짧게 만들어요.',
+    '칭찬할 일이 보이면 그 자리에서 말하세요. 오늘의 한마디가 내 평가로 돌아와요.',
+    '완벽보다 마감을 먼저 지키세요. 오늘은 끝내는 쪽이 이기는 날이에요.',
+    '업무 목록을 세 개로 줄이세요. 세 개를 끝내면 다섯 개를 한 것보다 뿌듯해요.',
+    '중요한 대화는 대면이나 통화로 하세요. 문자는 오늘 오해를 키워요.',
+    '결정해야 할 일은 오전에 정하고, 오후에는 실행만 하세요.',
+    '모르는 것은 빨리 물어보세요. 오늘 물어본 사람이 오늘 더 많이 배워요.',
+    '마감이 있는 일은 눈에 보이는 곳에 붙여두세요.',
+    '오늘의 성과는 짧게라도 기록해두세요. 다음 평가 때 그 한 줄이 힘이 돼요.',
+    '집중이 안 되면 25분만 타이머를 켜보세요. 짧은 집중이 쌓여요.'
+  ];
+  var WORK_TIP = [
+    '보고는 결론부터, 이유는 그다음에 말하세요.',
+    '회의가 길어지면 정리하면 두 가지라고 끊어보세요.',
+    '자료는 파일명에 날짜를 붙여 저장하세요. 오늘은 찾는 시간이 아까운 날이에요.',
+    '상사에게는 선택지 두 개를 들고 가세요. 하나만 들고 가면 판단이 미뤄져요.',
+    '오늘 확인한 숫자는 메모로 남기세요. 기억은 오후에 흐려집니다.',
+    '동료에게 부탁할 일은 마감과 범위를 함께 말하세요.',
+    '점심 후 10분은 창밖을 보며 쉬세요. 오후 집중이 달라집니다.',
+    '업무 메신저 알림을 30분만 꺼보세요. 그 30분이 하루를 바꿔요.',
+    '새로 시작하는 일은 오늘 초안까지만 하세요. 완성은 다음 날이 더 좋아요.',
+    '거래처에는 확인 메일을 한 번 남기세요. 그 한 통이 나중에 나를 지켜줘요.',
+    '책상 위 서류를 세 더미로 나눠보세요. 오늘은 버릴 더미가 가장 중요해요.',
+    '일정 사이에 10분 공백을 넣으세요. 그 틈에서 좋은 생각이 나와요.',
+    '오늘의 실수는 바로 사과하세요. 사과가 빠르면 기억도 짧아져요.',
+    '퇴근 전에 내일 할 일 세 개만 정해두세요. 아침이 편해집니다.'
+  ];
+
+  var LOVE_SEE = [
+    '말보다 표정이 먼저 통하는 날이에요. 웃는 얼굴이 오늘 가장 큰 재주예요.',
+    '가까운 사람에게 고마움을 말하기 좋은 날이에요. 짧은 한마디가 오래 남아요.',
+    '오해가 생기기 쉬운 자리가 있어요. 추측하지 말고 물어보면 대부분 풀려요.',
+    '연인이나 가족과의 온도가 고르게 유지되는 하루예요. 무리한 요구만 피하면 좋아요.',
+    '먼저 연락하는 쪽이 오늘은 유리해요. 기다리면 하루가 그냥 지나가요.',
+    '누군가의 부탁을 거절해도 관계는 끊기지 않아요. 오히려 솔직함이 신뢰를 만들어요.',
+    '오래된 인연이 떠오르는 날이에요. 안부 한 줄이 생각보다 큰 힘이 돼요.',
+    '대화가 길어질수록 서로의 다름이 보여요. 틀린 게 아니라는 걸 기억하면 편해져요.',
+    '새로운 사람과의 자리에서 인상이 좋게 남아요. 다만 첫인상만으로 판단은 미뤄두세요.',
+    '듣는 자세가 오늘의 매력이에요. 조언보다 공감이 통하는 날이에요.',
+    '사소한 서운함이 쌓이기 쉬워요. 오늘 하나만 꺼내놓으면 내일은 가벼워져요.',
+    '가족과의 시간이 운을 데려와요. 짧아도 함께 밥을 먹으면 달라져요.',
+    '감정이 올라오면 말이 앞서요. 한 번 숨을 고르면 같은 말도 다르게 들려요.',
+    '누군가에게 참 고마운 사람이라는 말이 자연스럽게 나오는 날이에요.'
+  ];
+  var LOVE_DO = [
+    '고맙다는 말을 오늘 한 번 더 하세요. 오늘은 그 말이 오래 남아요.',
+    '연락을 미루지 마세요. 짧은 안부가 관계의 온도를 지켜요.',
+    '상대의 말을 끝까지 듣고 나서 답하세요. 그 순서만 바꿔도 대화가 달라져요.',
+    '칭찬은 구체적으로 하세요. 잘했어보다 그 부분이 좋았어가 오래 기억돼요.',
+    '서운한 일은 그날 안에 짧게 말하세요. 쌓이면 다른 일로 터져요.',
+    '약속은 시간과 장소를 먼저 정해두세요. 정하지 않으면 흐지부지돼요.',
+    '상대의 취향을 하나 기억해두세요. 그 하나가 다음 대화를 열어요.',
+    '가족에게도 존댓말을 한 번 섞어보세요. 오늘은 그 어색함이 다정하게 들려요.',
+    '오늘은 조언보다 그럴 수 있겠다를 먼저 말해보세요.',
+    '오래된 친구에게 먼저 연락해보세요. 답이 늦어도 서운해하지 마세요.',
+    '같이 먹는 자리에서는 폰을 뒤집어 두세요. 그 작은 배려가 눈에 띄어요.',
+    '사과할 일이 있다면 변명 없이 짧게 하세요. 변명은 사과를 지워요.',
+    '오늘은 상대의 속도를 따라가세요. 내 속도만 고집하면 어긋나요.',
+    '다음 만남을 그 자리에서 잡아보세요. 그 한마디가 관계를 이어줘요.'
+  ];
+  var LOVE_TIP = [
+    '답장에 마침표 하나를 빼보세요. 같은 말도 부드럽게 들려요.',
+    '대화 중에 상대가 한 말을 한 번 되짚어 주세요. 그러니까 그런 거지, 하고요.',
+    '고맙다는 말에 구체적인 이유를 붙이면 훨씬 잘 전달돼요.',
+    '다툰 뒤에는 30분을 비워두세요. 그 시간이 말을 정리해줘요.',
+    '오늘은 이모티콘 하나가 긴 설명보다 나아요.',
+    '상대가 좋아하는 음료 하나를 기억해두고 건네보세요.',
+    '약속 장소는 익숙한 곳이 좋아요. 오늘은 새로운 곳보다 편한 곳이 유리해요.',
+    '연락이 늦으면 추측 대신 바빴어, 한 줄로 물어보세요.',
+    '가족 단체방에 짧은 안부 한 줄을 남겨보세요.',
+    '오늘은 사진 한 장을 함께 찍어두세요. 기억이 오래 남아요.',
+    '들어주는 시간을 3분만 온전히 내주세요. 폰 없이요.',
+    '서운한 마음은 내가 서운했어로 말하세요. 너는 왜로 시작하면 길어져요.',
+    '가벼운 칭찬을 하나 준비해두세요. 오늘은 준비한 말이 잘 먹혀요.',
+    '헤어질 때 오늘 고마웠어, 한마디를 붙여보세요.'
+  ];
+
+  var HEALTH_SEE = [
+    '몸이 보내는 작은 신호가 평소보다 또렷한 날이에요. 피로를 참지 마세요.',
+    '수면의 질이 오늘의 컨디션을 거의 다 결정해요. 일찍 눕는 게 가장 좋은 처방이에요.',
+    '소화가 예민해질 수 있어요. 자극적인 음식은 한 끼만 미뤄두세요.',
+    '어깨와 목이 굳기 쉬운 날이에요. 한 시간에 한 번은 일어나 스트레칭하세요.',
+    '기운은 나쁘지 않지만 체력의 여유는 적어요. 무리한 일정은 내일로 미뤄도 돼요.',
+    '물을 자주 마시는 것만으로도 오늘 컨디션이 달라져요.',
+    '머리가 무거운 느낌이 들 수 있어요. 햇빛을 10분만 쬐면 달라져요.',
+    '혈당이 오르내리기 쉬운 날이에요. 단 음료는 한 번만 참아보세요.',
+    '호흡이 얕아지기 쉬워요. 깊게 한 번 숨을 쉬면 몸이 풀려요.',
+    '오늘은 무리한 운동보다 가벼운 산책이 잘 맞아요.',
+    '눈이 피로하기 쉬운 날이에요. 화면 밝기를 한 단계 낮춰보세요.',
+    '체온 관리가 중요해요. 배와 발을 따뜻하게 하면 하루가 편해져요.',
+    '몸이 쉬고 싶다는 신호를 보내면 그게 오늘의 정답이에요.',
+    '컨디션이 오후에 살짝 떨어질 수 있어요. 그 시간에 10분만 앉아 쉬세요.'
+  ];
+  var HEALTH_DO = [
+    '물 한 잔을 지금 마시세요. 오늘은 타이밍이 중요해요.',
+    '잠들기 30분 전에 화면을 내려놓으세요. 그 30분이 다음 날을 바꿔요.',
+    '점심은 천천히 드세요. 오늘은 빨리 먹으면 바로 체합니다.',
+    '한 시간에 한 번, 일어나서 어깨를 돌려주세요.',
+    '저녁은 가볍게 드세요. 오늘은 밤의 소화가 컨디션을 결정해요.',
+    '양치 후에 따뜻한 물 한 모금을 습관으로 두세요.',
+    '카페인은 오후 3시 전에 마지막으로 두세요.',
+    '계단 한 층만 걸어보세요. 작은 움직임이 하루를 살립니다.',
+    '햇빛을 10분만 쬐세요. 기분과 잠에 모두 좋아요.',
+    '눈을 감고 20초만 쉬어보세요. 화면 앞에서도 할 수 있어요.',
+    '오늘은 과식을 피하세요. 배의 여든에서 젓가락을 내려놓으면 좋아요.',
+    '발을 따뜻하게 하고 자세요. 잠이 더 깊어집니다.',
+    '가벼운 스트레칭 5분을 아침에 넣어보세요.',
+    '몸이 아프면 오늘은 꾹 참지 말고 약을 챙기세요.'
+  ];
+  var HEALTH_TIP = [
+    '오늘은 2리터보다 자주 한 모금이 더 효과적이에요.',
+    '점심 후 15분 산책을 넣어보세요. 오후가 훨씬 가벼워요.',
+    '어깨가 굳으면 벽에 손을 짚고 30초만 버텨보세요.',
+    '잠들기 전 다리를 10분 올려두세요. 붓기가 빠져요.',
+    '따뜻한 차 한 잔이 오늘의 회복 아이템이에요.',
+    '눈이 뻑뻑하면 20초 동안 먼 곳을 바라보세요.',
+    '오늘은 소금기를 줄여보세요. 다음 날 얼굴이 달라져요.',
+    '식사 전 물 한 잔이 과식을 막아줘요.',
+    '누우면 바로 자지 말고 5분만 숨을 고르세요.',
+    '오후 3시에는 스트레칭 1분이 커피보다 나아요.',
+    '양말을 갈아 신는 것만으로도 발이 편해져요.',
+    '손목을 돌려주세요. 오늘은 손목이 피로해요.',
+    '잠자리 온도를 조금 낮추고 이불을 가볍게 하세요.',
+    '오늘은 야식 대신 따뜻한 물 한 잔으로 마무리하세요.'
+  ];
+
+  var D_CATS = [
+    { ico:'💰', name:'재물·금전운', see:MONEY_SEE, adv:MONEY_DO, tip:MONEY_TIP },
+    { ico:'💼', name:'직장·사업운', see:WORK_SEE, adv:WORK_DO, tip:WORK_TIP },
+    { ico:'❤️', name:'애정·대인운', see:LOVE_SEE, adv:LOVE_DO, tip:LOVE_TIP },
+    { ico:'🩺', name:'건강·컨디션운', see:HEALTH_SEE, adv:HEALTH_DO, tip:HEALTH_TIP }
+  ];
+
+  var KEEP_ITEMS = [
+    '따뜻한 차 한 잔', '작은 손수건', '은색 볼펜', '손목에 차는 고무줄', '향 좋은 핸드크림',
+    '주머니 속 동전 하나', '가벼운 목도리', '새 공책 한 권', '붉은 립', '이어폰 케이스',
+    '작은 클로버 스티커', '보조배터리', '복숭아 향 사탕', '금색 클립', '휴대용 손소독제', '오래된 편지 한 장'
+  ];
+  var KEEP_ACTS = [
+    '아침에 10분 일찍 일어나기', '미뤄둔 연락 하나 하기', '물 한 잔 먼저 마시기', '할 일 세 가지만 적기',
+    '한 번 더 확인하기', '먼저 인사하기', '고맙다고 말하기', '10분 산책하기', '책상 정리하기',
+    '일찍 잠자리에 들기', '가격 한 번 더 보기', '약속 시간 5분 앞당기기', '사진 한 장 남기기',
+    '쓰지 않는 구독 하나 정리하기', '가족에게 짧게 연락하기', '오늘 쓴 돈 기록하기'
+  ];
+  var AVOID_HABITS = [
+    '카페인 세 잔 넘기기', '식후 바로 눕기', '새벽까지 화면 보기', '충동 결제', '말이 길어지기',
+    '오후 3시 이후 과식', '약속 시간 늦기', '고민을 혼자 삼키기', '미루고 또 미루기', '감정으로 답장하기',
+    '빈속에 진한 커피', '지갑 속 영수증 쌓기', '단 음료 두 잔 이상', '잠들기 전 업무 메신저 확인', '잔소리로 대화 시작하기'
+  ];
+  var AVOID_SITS = [
+    '말이 오가는 자리에서 중간에 끼어들기', '큰 지출을 그 자리에서 결정하기', '피곤한 상태로 중요한 통화하기',
+    '술자리에서 계약 이야기 꺼내기', '오해를 추측으로 키우기', '가격 흥정을 서두르기', 'SNS에 감정 그대로 올리기',
+    '모르는 사람과 돈 거래하기', '약속을 여러 개 겹쳐 잡기', '늦은 밤에 고백이나 정리 이야기 꺼내기',
+    '급하게 서류에 서명하기', '피곤할 때 가족과 길게 이야기하기'
+  ];
+
+  var DIRS = [
+    { name:'동쪽', meaning:'시작과 새 기운이 모이는 방향이에요' },
+    { name:'서쪽', meaning:'마무리와 정리에 힘이 실리는 방향이에요' },
+    { name:'남쪽', meaning:'사람과 열기가 모여 관계가 풀리는 방향이에요' },
+    { name:'북쪽', meaning:'지혜와 휴식이 머무는 방향이에요' },
+    { name:'동남쪽', meaning:'기회와 재물이 붙는 방향이에요' },
+    { name:'동북쪽', meaning:'배움과 성장의 문이 열리는 방향이에요' },
+    { name:'서남쪽', meaning:'안정과 가정이 지켜지는 방향이에요' },
+    { name:'서북쪽', meaning:'결단과 이동이 잘 풀리는 방향이에요' }
+  ];
+
+  var COLOR_MEANING = {
+    '황금색': '값을 알아보는 눈과 재물의 기운을 밝혀주는 색',
+    '크림색': '사람을 부드럽게 끌어당기고 긴장을 풀어주는 색',
+    '연둣빛': '새로 시작하는 일에 힘을 보태고 몸을 가볍게 하는 색',
+    '하늘빛': '말과 소통을 맑게 하고 막힌 흐름을 트이게 하는 색',
+    '주홍빛': '결단과 열정을 끌어올리고, 과하면 부딪히게 하는 색',
+    '자줏빛': '직감과 영감을 살리고 품위를 더하는 색',
+    '은회색': '감정을 가라앉히고 판단을 차분하게 만드는 색',
+    '청록빛': '건강과 회복, 오래 가는 인연을 지켜주는 색',
+    '복숭아빛': '애정과 친근함을 불러 사람을 가까이 오게 하는 색',
+    '먹빛': '집중과 보호의 기운으로 새는 것을 막아주는 색'
+  };
+
+  var NUM_MEANING = [
+    '오늘 우연히 눈에 들어오는 자리에서 다시 나타나는 숫자예요',
+    '오늘의 결정을 가볍게 밀어주는 신호예요',
+    '이 숫자가 나오면 잠깐 멈춰 생각해보라는 뜻이에요',
+    '시계나 번호판에서 한 번쯤 마주치게 되는 숫자예요',
+    '오늘의 말과 행동을 정리해주는 기준이 돼요',
+    '기다리던 답이 가까이 있다는 표시예요',
+    '무엇을 고를 때 덜 망설이게 해주는 숫자예요',
+    '사람과의 거리를 알맞게 맞춰주는 역할을 해요',
+    '몸이 쉬고 싶다는 신호와도 닿아 있는 숫자예요',
+    '작은 이익을 크게 키워주는 쪽으로 움직여요',
+    '미뤄둔 일을 꺼내라는 뜻으로 나타나요',
+    '지출과 수입 사이의 균형을 잡아주는 숫자예요'
+  ];
+
+  var TIME_MEANING = {
+    '정리':'정리하기 가장 좋은 시간이에요',
+    '결정':'결정이 가장 또렷해지는 시간이에요',
+    '사람':'사람을 만나기 좋은 시간이에요',
+    '집중':'집중이 오래 가는 시간이에요',
+    '거래':'거래와 협의가 잘 풀리는 시간이에요',
+    '약속':'약속을 잡기에 좋은 시간이에요',
+    '휴식':'몸과 마음을 쉬게 하기 좋은 시간이에요',
+    '영감':'생각이 떠오르는 시간이에요'
+  };
+
+  var GRADE_TEXT = { high:'아주 좋은 흐름', good:'좋은 흐름', mid:'무난한 흐름', low:'쉬어가는 흐름' };
+
+  function pickOne(rnd, arr, avoid){
+    if (!arr || !arr.length) return '';
+    var v = arr[Math.floor(rnd() * arr.length)];
+    var guard = 0;
+    while (avoid && v === avoid && guard++ < 10) v = arr[Math.floor(rnd() * arr.length)];
+    return v;
+  }
+
+  function starsHTML(n){
+    var out = '';
+    for (var i = 1; i <= 5; i++){
+      out += (i <= n) ? '<span>★</span>' : '<span class="off">★</span>';
+    }
+    return out;
+  }
+
+  /* ── 상세 운세 만들기 ─────────────────── */
+  function buildDetail(f, birth, todayStr){
+    var rnd = prng(fnv(birth + '|' + todayStr + '|detail1'));
+    var s = f.saju;
+
+    var open = pickOne(rnd, D_OPEN[f.band]);
+    var core1 = pickOne(rnd, D_CORE);
+    var core2 = pickOne(rnd, D_CORE, core1);
+    var close = pickOne(rnd, D_CLOSE);
+
+    var cats = D_CATS.map(function(c){
+      var raw = f.score / 20 + (rnd() * 1.7 - 0.85);
+      var n = Math.max(1, Math.min(5, Math.round(raw)));
+      return {
+        ico: c.ico, name: c.name, stars: n,
+        text: pickOne(rnd, c.see) + ' ' + pickOne(rnd, c.adv) + ' ' + pickOne(rnd, c.tip)
+      };
+    });
+
+    var item = pickOne(rnd, KEEP_ITEMS);
+    var act = pickOne(rnd, KEEP_ACTS);
+    var habit = pickOne(rnd, AVOID_HABITS);
+    var sit = pickOne(rnd, AVOID_SITS);
+
+    var dir = pickOne(rnd, DIRS);
+    var colorMean = COLOR_MEANING[f.color.name] || '오늘의 기운을 부드럽게 감싸주는 색';
+    var numMean = pickOne(rnd, NUM_MEANING);
+    var timeMean = TIME_MEANING[f.time.tag] || '흐름이 잘 풀리는 시간이에요';
+
+    var note = '오늘의 ' + f.color.name + '은 ' + colorMean + '이에요. ' +
+      '행운의 숫자 ' + f.lucky.join('·') + '는 ' + numMean + '. ' +
+      f.time.label + '에는 ' + timeMean + ', 그 시간에 ' + dir.name + '을 두고 움직이면 ' + dir.meaning + '. ' +
+      '색과 숫자, 시간과 방위가 한자리에 겹치는 순간이 오늘 문이 열리는 자리예요.';
+
+    return {
+      grade: GRADE_TEXT[f.band] || '무난한 흐름',
+      headline: f.headline,
+      oneline: f.reading,
+      saju: s,
+      rel: f.rel,
+      todayElem: f.todayElem,
+      total: [open, core1, core2, close],
+      flow: [
+        { ico:'🌅', label:'오전 6–12시', text: pickOne(rnd, D_FLOW.morning) },
+        { ico:'☀️', label:'오후 12–18시', text: pickOne(rnd, D_FLOW.afternoon) },
+        { ico:'🌙', label:'저녁·밤 18–24시', text: pickOne(rnd, D_FLOW.evening) }
+      ],
+      cats: cats,
+      keep: [item, act],
+      avoid: [habit, sit],
+      luck: {
+        color: f.color, nums: f.lucky, dir: dir, time: f.time, note: note
+      }
+    };
+  }
+
+  function renderDetail(d){
+    if (!d) return;
+    var s = d.saju;
+    $('#dsDate').textContent = readableDate() + ' · 사주 흐름 풀이';
+
+    $('#dsSaju').innerHTML =
+      '<span>' + s.stem + s.branch + '년</span>' +
+      '<span>' + s.zodiac + '띠</span>' +
+      '<span class="hot">' + s.stemElem + '(' + HAN[s.stemElem] + ')</span>' +
+      '<span>' + d.rel.phrase + ' · ' + d.rel.tag + '</span>' +
+      '<span>오늘 ' + d.todayElem + '(' + HAN[d.todayElem] + ')</span>';
+
+    $('#dsScore').textContent = String(state.fortune ? state.fortune.score : '');
+    $('#dsGrade').textContent = d.grade;
+    $('#dsHeadline').textContent = d.headline;
+    $('#dsOneline').textContent = d.oneline;
+
+    $('#dsTotal').innerHTML = d.total.map(function(t){
+      return '<p class="fs-body">' + t + '</p>';
+    }).join('');
+
+    $('#dsFlow').innerHTML = d.flow.map(function(f){
+      return '<div class="flow">' +
+        '<span class="flow-ico" aria-hidden="true">' + f.ico + '</span>' +
+        '<div class="flow-body"><b>' + f.label + '</b><p>' + f.text + '</p></div>' +
+      '</div>';
+    }).join('');
+
+    $('#dsCats').innerHTML = d.cats.map(function(c){
+      return '<div class="cat-card">' +
+        '<div class="cat-head">' +
+          '<span class="ci" aria-hidden="true">' + c.ico + '</span>' +
+          '<b>' + c.name + '</b>' +
+          '<span class="cat-stars" aria-label="5점 만점에 ' + c.stars + '점">' + starsHTML(c.stars) + '</span>' +
+        '</div>' +
+        '<p>' + c.text + '</p>' +
+      '</div>';
+    }).join('');
+
+    $('#dsTick').innerHTML =
+      '<div class="tick keep"><h5>✅ 오늘 챙길 것</h5><ul>' +
+        '<li><b>행운 아이템</b>' + d.keep[0] + '</li>' +
+        '<li><b>먼저 할 일</b>' + d.keep[1] + '</li>' +
+      '</ul></div>' +
+      '<div class="tick avoid"><h5>⛔ 피할 것</h5><ul>' +
+        '<li><b>피할 습관</b>' + d.avoid[0] + '</li>' +
+        '<li><b>피할 상황</b>' + d.avoid[1] + '</li>' +
+      '</ul></div>';
+
+    $('#dsLuckRow').innerHTML =
+      '<div class="luck-cell2"><span class="lb">행운의 색</span><span class="vl"><i class="dot" style="background:' + d.luck.color.hex + '"></i>' + d.luck.color.name + '</span></div>' +
+      '<div class="luck-cell2"><span class="lb">행운의 숫자</span><span class="vl num">' + d.luck.nums.join('·') + '</span></div>' +
+      '<div class="luck-cell2"><span class="lb">행운의 방위</span><span class="vl">' + d.luck.dir.name + '</span></div>' +
+      '<div class="luck-cell2"><span class="lb">행운의 시간</span><span class="vl">' + d.luck.time.label.replace('–','~') + '</span></div>';
+
+    $('#dsLuckNote').textContent = d.luck.note;
+  }
+
+  function openDetail(){
+    if (!state.fortune) return;
+    if (!state.detail) state.detail = buildDetail(state.fortune, state.birth, dateKey());
+    renderDetail(state.detail);
+    openSheet('detailSheet');
+    var sheet = document.querySelector('#detailSheet .sheet');
+    if (sheet) sheet.scrollTop = 0;
+    var x = document.querySelector('#detailSheet .x-btn');
+    if (x && x.focus) { try{ x.focus({ preventScroll:true }); }catch(e){} }
+  }
+
+  function detailDraw(){
+    closeSheet('detailSheet');
+    drawGames();
+    renderGames(true);
+    toast('행운 기운을 담아 5게임을 새로 뽑았어요');
+    var t = document.querySelector('.ticket');
+    if (t && t.scrollIntoView){
+      try{ t.scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){}
+    }
+  }
+
+  function bindDetailUI(){
+    var btn = $('#detailBtn');
+    if (btn) btn.addEventListener('click', openDetail);
+    var draw = $('#dsDrawBtn');
+    if (draw) draw.addEventListener('click', detailDraw);
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape'){
+        var el = document.getElementById('detailSheet');
+        if (el && el.classList.contains('on')) closeSheet('detailSheet');
+      }
+    });
+  }
+
   /* ── 오늘의 운세 계산 ─────────────────── */
   function buildFortune(birth, todayStr){
     var seed = fnv(birth + '|' + todayStr + '|f2');
@@ -1250,6 +1997,7 @@
   function refreshAll(animate, redraw){
     state.fortune = buildFortune(state.birth, dateKey());
     renderFortune(state.fortune, animate);
+    state.detail = buildDetail(state.fortune, state.birth, dateKey());
     if (redraw || !state.games){
       drawGames();
       renderGames(animate);
@@ -1578,6 +2326,8 @@
 
     $('#copyBtn').addEventListener('click', copyGames);
 
+    bindDetailUI();
+
     $('#shareBtn').addEventListener('click', shareApp);
 
     $('#samplePickBtn').addEventListener('click', function(){
@@ -1612,7 +2362,7 @@
         return;
       }
       var wrap = e.target.classList && e.target.classList.contains('sheet-wrap');
-      if (wrap) closeSheet(wrap.id);
+      if (wrap) closeSheet(e.target.id);
     });
 
     /* ── 생년월일: 숫자 8자리 · 달력 · 저장 칩 ── */
