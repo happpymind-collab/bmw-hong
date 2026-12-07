@@ -155,9 +155,11 @@
     header.doc{padding:22px 18px 18px}
     nav.toc ol{columns:1}
     table,thead,tbody,tr,th,td{display:block}
+    caption{display:block;width:100%;margin-bottom:8px}
     thead{display:none}
     tr{border:1px solid var(--line-soft);border-radius:8px;margin-bottom:8px;background:var(--paper-2)}
     th,td{border:0;padding:6px 12px}
+    td[data-label]::before{content:attr(data-label);display:block;font-size:11px;letter-spacing:.04em;color:var(--ink-3);margin-bottom:1px}
     td:first-child{font-weight:600;color:var(--ink);padding-top:10px}
   }
   @media print{
@@ -223,10 +225,10 @@
     <h2><span class="no">03</span>기기 안에 저장되는 정보</h2>
     <p>앱은 서비스 제공을 위해 아래 정보를 이용자 기기의 앱 저장 공간(<code>localStorage</code>)에만 저장합니다.</p>
     <table>
-      <caption>기기 내 저장 항목</caption>
-      <thead><tr><th>항목</th><th>쓰는 이유</th><th>보관</th></tr></thead>
+      <caption>기기 내 저장 항목 (모두 이용자가 지우거나 앱을 삭제할 때까지 기기 안에만 보관)</caption>
+      <thead><tr><th>항목</th><th>쓰는 이유</th></tr></thead>
       <tbody>
-        <tr><td>생년월일</td><td>사주 기준 오늘의 운세와 행운 숫자를 계산</td><td rowspan="3">이용자가 지우거나 앱을 삭제할 때까지 기기 안에만 보관</td></tr>
+        <tr><td>생년월일</td><td>사주 기준 오늘의 운세와 행운 숫자를 계산</td></tr>
         <tr><td>뽑은 번호 기록</td><td>최근에 뽑은 5게임을 다시 보여 주기 위해 (최대 30개)</td></tr>
         <tr><td>화면 설정</td><td>밝은 화면·어두운 화면 선택 유지</td></tr>
       </tbody>
@@ -269,9 +271,9 @@
       <tbody>
         <tr>
           <td>Google LLC (AdMob, Google Mobile Ads SDK)</td>
-          <td>미국</td>
-          <td>광고 ID·앱 세트 ID, IP 기반 대략적 지역, 기기·앱 정보, 앱 이용·광고 노출·클릭 기록, 진단 정보</td>
-          <td>광고 게재·측정·부정 이용 방지. 보유 기간은 구글의 개인정보처리방침에 따름.</td>
+          <td data-label="이전 국가">미국</td>
+          <td data-label="이전 항목">광고 ID·앱 세트 ID, IP 기반 대략적 지역, 기기·앱 정보, 앱 이용·광고 노출·클릭 기록, 진단 정보</td>
+          <td data-label="목적·보유 기간">광고 게재·측정·부정 이용 방지. 보유 기간은 구글의 개인정보처리방침에 따름.</td>
         </tr>
       </tbody>
     </table>
