@@ -466,7 +466,7 @@
   .policy-link a:active{color:var(--emerald)}
 
   /* ── 네이티브 앱(AdMob) ─────────────────── */
-  body.ad-banner{padding-bottom:var(--ad-banner-height, 0px)}
+  body.ad-banner{padding-bottom:calc(var(--ad-banner-height, 60px) + env(safe-area-inset-bottom, 0px) + 36px)}
   body.ad-banner .toast{bottom:calc(24px + var(--ad-banner-height, 0px) + env(safe-area-inset-bottom))}
   .pwa-hint{display:none}
 
