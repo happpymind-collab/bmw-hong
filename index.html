@@ -338,6 +338,37 @@
   .w-cta-btns{display:flex;gap:8px;flex-wrap:wrap}
   .w-cta-btns .btn{height:44px;padding:0 18px;font-size:13px}
   .w-note{font-size:10.3px;color:var(--gray-2);line-height:1.7;margin-top:14px;max-width:98ch}
+
+  /* ── w-price (BWC vs WPP 차종별 금액) ─── */
+  .w-price{margin-top:clamp(14px,1.8vw,20px);min-width:0;background:#fff;border:1px solid var(--line);border-top:3px solid var(--m-navy);padding:clamp(13px,1.7vw,17px) clamp(12px,1.6vw,18px) clamp(11px,1.4vw,14px)}
+  .w-price-head{display:flex;align-items:flex-end;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;margin-bottom:10px}
+  .w-price-head .lbl{font-size:9.5px;letter-spacing:.14em;color:var(--gray-2);font-weight:700}
+  .w-price-head h3{font-size:14.5px;font-weight:700;letter-spacing:-.025em;margin-top:3px;line-height:1.3}
+  .w-price-legend{display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap;font-size:10.3px;color:var(--gray);font-weight:600}
+  .w-price-legend span{display:inline-flex;align-items:center;gap:4px}
+  .w-price-legend i{width:7px;height:7px;border-radius:2px;background:var(--gray-2)}
+  .w-price-legend .d-b{background:var(--m-navy)}
+  .w-price-legend .d-s{background:#C8102E}
+  .w-price-legend .unit{color:var(--gray-2);font-weight:500}
+  .w-pgrid{display:grid;grid-template-columns:1fr;min-width:0}
+  .w-pgrid .w-pt + .w-pt{margin-top:10px}
+  @media (min-width:780px){
+    .w-pgrid{grid-template-columns:1fr 1fr;gap:0 clamp(16px,2.2vw,26px)}
+    .w-pgrid .w-pt + .w-pt{margin-top:0}
+  }
+  .w-pt{width:100%;border-collapse:collapse;table-layout:fixed;min-width:0}
+  .w-pt caption{caption-side:top;text-align:left;padding:0 3px 5px;font-size:9.6px;font-weight:700;letter-spacing:.1em;color:var(--gray-2)}
+  .w-pt th{font-size:9.8px;font-weight:700;letter-spacing:.02em;color:var(--gray-2);text-align:right;padding:0 5px 5px;border-bottom:1px solid var(--ink);white-space:nowrap}
+  .w-pt th:first-child{text-align:left;padding-left:3px}
+  .w-pt th:nth-child(2){color:var(--m-navy)}
+  .w-pt td,.w-pt tbody th{font-size:clamp(10px,2.95vw,11.6px);line-height:1.35;padding:5px;border-bottom:1px solid var(--line-2);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.03em;font-weight:500;color:var(--ink-2)}
+  .w-pt tbody th,.w-pt td:first-child{text-align:left;padding-left:3px;font-weight:600;color:var(--ink);letter-spacing:-.02em}
+  .w-pt th:nth-child(2){border-bottom-color:var(--m-navy)}
+  .w-pt td:nth-child(2){font-weight:700;color:var(--m-navy)}
+  .w-pt td:last-child{font-weight:700;color:#C8102E}
+  .w-pt tbody tr:last-child td,.w-pt tbody tr:last-child th{border-bottom:0}
+  @media (max-width:600px){ .w-pt td,.w-pt tbody th{padding:4px 4px} .w-pt th{padding:0 4px 5px} .w-pfoot{font-size:10px} }
+  .w-pfoot{margin-top:11px;padding-top:9px;border-top:1px solid var(--line-2);font-size:10.2px;color:var(--gray);line-height:1.65}
   @media (max-width:520px){ .w-cta-btns{width:100%} .w-cta-btns .btn{flex:1 1 44%} }
 
   /* ── footer ───────────────────────────── */
@@ -1435,6 +1466,50 @@
         </div>
       </div>
 
+      <!-- BWC · WPP 차종별 가입 금액 -->
+      <div class="w-price">
+        <div class="w-price-head">
+          <div>
+            <div class="lbl">BWC vs WPP</div>
+            <h3>차종별 가입 금액</h3>
+          </div>
+          <div class="w-price-legend"><span><i class="d-b"></i>BWC</span><span><i></i>WPP</span><span><i class="d-s"></i>절약</span><span class="unit">단위: 원</span></div>
+        </div>
+        <div class="w-pgrid">
+          <table class="w-pt">
+            <caption>1 · 3 · 5 · 7 · X</caption>
+            <colgroup><col style="width:24%"><col style="width:26%"><col style="width:26%"><col style="width:24%"></colgroup>
+            <thead><tr><th scope="col">모델</th><th scope="col">BWC</th><th scope="col">WPP</th><th scope="col">BWC 절약</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">1시리즈</th><td>2,520,000</td><td>2,760,000</td><td>-240,000</td></tr>
+              <tr><th scope="row">3시리즈</th><td>2,850,000</td><td>3,120,000</td><td>-270,000</td></tr>
+              <tr><th scope="row">5시리즈</th><td>3,300,000</td><td>3,640,000</td><td>-340,000</td></tr>
+              <tr><th scope="row">7시리즈</th><td>5,400,000</td><td>6,750,000</td><td>-1,350,000</td></tr>
+              <tr><th scope="row">X1</th><td>3,100,000</td><td>3,380,000</td><td>-280,000</td></tr>
+              <tr><th scope="row">X3</th><td>3,800,000</td><td>4,160,000</td><td>-360,000</td></tr>
+              <tr><th scope="row">X5</th><td>4,620,000</td><td>4,990,000</td><td>-370,000</td></tr>
+              <tr><th scope="row">X7</th><td>5,300,000</td><td>6,650,000</td><td>-1,350,000</td></tr>
+            </tbody>
+          </table>
+          <table class="w-pt">
+            <caption>i · M</caption>
+            <colgroup><col style="width:24%"><col style="width:26%"><col style="width:26%"><col style="width:24%"></colgroup>
+            <thead><tr><th scope="col">모델</th><th scope="col">BWC</th><th scope="col">WPP</th><th scope="col">BWC 절약</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">i4</th><td>3,330,000</td><td>3,530,000</td><td>-230,000</td></tr>
+              <tr><th scope="row">i5</th><td>3,700,000</td><td>4,050,000</td><td>-350,000</td></tr>
+              <tr><th scope="row">i7</th><td>6,000,000</td><td>7,890,000</td><td>-1,890,000</td></tr>
+              <tr><th scope="row">iX</th><td>5,000,000</td><td>5,510,000</td><td>-510,000</td></tr>
+              <tr><th scope="row">iX1</th><td>3,330,000</td><td>3,640,000</td><td>-340,000</td></tr>
+              <tr><th scope="row">M2</th><td>3,900,000</td><td>4,260,000</td><td>-360,000</td></tr>
+              <tr><th scope="row">M3</th><td>4,750,000</td><td>5,190,000</td><td>-440,000</td></tr>
+              <tr><th scope="row">M5</th><td>6,200,000</td><td>6,750,000</td><td>-550,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="w-pfoot">BWC는 바바리안모터스 전용 상품이며, 오른쪽 끝 금액은 WPP로 가입할 때보다 BWC로 가입할 때 적게 내는 차액입니다. 신차 등록일 90일 이내 가입(단기 렌터카·영업용·경주용 제외) · 7일 내 환불 가능 · 바바리안모터스 서비스센터 이용 시 혜택 적용</p>
+      </div>
+
       <div class="w-cta" id="warranty-cta">
         <div>
           <h3>내 차종 보증 · WPP/BWC 상담하기</h3>
@@ -1445,7 +1520,7 @@
           <a class="btn btn--kakao" href="https://open.kakao.com/o/sHtSsUZi" target="_blank" rel="noopener">카카오톡 상담</a>
         </div>
       </div>
-      <p class="w-note">기준 2026년 12월 · BMW 코리아 공식 서비스 패키지·워런티 플러스 안내, 바바리안모터스 워런티 안내. 보증 기간은 차량 인도일(최초 등록일)부터 계산하며 모델·연식·프로모션에 따라 달라질 수 있습니다. 표에 없는 세부 조건과 가입 금액은 차량 확인 후 안내드립니다.</p>
+      <p class="w-note">기준 2026년 12월 · BMW 코리아 공식 서비스 패키지·워런티 플러스 안내, 바바리안모터스 워런티 안내. 보증 기간은 차량 인도일(최초 등록일)부터 계산하며 모델·연식·프로모션에 따라 달라질 수 있습니다. BWC·WPP 비교 금액은 신차(등록 90일 이내) 기준이며, 세부 조건은 상담 시 안내드립니다.</p>
     </div>
   </section>
 
