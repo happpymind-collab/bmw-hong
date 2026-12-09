@@ -325,6 +325,11 @@
   .stk-tbl .c-y{width:50px}
   .stk-tbl .c-n{width:40px;text-align:right;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
   .stk-tbl td.c-y{color:var(--gray);font-variant-numeric:tabular-nums}
+  .stk-tbl tr.stk-sep td{padding:13px 0 6px;border-bottom:1px solid var(--line-2)}
+  .stk-tbl tr.stk-sep:first-child td{padding-top:2px}
+  .stk-tbl .stk-sep-in{display:flex;align-items:baseline;justify-content:space-between;gap:9px}
+  .stk-tbl .stk-sep-in span{font-size:12px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+  .stk-tbl .stk-sep-in em{font-size:10.5px;font-weight:600;color:var(--gray-2);font-style:normal;font-variant-numeric:tabular-nums}
   .stk-tbl th:nth-child(2),.stk-tbl td:nth-child(2){padding-right:9px}
   .stk-tbl th:nth-child(3),.stk-tbl td:nth-child(3){padding-right:9px}
   .stk-empty{font-size:12.5px;color:var(--gray);padding:26px 0;text-align:center}
@@ -3349,13 +3354,39 @@ document.addEventListener('keydown', e=>{ if(e.key === 'Escape' && shareModal.cl
     if(state.grp === 'all') return c.n;
     return (c.g && c.g[state.grp]) || 0;
   }
-  var THEAD = '<thead><tr><th class="c-y">연식</th><th>외장색</th><th>내장색</th><th class="c-n">대수</th></tr></thead>';
+  var THEAD = '<thead><tr><th class="c-y">연식</th><th>내장색</th><th class="c-n">대수</th></tr></thead>';
   function rowsHTML(m){
-    var html = '';
+    var groups = {}, order = [];
     for(var k=0;k<m.combos.length;k++){
       var c = m.combos[k], n = nOf(c);
       if(n <= 0) continue;
-      html += '<tr><td class="c-y">' + esc(c.y) + '</td><td>' + esc(c.e) + '</td><td>' + esc(c.i) + '</td><td class="c-n">' + n + '</td></tr>';
+      var g = groups[c.e];
+      if(!g){ g = groups[c.e] = {n:0, rows:[]}; order.push(c.e); }
+      g.n += n;
+      g.rows.push({y:c.y, i:c.i, n:n});
+    }
+    order.sort(function(a,b){
+      var d = groups[b].n - groups[a].n;
+      if(d) return d;
+      return a < b ? -1 : a > b ? 1 : 0;
+    });
+    var html = '';
+    for(var gi=0; gi<order.length; gi++){
+      var key = order[gi], grp = groups[key];
+      var intTotal = {};
+      for(var r=0;r<grp.rows.length;r++){
+        intTotal[grp.rows[r].i] = (intTotal[grp.rows[r].i] || 0) + grp.rows[r].n;
+      }
+      grp.rows.sort(function(a,b){
+        var d = intTotal[b.i] - intTotal[a.i];
+        if(d) return d;
+        return (parseInt(b.y,10)||0) - (parseInt(a.y,10)||0);
+      });
+      html += '<tr class="stk-sep"><td colspan="3"><div class="stk-sep-in"><span>' + esc(key) + '</span><em>' + grp.n + '대</em></div></td></tr>';
+      for(var r2=0;r2<grp.rows.length;r2++){
+        var row = grp.rows[r2];
+        html += '<tr><td class="c-y">' + esc(row.y) + '</td><td>' + esc(row.i) + '</td><td class="c-n">' + row.n + '</td></tr>';
+      }
     }
     return html;
   }
