@@ -727,7 +727,7 @@
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <div class="eyebrow">Stock · 2026.12.10</div>
+          <div class="eyebrow" id="stkDate">Stock · 2026.12.10</div>
           <h2>오늘의 출고 가능 차량</h2>
           <p>매일 오전 9시 기준 재고입니다. 실시간 배정 및 정확한 출고 일정은 홍현정 과장에게 문의해 주세요.</p>
         </div>
@@ -3328,6 +3328,9 @@ document.addEventListener('keydown', e=>{ if(e.key === 'Escape' && shareModal.cl
   if(!dataEl) return;
   var DATA;
   try{ DATA = JSON.parse(dataEl.textContent); }catch(e){ return; }
+
+  var dateEl = document.getElementById('stkDate');
+  if(dateEl && DATA.date) dateEl.textContent = 'Stock · ' + DATA.date;
 
   var list = document.getElementById('stkList');
   var countEl = document.getElementById('stkCount');
