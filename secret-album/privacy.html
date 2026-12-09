@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>개인정보처리방침 · My Note (SecretAlbum)</title>
+<meta name="description" content="My Note(SecretAlbum) 개인정보처리방침. 사진과 영상은 기기 안에서 AES-256-GCM으로 암호화해 보관하며 외부 서버로 전송하지 않습니다.">
+<meta name="theme-color" content="#0B0E15">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="개인정보처리방침 · My Note (SecretAlbum)">
+<meta property="og:description" content="사진·영상은 기기 안에 AES-256-GCM으로 암호화해 저장하고, 외부 서버로 보내지 않습니다.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --bg:#0B0E15;
+    --surface:#141822;
+    --surface-2:#1B2130;
+    --text:#F2EEE6;
+    --text-sub:#CBC4B7;
+    --text-3:#9A9488;
+    --border:#2A3140;
+    --accent:#D9BA80;
+    --accent-soft:rgba(217,186,128,.10);
+    --warn:#E0A46B;
+    --radius:16px;
+    --shadow:0 2px 18px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+    line-height:1.72;
+    font-size:16px;
+    word-break:keep-all;
+    overflow-wrap:anywhere;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:28px 18px 64px}
+  .top{display:flex;align-items:center;gap:10px;margin-bottom:20px}
+  .badge{
+    width:40px;height:40px;flex:none;border-radius:12px;
+    background:#0B0E15;border:1px solid rgba(217,186,128,.55);
+    color:var(--accent);display:flex;align-items:center;justify-content:center;
+    font-size:18px;box-shadow:0 6px 16px -8px rgba(217,186,128,.6);
+  }
+  .top .brand{font-weight:700;font-size:15px;letter-spacing:.01em}
+  .top .brand small{display:block;font-weight:500;font-size:11.5px;color:var(--text-3);letter-spacing:.12em}
+  header.doc{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:24px 22px 20px;
+    box-shadow:var(--shadow);
+    margin-bottom:22px;
+  }
+  .eyebrow{margin:0 0 6px;font-size:11.5px;letter-spacing:.18em;font-weight:700;color:var(--accent)}
+  h1{margin:0 0 8px;font-size:clamp(24px,5.6vw,30px);line-height:1.3;letter-spacing:-.01em}
+  .meta{margin:0;font-size:13px;color:var(--text-3)}
+  .meta span{display:inline-block;margin-right:12px}
+  .summary{
+    display:flex;gap:10px;
+    background:var(--accent-soft);
+    border:1px solid rgba(217,186,128,.22);
+    border-radius:12px;
+    padding:14px 16px;
+    margin:16px 0 0;
+    font-size:14.5px;
+    line-height:1.65;
+  }
+  .summary p{margin:0;color:var(--text)}
+  .summary b{color:var(--accent)}
+  .summary .ico{flex:none;font-size:18px;line-height:1.3}
+  nav.toc{
+    background:var(--surface-2);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:14px 16px;
+    margin:0 0 26px;
+    font-size:14px;
+  }
+  nav.toc strong{display:block;font-size:11.5px;letter-spacing:.14em;color:var(--text-3);margin-bottom:6px}
+  nav.toc ol{margin:0;padding-left:18px;columns:2;column-gap:24px}
+  nav.toc li{margin:2px 0;break-inside:avoid}
+  nav.toc a{color:var(--text-sub);text-decoration:none;border-bottom:1px solid transparent}
+  nav.toc a:hover{color:var(--accent);border-bottom-color:var(--border)}
+  section{margin:0 0 26px;scroll-margin-top:16px}
+  h2{display:flex;align-items:baseline;gap:9px;margin:0 0 10px;font-size:18px;line-height:1.45}
+  h2 .no{
+    flex:none;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:11.5px;font-weight:700;color:var(--accent);
+    border:1px solid rgba(217,186,128,.35);border-radius:6px;padding:1px 6px;
+    transform:translateY(-2px);background:var(--accent-soft);
+  }
+  p{margin:0 0 9px;color:var(--text-sub)}
+  p.lead{color:var(--text)}
+  ul,ol{margin:0 0 9px;padding-left:19px;color:var(--text-sub)}
+  li{margin:4px 0}
+  li b,p b{color:var(--text)}
+  .box{
+    background:var(--surface-2);
+    border:1px solid var(--border);
+    border-left:3px solid var(--accent);
+    border-radius:10px;
+    padding:12px 15px;
+    margin:11px 0 3px;
+    font-size:14.5px;
+  }
+  .box.warn{border-left-color:var(--warn)}
+  .box p:last-child{margin-bottom:0}
+  table{width:100%;border-collapse:collapse;margin:9px 0 5px;font-size:14px}
+  caption{caption-side:top;text-align:left;font-size:12.5px;color:var(--text-3);margin-bottom:5px}
+  th,td{border:1px solid var(--border);padding:8px 10px;vertical-align:top;text-align:left;color:var(--text-sub)}
+  th{background:var(--surface-2);color:var(--text);font-weight:600;white-space:nowrap}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;background:var(--surface-2);border:1px solid var(--border);border-radius:5px;padding:1px 5px;color:var(--accent)}
+  a{color:var(--accent);text-underline-offset:2px}
+  .contact{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:18px 20px;
+    box-shadow:var(--shadow);
+  }
+  footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--border);font-size:12.5px;color:var(--text-3);display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between}
+  footer a{color:var(--text-3)}
+  @media (max-width:520px){
+    .wrap{padding:20px 14px 48px}
+    header.doc{padding:20px 16px 16px}
+    nav.toc ol{columns:1}
+    table,thead,tbody,tr,th,td{display:block}
+    caption{display:block;width:100%;margin-bottom:8px}
+    thead{display:none}
+    tr{border:1px solid var(--border);border-radius:8px;margin-bottom:8px;background:var(--surface-2)}
+    th,td{border:0;padding:6px 12px}
+    td[data-label]::before{content:attr(data-label);display:block;font-size:11px;letter-spacing:.03em;color:var(--text-3);margin-bottom:1px}
+    td:first-child{font-weight:600;color:var(--text);padding-top:10px}
+  }
+  @media print{
+    body{background:#fff;color:#000}
+    header.doc,.contact,.summary{box-shadow:none}
+    nav.toc{display:none}
+    .wrap{max-width:none;padding:0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="badge" aria-hidden="true">📝</div>
+    <div class="brand"><small>MY NOTE · SECRET ALBUM</small>My Note (SecretAlbum)</div>
+  </div>
+
+  <header class="doc">
+    <p class="eyebrow">PRIVACY POLICY</p>
+    <h1>개인정보처리방침</h1>
+    <p class="meta"><span>시행일 2026년 12월 9일</span><span>버전 1.0</span></p>
+    <div class="summary">
+      <span class="ico" aria-hidden="true">🔒</span>
+      <p><b>My Note는 사진과 영상을 서버로 보내지 않습니다.</b><br>
+      가져온 사진·영상은 휴대폰 안에서 AES-256-GCM으로 암호화해 보관하고, 열 때는 잠금(PIN)과 휴대폰 인증을 거쳐야 합니다. 앱을 지우면 함께 지워집니다.</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="목차">
+    <strong>CONTENTS</strong>
+    <ol>
+      <li><a href="#s1">총칙</a></li>
+      <li><a href="#s2">수집하는 개인정보</a></li>
+      <li><a href="#s3">기기 안에 저장되는 정보</a></li>
+      <li><a href="#s4">암호화와 잠금</a></li>
+      <li><a href="#s5">갤러리 저장·공유</a></li>
+      <li><a href="#s6">인앱 결제</a></li>
+      <li><a href="#s7">제3자 제공 및 국외 이전</a></li>
+      <li><a href="#s8">이용자의 권리</a></li>
+      <li><a href="#s9">아동의 개인정보</a></li>
+      <li><a href="#s10">안전성 확보 조치</a></li>
+      <li><a href="#s11">처리방침의 변경</a></li>
+      <li><a href="#s12">문의처</a></li>
+    </ol>
+  </nav>
+
+  <section id="s1">
+    <h2><span class="no">01</span>총칙</h2>
+    <p class="lead">My Note(이하 “앱”)는 이용자가 개인 사진과 영상을 남의 눈에 띄지 않게 보관할 수 있도록 만든 사진 금고 앱입니다. 운영자는 「개인정보 보호법」 등 관련 법령을 지키기 위해 이 개인정보처리방침을 두고 있습니다.</p>
+    <p>이 방침은 앱이 어떤 정보를 어떤 목적으로 다루고, 그 정보가 어디에 저장되며, 이용자가 어떻게 확인·삭제할 수 있는지를 설명합니다. 앱을 설치하거나 사용하면 이 방침의 내용에 동의한 것으로 봅니다.</p>
+    <div class="box">
+      <p>앱은 홈 화면과 앱 목록에 <b>‘My Note’</b> 라는 이름과 메모장 모양 아이콘으로 표시됩니다. 표시 이름과 아이콘은 앱을 열지 않았을 때 내용이 드러나지 않도록 하기 위한 것이며, 이 방침의 내용과는 관계가 없습니다.</p>
+    </div>
+  </section>
+
+  <section id="s2">
+    <h2><span class="no">02</span>수집하는 개인정보</h2>
+    <p class="lead">앱은 회원가입이 없고, 운영자가 운영하는 서버도 없습니다. 따라서 운영자가 보관·열람하는 개인정보는 없습니다.</p>
+    <ul>
+      <li><b>수집하지 않는 정보</b> — 이름, 전화번호, 이메일 주소, 주소, 계정 정보, 위치 정보, 연락처, 주소록, 통화·문자 기록</li>
+      <li><b>전송하지 않는 정보</b> — 앱으로 가져온 사진·영상과 그 썸네일, 잠금 비밀번호(PIN), 앱 설정값은 기기 밖으로 전송되지 않습니다.</li>
+      <li><b>광고 없음</b> — 앱은 광고를 게재하지 않으며, 광고 ID를 사용하는 광고·분석 SDK를 넣지 않았습니다.</li>
+      <li><b>결제 정보</b> — 유료 플랜 결제는 Google Play가 처리하며, 앱은 카드번호·계좌 정보를 받지도 저장하지도 않습니다. 자세한 내용은 <a href="#s6">6. 인앱 결제</a>를 봐 주세요.</li>
+    </ul>
+    <div class="box">
+      <p>앱은 인터넷 주소(URL)를 열거나 파일을 내려받지 않습니다. 사진·영상을 가져오는 일은 이용자가 휴대폰의 사진 선택 화면에서 직접 고른 파일에만 일어납니다.</p>
+    </div>
+  </section>
+
+  <section id="s3">
+    <h2><span class="no">03</span>기기 안에 저장되는 정보</h2>
+    <p>앱은 기능을 제공하기 위해 아래 정보를 <b>이용자 기기의 앱 전용 저장 공간</b>에 저장합니다. 이 공간은 다른 앱이 읽을 수 없습니다.</p>
+    <table>
+      <caption>기기 내 저장 항목 (모두 이용자가 지우거나 앱을 삭제할 때까지 기기 안에만 보관)</caption>
+      <thead><tr><th>항목</th><th>형태</th><th>쓰는 이유</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>가져온 사진·영상</td>
+          <td data-label="형태">AES-256-GCM 암호화 파일</td>
+          <td data-label="쓰는 이유">금고에 보관하고 다시 열어 보기 위해</td>
+        </tr>
+        <tr>
+          <td>썸네일(미리보기)</td>
+          <td data-label="형태">AES-256-GCM 암호화 파일</td>
+          <td data-label="쓰는 이유">목록에서 빠르게 미리 보기 위해</td>
+        </tr>
+        <tr>
+          <td>목록 정보</td>
+          <td data-label="형태">AES-256-GCM 암호화 파일</td>
+          <td data-label="쓰는 이유">항목 이름·종류·날짜 등 목록을 그리기 위해</td>
+        </tr>
+        <tr>
+          <td>잠금 비밀번호(PIN)</td>
+          <td data-label="형태">원문이 아닌 해시(PBKDF2-SHA256)</td>
+          <td data-label="쓰는 이유">본인만 앱을 열 수 있게 확인하기 위해</td>
+        </tr>
+        <tr>
+          <td>설정값</td>
+          <td data-label="형태">일반 텍스트</td>
+          <td data-label="쓰는 이유">자동 잠금 시간, 화면 표시 방식 등 앱 설정을 기억하기 위해</td>
+        </tr>
+        <tr>
+          <td>이용 중인 플랜</td>
+          <td data-label="형태">일반 텍스트</td>
+          <td data-label="쓰는 이유">Google Play에서 확인된 구매 상태를 기억해 프리미엄 기능을 열어 주기 위해</td>
+        </tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>사진·영상 원본 파일은 <b>앱으로 가져올 때 복사</b>되며, 휴대폰 갤러리에 있던 원본은 이용자가 직접 지우기 전까지 그대로 남습니다.</li>
+      <li>앱은 휴대폰의 자동 백업 대상에서 제외되어 있습니다(백업 파일에 암호화된 금고가 섞이지 않게 하기 위해서입니다).</li>
+      <li>앱을 삭제하거나 휴대폰 설정에서 앱 데이터를 삭제하면 위 정보가 모두 함께 지워지며, 운영자는 이를 복구할 수 없습니다.</li>
+    </ul>
+  </section>
+
+  <section id="s4">
+    <h2><span class="no">04</span>암호화와 잠금</h2>
+    <p>앱은 기기에 저장하는 사진·영상·썸네일·목록을 모두 <b>AES-256-GCM</b>으로 암호화합니다.</p>
+    <ul>
+      <li><b>암호화 키</b> — 키는 안드로이드 키 저장소(AndroidKeyStore)가 관리하며, 앱 밖으로 꺼낼 수 없습니다. 앱은 키 원문을 파일이나 서버에 저장하지 않습니다.</li>
+      <li><b>잠금 해제</b> — 앱을 열 때 6자리 PIN과 휴대폰 화면 잠금(지문·얼굴·패턴 등 기기 인증)을 확인합니다. 앱을 벗어나면 정해진 시간(1·3·5분) 뒤 자동으로 잠깁니다.</li>
+      <li><b>화면 보호</b> — 앱 화면은 최근 사용 앱 미리보기와 화면 캡처에서 가려지도록 설정되어 있습니다.</li>
+      <li><b>PIN 분실</b> — PIN은 해시로만 저장되므로 운영자도 알 수 없고, 잊어버리면 앱 안의 내용을 열 수 없습니다(앱 데이터를 삭제해 초기화한 뒤 다시 시작할 수는 있습니다).</li>
+    </ul>
+    <div class="box warn">
+      <p>휴대폰을 루팅했거나 화면 잠금을 해제한 상태로 다른 사람에게 기기를 넘기는 경우처럼, 기기 자체가 뚫린 상황까지 앱이 막아 주지는 못합니다. 이용자 휴대폰의 화면 잠금을 꼭 켜 두시길 권합니다.</p>
+    </div>
+  </section>
+
+  <section id="s5">
+    <h2><span class="no">05</span>갤러리 저장과 공유</h2>
+    <p>금고 안의 사진·영상을 <b>갤러리로 저장</b>하거나 <b>다른 앱으로 공유</b>하면, 그 파일은 암호가 풀린 상태로 앱 밖에 만들어집니다.</p>
+    <ul>
+      <li><b>갤러리 저장</b> — 휴대폰 사진첩의 <code>Pictures/MyNote</code>·<code>Movies/MyNote</code> 폴더에 저장됩니다. 한 번 저장한 파일은 다른 사진과 똑같이 취급되므로, 필요 없어지면 갤러리에서 직접 지워 주세요.</li>
+      <li><b>공유</b> — 공유할 때만 앱의 임시 공간에 복사본을 만들고, 공유가 끝나거나 앱으로 돌아오면 그 복사본을 지웁니다. 다만 공유를 받은 상대 앱(카카오톡·문자 등)이 그 파일을 보관하는 것은 그 앱의 정책을 따릅니다.</li>
+      <li>금고 안의 원본은 저장·공유 후에도 암호화된 상태 그대로 남아 있습니다.</li>
+    </ul>
+    <div class="box">
+      <p>‘갤러리 저장’과 ‘공유’는 프리미엄 플랜에서 쓸 수 있는 기능입니다.</p>
+    </div>
+  </section>
+
+  <section id="s6">
+    <h2><span class="no">06</span>인앱 결제</h2>
+    <p>앱의 유료 기능은 <b>Google Play 인앱 결제</b>로 판매하며, 결제·영수증·환불은 구글이 처리합니다. 운영자는 카드번호나 계좌 정보를 받지 않습니다.</p>
+    <table>
+      <thead><tr><th>상품</th><th>상품 ID</th><th>결제 방식</th></tr></thead>
+      <tbody>
+        <tr><td>월 구독</td><td data-label="상품 ID"><code>premium_monthly</code></td><td data-label="결제 방식">매월 자동 결제 · 언제든 해지</td></tr>
+        <tr><td>연 구독</td><td data-label="상품 ID"><code>premium_yearly</code></td><td data-label="결제 방식">매년 자동 결제 · 언제든 해지</td></tr>
+        <tr><td>평생 이용권</td><td data-label="상품 ID"><code>premium_lifetime</code></td><td data-label="결제 방식">1회 결제 · 추가 결제 없음</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>표시 가격은 Google Play에 등록된 가격을 그대로 보여 주며, 실제 결제 금액은 결제 화면에서 확인할 수 있습니다.</li>
+      <li>구독은 <b>Google Play → 결제 및 정기 결제</b>에서 해지할 수 있고, 해지해도 이미 결제한 기간이 끝날 때까지는 프리미엄이 유지됩니다.</li>
+      <li>구매 내역은 휴대폰을 바꾸거나 앱을 다시 설치해도 Google 계정으로 복원할 수 있습니다(앱의 ‘구매 복원’).</li>
+      <li>구글은 결제 처리를 위해 계정 정보와 구매 기록을 자체 정책에 따라 보관합니다. 자세한 내용은 <a href="https://policies.google.com/privacy?hl=ko" target="_blank" rel="noopener noreferrer">Google 개인정보처리방침</a>을 봐 주세요.</li>
+      <li>앱은 결제가 확인된 플랜 이름만 기기에 저장하며, 구매 영수증을 운영자 서버로 보내지 않습니다(운영자 서버가 없습니다).</li>
+    </ul>
+  </section>
+
+  <section id="s7">
+    <h2><span class="no">07</span>개인정보의 제3자 제공 및 국외 이전</h2>
+    <p>운영자는 이용자의 개인정보를 판매하거나 제3자에게 제공하지 않습니다. 다만 앱을 설치·결제하는 과정에서 구글이 아래 정보를 처리합니다.</p>
+    <table>
+      <thead><tr><th>이전받는 자</th><th>이전 국가</th><th>항목</th><th>목적·보유 기간</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Google LLC (Google Play, Google Play 결제)</td>
+          <td data-label="이전 국가">미국 등</td>
+          <td data-label="이전 항목">Google 계정 정보, 앱 설치·구매 기록, 결제 수단 정보</td>
+          <td data-label="목적·보유 기간">앱 배포와 인앱 결제 처리. 보유 기간은 구글의 개인정보처리방침에 따름.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>사진·영상, PIN, 앱 설정값은 위 이전 대상에 포함되지 않습니다. 이 정보들은 기기 안에만 있습니다.</p>
+  </section>
+
+  <section id="s8">
+    <h2><span class="no">08</span>이용자의 권리와 행사 방법</h2>
+    <p>이용자는 언제든지 자신의 정보를 확인하고 지울 수 있습니다.</p>
+    <ul>
+      <li><b>항목 삭제</b> — 앱에서 사진·영상을 골라 삭제하면 그 파일은 기기에서 지워집니다.</li>
+      <li><b>전체 삭제</b> — 휴대폰 설정 → 애플리케이션 → My Note → 저장 공간 → 데이터 삭제, 또는 앱 삭제</li>
+      <li><b>갤러리로 내보낸 파일</b> — 휴대폰 사진첩에서 직접 삭제</li>
+      <li><b>구독 해지</b> — Google Play → 결제 및 정기 결제에서 해지</li>
+      <li><b>문의</b> — 아래 문의처로 요청하면 확인 후 처리해 드립니다.</li>
+    </ul>
+    <p>운영자는 서버에 이용자 정보를 보관하지 않으므로, 운영자에게 삭제를 요청할 별도의 서버 기록은 없습니다.</p>
+  </section>
+
+  <section id="s9">
+    <h2><span class="no">09</span>아동의 개인정보</h2>
+    <p>앱은 성인을 대상으로 하며, 만 14세 미만 아동을 주 대상으로 하지 않습니다. 보호자가 아동이 앱을 사용했다고 판단되면 문의처로 알려 주세요. 확인 후 지체 없이 조치하겠습니다.</p>
+  </section>
+
+  <section id="s10">
+    <h2><span class="no">10</span>안전성 확보 조치</h2>
+    <ul>
+      <li>사진·영상과 목록은 <b>AES-256-GCM</b>으로 암호화해 저장하고, 키는 안드로이드 키 저장소가 기기 안에서만 관리합니다.</li>
+      <li>앱을 열 때 PIN(해시 저장)과 휴대폰 화면 잠금을 확인하고, 앱을 벗어나면 자동으로 잠급니다.</li>
+      <li>앱 화면은 최근 사용 앱 목록과 화면 캡처에서 가려지도록 막아 둡니다.</li>
+      <li>운영자는 이용자의 사진·영상을 서버에 저장하지 않아, 유출될 서버 데이터가 없습니다.</li>
+      <li>앱은 필요할 때만 휴대폰의 사진 선택 화면과 저장 공간 권한을 쓰며, 주소록·위치·마이크·카메라 권한은 요구하지 않습니다.</li>
+    </ul>
+  </section>
+
+  <section id="s11">
+    <h2><span class="no">11</span>처리방침의 변경</h2>
+    <p>앱의 기능이나 저장 방식이 바뀌면 이 방침을 고칠 수 있습니다. 중요한 변경이 있을 때는 앱 화면 또는 이 페이지를 통해 알리고, 시행일 전에 최소 7일 이상 미리 안내합니다. 변경된 방침은 이 페이지에 게시한 날부터 적용됩니다.</p>
+  </section>
+
+  <section id="s12">
+    <h2><span class="no">12</span>문의처</h2>
+    <div class="contact">
+      <p class="lead"><b>My Note(SecretAlbum) 개인정보 담당</b></p>
+      <ul>
+        <li>개인정보처리자(운영자): 윤리</li>
+        <li>이메일: <a href="mailto:jezuz@naver.com">jezuz@naver.com</a></li>
+        <li>앱: My Note (패키지 <code>com.secretalbum.vault</code>)</li>
+      </ul>
+      <p>문의하실 때 앱 이름과 함께 휴대폰 기종·안드로이드 버전을 적어 주시면 더 빠르게 도와드릴 수 있습니다.</p>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 My Note. 사진과 영상은 이용자 기기 안에만 암호화해 보관합니다.</span>
+    <span>문의 <a href="mailto:jezuz@naver.com">jezuz@naver.com</a></span>
+  </footer>
+
+</div>
+</body>
+</html>
