@@ -6,7 +6,9 @@
 
 두 HTML(bmw-homepage-web/index.html, bmw-homepage/index.html)의
 <!-- STOCK-DATA:START --> ~ <!-- STOCK-DATA:END --> 사이를 새 JSON으로 채웁니다.
-표시 항목은 차종·연식·외장색·내장색·대수뿐이며, 차대번호·가격·계약 정보는 담지 않습니다.
+묶는 단위는 대표모델이 아니라 원본의 '상세모델(KR)'을 정리한 세부 트림입니다
+(예: 520i / 520i M Sport / 520i M Sport Pro Edition).
+표시 항목은 트림·연식·외장색·내장색·대수뿐이며, 차대번호·가격·계약 정보는 담지 않습니다.
 """
 import argparse
 import collections
@@ -97,7 +99,7 @@ INT_COLORS = {
     "ZBSW": "블랙",
 }
 
-# 차종명 정리 (접두어 'BMW ' 제거는 그 뒤에 따로 적용)
+# 대표모델명 정리 — 이제는 화면에 쓰지 않고 '같은 계열끼리 붙여 두는' 정렬 키로만 씁니다.
 MODEL_ALIAS = {
     "320I": "320i",
     "420I": "420i",
@@ -151,6 +153,23 @@ def model_name(raw):
     return name
 
 
+def trim_name(raw):
+    """상세모델(KR) -> 화면에 보일 세부 트림명.
+
+    패키지 코드(_P2·_P0-1·_OS·_Indi)만 떼고, DPE·PE·W·Black Edition·Heritage
+    Edition·KITH Edition·Pro·LCI 같은 나머지 사내 표기는 원문 그대로 둡니다.
+    """
+    name = str(raw).strip()
+    name = re.sub(r"_(P0-\d|P\d|OS|Indi)\b", "", name)
+    name = name.replace("M Spt", "M Sport")
+    name = name.replace("_6 Seater", " · 6인승").replace("_7 Seater", " · 7인승")
+    name = name.replace("LCI 2", "LCI")
+    name = re.sub(r"\s{2,}", " ", name).strip()
+    if name.startswith("BMW "):
+        name = name[4:].strip()
+    return name
+
+
 def series_rank(series):
     s = series.strip()
     if s in ("Z",):
@@ -179,9 +198,11 @@ def build(xls_path, date_str):
     combo = collections.OrderedDict()
     code_keys = collections.defaultdict(set)   # 표시 조합 -> 원본 색상 코드쌍들
     series_of = {}
+    family_of = {}
     for r in avail:
-        raw_model = cell(r, idx, "대표모델")
-        model = model_name(raw_model)
+        # 묶는 단위 = 세부 트림(상세모델(KR)), 정렬 계열 = 대표모델
+        model = trim_name(cell(r, idx, "상세모델(KR)"))
+        family = model_name(cell(r, idx, "대표모델"))
         year = cell(r, idx, "년식")
         ext = color_name(cell(r, idx, "외장색상"), EXT_COLORS, "외장")
         inte = color_name(cell(r, idx, "내장색상"), INT_COLORS, "내장")
@@ -193,6 +214,7 @@ def build(xls_path, date_str):
         else:
             gkey = None  # 알 수 없는 구분은 전체에만 포함
         series_of.setdefault(model, cell(r, idx, "시리즈"))
+        family_of.setdefault(model, family)
 
         key = (model, year, ext, inte)
         entry = combo.setdefault(key, {"n": 0, "g": collections.Counter()})
@@ -225,7 +247,19 @@ def build(xls_path, date_str):
             "combos": combos,
         })
 
-    out_models.sort(key=lambda m: (series_rank(m["series"]), natkey(m["name"])))
+    # 정렬: ① 시리즈 순서 ② 같은 시리즈 안에서 대표모델 계열 순(자연 정렬)
+    #        ③ 트림명 ④ 대수 — 같은 계열 트림이 서로 붙어 있게
+    fam_rank = {}
+    by_series = collections.defaultdict(set)
+    for name, series in series_of.items():
+        by_series[series].add(family_of.get(name, ""))
+    for series, fams in by_series.items():
+        for i, fam in enumerate(sorted(fams, key=natkey)):
+            fam_rank[(series, fam)] = i
+    out_models.sort(key=lambda m: (series_rank(m["series"]),
+                                   fam_rank.get((m["series"], family_of.get(m["name"], "")), 0),
+                                   natkey(m["name"]),
+                                   -m["total"]))
 
     yyyy, mm, dd = date_str.split("-")
     payload = {
@@ -275,7 +309,7 @@ def main():
 
     payload = build(args.xls, args.date)
     t = payload["totals"]
-    print(f"{payload['date']} · {t['cars']}대 · {t['models']}차종 · {t['combos']}조합(표시) "
+    print(f"{payload['date']} · {t['cars']}대 · {t['models']}트림 · {t['combos']}조합(표시) "
           f"/ {t['combosByCode']}조합(색상코드 기준) · 신차 {t['new']} / 전시차 {t['show']}")
     for m in t["merged"]:
         print(f"  · 병합: {m['model']} {m['year']} {m['ext']} {m['int']} ← {' / '.join(m['codes'])}")
