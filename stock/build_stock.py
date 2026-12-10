@@ -40,6 +40,7 @@ EXT_COLORS = {
     "C56": "썬더나이트",
     "C5Y": "케이프 요크 그린",
     "C67": "스페이스 실버",
+    "C6E": "잔드보르트 블루",
     "C7A": "듄 그레이",
     "C7R": "나이트 더스크 블루",
     "C7W": "프로즌 스페이스 실버",
@@ -118,6 +119,15 @@ SERIES_ORDER = ["1", "2", "3", "4", "5", "6", "7", "8",
 GROUP_NEW = {"일반", "OS", "SHOP"}
 GROUP_SHOW = {"전시차"}
 
+# 차종 분류 탭 — 명함 라인업 섹션과 같은 기준(BMW 코리아 표기)으로 나눕니다.
+#   세단      : 3·5·7시리즈 세단, M3·M5
+#   SUV       : X1~X7·XM·iX·iX1~iX3, X6 M 같은 M SUV
+#   쿠페·기타 : 쿠페·그란쿠페·컨버터블·투어링(왜건)·해치백·MPV·로드스터
+CAT_SEDAN = "세단"
+CAT_SUV = "SUV"
+CAT_OTHER = "쿠페·기타"
+CATS = [CAT_SEDAN, CAT_SUV, CAT_OTHER]
+
 unmapped = []  # 매핑에 없던 코드 기록
 
 
@@ -185,6 +195,38 @@ def natkey(text):
     return [(0, int(p), "") if p.isdigit() else (1, 0, p) for p in parts]
 
 
+def body_cat(trim, series):
+    """세부 트림명과 시리즈로 세단 / SUV / 쿠페·기타를 가립니다.
+
+    이름에 들어 있는 차체 표기를 먼저 보고(투어링·컨버터블·쿠페 등),
+    나머지는 시리즈로 판단합니다. BMW 코리아 라인업 표기와 같은 기준입니다
+    (i4=전기 그란쿠페, i5=전기 세단, 8시리즈=쿠페·그란쿠페).
+    """
+    n = str(trim).casefold()
+    s = str(series).strip()
+    su = s.upper()
+
+    # 이름에 X가 붙은 SUV (X1·X2·X3·X5·X6·X7·XM, X6 M Competition)
+    if n.startswith("x") and len(n) > 1 and (n[1].isdigit() or n[1] == "m"):
+        return CAT_SUV
+    # 전기 SUV (iX, iX1·iX2·iX3)
+    if n.startswith("ix"):
+        return CAT_SUV
+    if su.startswith("X") or su in ("INEXT", "IX"):
+        return CAT_SUV
+
+    # 쿠페·컨버터블·왜건·해치백·MPV·로드스터
+    for kw in ("gran coupe", "coupe", "convertible", "touring",
+               "active tourer", "cabrio"):
+        if kw in n:
+            return CAT_OTHER
+    if s in ("1", "Z"):
+        return CAT_OTHER
+
+    # 남은 3·5·7시리즈와 M3·M5는 세단
+    return CAT_SEDAN
+
+
 def build(xls_path, date_str):
     wb = xlrd.open_workbook(xls_path)
     sh = wb.sheet_by_index(0)
@@ -199,6 +241,7 @@ def build(xls_path, date_str):
     code_keys = collections.defaultdict(set)   # 표시 조합 -> 원본 색상 코드쌍들
     series_of = {}
     family_of = {}
+    cat_of = {}
     for r in avail:
         # 묶는 단위 = 세부 트림(상세모델(KR)), 정렬 계열 = 대표모델
         model = trim_name(cell(r, idx, "상세모델(KR)"))
@@ -215,6 +258,7 @@ def build(xls_path, date_str):
             gkey = None  # 알 수 없는 구분은 전체에만 포함
         series_of.setdefault(model, cell(r, idx, "시리즈"))
         family_of.setdefault(model, family)
+        cat_of.setdefault(model, body_cat(model, cell(r, idx, "시리즈")))
 
         key = (model, year, ext, inte)
         entry = combo.setdefault(key, {"n": 0, "g": collections.Counter()})
@@ -243,6 +287,7 @@ def build(xls_path, date_str):
         out_models.append({
             "name": model,
             "series": series_of.get(model, ""),
+            "cat": cat_of.get(model, CAT_SEDAN),
             "total": sum(c["n"] for c in combos),
             "combos": combos,
         })
@@ -272,6 +317,7 @@ def build(xls_path, date_str):
             "combosByCode": sum(len(c) for c in code_keys.values()),
             "new": sum(1 for r in avail if cell(r, idx, "재고구분") in GROUP_NEW),
             "show": sum(1 for r in avail if cell(r, idx, "재고구분") in GROUP_SHOW),
+            "cats": {c: sum(m["total"] for m in out_models if m["cat"] == c) for c in CATS},
             "merged": merged,
         },
         "models": out_models,
@@ -311,6 +357,7 @@ def main():
     t = payload["totals"]
     print(f"{payload['date']} · {t['cars']}대 · {t['models']}트림 · {t['combos']}조합(표시) "
           f"/ {t['combosByCode']}조합(색상코드 기준) · 신차 {t['new']} / 전시차 {t['show']}")
+    print("  · 차종: " + " / ".join(f"{c} {n}대" for c, n in t["cats"].items()))
     for m in t["merged"]:
         print(f"  · 병합: {m['model']} {m['year']} {m['ext']} {m['int']} ← {' / '.join(m['codes'])}")
 
