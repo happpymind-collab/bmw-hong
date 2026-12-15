@@ -79,8 +79,10 @@
   }
   header.scrolled{box-shadow:0 6px 24px rgba(11,11,12,.06)}
   .hd{display:flex;align-items:center;gap:14px;max-width:1200px;margin:0 auto;padding:0 var(--pad);height:62px}
-  .brand{display:flex;align-items:baseline;gap:12px;min-width:0}
-  .brand b{font-size:19px;letter-spacing:.22em;font-weight:700}
+  .brand{display:flex;align-items:baseline;gap:12px;min-width:0;cursor:pointer}
+  .brand b{font-size:19px;letter-spacing:.22em;font-weight:700;transition:color .16s ease}
+  .brand:hover b{color:var(--blue-dk)}
+  .brand:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
   .brand span{font-size:11.5px;color:var(--gray);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .hd-right{margin-left:auto;display:flex;align-items:center;gap:8px}
   .hd-tel{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:8px 14px;border:1px solid var(--line);border-radius:999px;white-space:nowrap}
@@ -395,6 +397,31 @@
   .w-jump:hover{border-color:var(--ink)}
   .w-jump svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
+  /* warranty summary · 기본 접힘 */
+  .w-sum{border:1px solid var(--line);border-top:3px solid var(--ink);background:#fff;box-shadow:0 2px 10px rgba(11,11,12,.05)}
+  .w-sum-h{margin:0;font-size:inherit;font-weight:inherit;line-height:inherit}
+  .w-sum-hd{display:flex;align-items:center;gap:12px;width:100%;padding:13px 15px;text-align:left}
+  .w-sum-lead{display:grid;gap:4px;flex:1 1 auto;min-width:0}
+  .w-sum-name{font-size:17px;font-weight:700;letter-spacing:-.03em;color:var(--ink);line-height:1.2}
+  .w-sum-sub{font-size:12px;color:var(--gray);letter-spacing:.02em;line-height:1.45;word-break:keep-all}
+  .w-sum-btn{
+    flex:none;display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 12px;
+    border:1px solid var(--line);border-radius:999px;background:#fff;
+    font-size:11.5px;font-weight:700;color:var(--ink-2);white-space:nowrap;
+    transition:background .16s ease,border-color .16s ease,color .16s ease
+  }
+  .w-sum-hd:hover .w-sum-btn{border-color:var(--ink);color:var(--ink)}
+  .w-sum-btn .w-sum-caret{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .16s ease}
+  .w-sum-hd[aria-expanded="true"] .w-sum-btn{background:var(--ink);border-color:var(--ink);color:#fff}
+  .w-sum-hd[aria-expanded="true"] .w-sum-btn .w-sum-caret{stroke:#fff;transform:rotate(180deg)}
+  .w-sum-hd:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .w-panel[hidden]{display:none}
+  .w-panel{padding-top:18px}
+  .w-lead{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 16px;flex-wrap:wrap}
+  .w-lead p{flex:1 1 460px;min-width:0;font-size:12.8px;color:var(--gray);max-width:64ch;line-height:1.72}
+  .w-panel .w-scope{margin-top:12px}
+  .w-panel .w-grid{margin-top:16px}
+
   .w-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.3vw,16px)}
   @media (max-width:1080px){ .w-grid{grid-template-columns:1fr 1fr} }
   @media (max-width:600px){ .w-grid{grid-template-columns:1fr} }
@@ -631,10 +658,10 @@
 
 <header id="hdr">
   <div class="hd">
-    <div class="brand">
+    <a class="brand" href="#top" id="brandTop" aria-label="페이지 맨 위로 이동">
       <b>BMW</b>
       <span>바바리안모터스 · 인천전시장 영업팀</span>
-    </div>
+    </a>
     <div class="hd-right">
       <a class="hd-link hd-link--warranty" href="#warranty" aria-label="보증 · BSI 안내로 이동">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v6c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6l-7-3Z"/></svg>
@@ -1529,134 +1556,145 @@
   <!-- warranty & care -->
   <section class="warranty" id="warranty">
     <div class="wrap">
-      <div class="w-head">
-        <div>
-          <div class="eyebrow">Warranty &amp; Care</div>
-          <h2>출고 뒤 5년을 정하는<br>보증과 케어 프로그램</h2>
+      <div class="w-sum" id="wSum">
+        <h2 class="w-sum-h">
+          <button class="w-sum-hd" type="button" id="wToggle" aria-expanded="false" aria-controls="wPanel">
+            <span class="w-sum-lead">
+              <span class="eyebrow">Warranty &amp; Care</span>
+              <span class="w-sum-name">보증 · BSI 혜택</span>
+              <span class="w-sum-sub">워런티 2년 · BSI 5년/10만km · 보증 연장</span>
+            </span>
+            <span class="w-sum-btn"><span class="w-sum-lbl">펼쳐보기</span><svg class="w-sum-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+          </button>
+        </h2>
+      </div>
+
+      <div class="w-panel" id="wPanel" hidden>
+        <div class="w-lead">
           <p>워런티와 BSI는 새 차에 기본으로 따라오고, WPP와 BWC는 더 길게 타실 때 고르는 연장 상품입니다. 실제로 받으시는 보장만 담았습니다.</p>
-          <div class="w-scope" aria-label="보증 프로그램">
-            <span>워런티 2년</span><span>BSI 5년/10만km</span><span>WPP 최대 5년</span><span>바바리안 BWC 자기부담금 0원</span>
+          <a class="w-jump" href="#warranty-cta">잔여 보증 확인
+            <svg viewBox="0 0 24 24"><path d="M12 5v13M6 13l6 6 6-6"/></svg>
+          </a>
+        </div>
+        <div class="w-scope" aria-label="보증 프로그램">
+          <span>워런티 2년</span><span>BSI 5년/10만km</span><span>WPP 최대 5년</span><span>바바리안 BWC 자기부담금 0원</span>
+        </div>
+
+        <div class="w-grid">
+          <div class="w-card key">
+            <span class="w-tag">기본 제공</span>
+            <h3>BMW 워런티</h3>
+            <div class="en">BMW WARRANTY</div>
+            <div class="w-period"><b>2년 / 주행거리 무제한</b><span>차체 · 일반 부품 (신차 기본 보증)</span></div>
+            <ul class="w-list">
+              <li><b>엔진·동력전달 주요부품</b> 3년 / 6만km</li>
+              <li><b>배출가스 관련 부품</b> 5년 / 8만km<em>촉매 · 엔진 ECU 등은 7년 / 12만km</em></li>
+              <li><b>고전압 배터리</b> PHEV 8년 / 20만km</li>
+              <li><b>BMW i</b> 동력전달 5년 / 17만km<em>고전압 배터리 8년 / 16만km</em></li>
+            </ul>
+            <p class="w-foot">2021년 1월 이후 인도 차량 기준. i 모델 동력전달은 2026년 1월 이후 인도 차량.</p>
+          </div>
+
+          <div class="w-card key">
+            <span class="w-tag">기본 제공</span>
+            <h3>BSI · 서비스 인클루시브</h3>
+            <div class="en">BMW SERVICE INCLUSIVE</div>
+            <div class="w-period"><b>5년 / 10만km</b><span>차량 인도일 기준 · 먼저 오는 쪽까지</span></div>
+            <ul class="w-list">
+              <li>엔진 오일 · 오일필터 (보충 포함)</li>
+              <li>에어필터 · 마이크로필터</li>
+              <li>브레이크 오일 · 브레이크 패드 · 디스크</li>
+              <li>스파크플러그(또는 연료필터)</li>
+              <li>와이퍼 블레이드(연 1회) · 정기 점검</li>
+            </ul>
+            <p class="w-foot">THE 1·2는 패드·디스크·와이퍼가 빠진 Standard. 다음 차주에게 그대로 양도됩니다.</p>
+          </div>
+
+          <div class="w-card">
+            <span class="w-tag paid">유료 · 선택</span>
+            <h3>WPP · 워런티 플러스</h3>
+            <div class="en">WARRANTY PLUS PROGRAM</div>
+            <div class="w-period"><b>최대 5년 / 30만km</b><span>BMW 코리아 보증 연장 · 3가지 상품</span></div>
+            <ul class="w-list">
+              <li><b>Premium</b> 5년·30만km<em>+ 신차교환 · 토탈바디케어 · 자기부담금</em></li>
+              <li><b>Lite</b> 5년·25만km<em>+ 보증연장 · 모빌리티</em></li>
+              <li><b>Standard</b> 5년·25만km<em>+ 파츠케어 · 자기부담금</em></li>
+              <li>공통 픽업&amp;딜리버리 · 긴급출동 · 사고차 견인</li>
+            </ul>
+            <p class="w-foot">Premium·Lite는 인도 90일 이내, Standard는 90일 이후 ~ 보증 만료 전. 무상 3년/20만km 연장 가입 차량 대상.</p>
+          </div>
+
+          <div class="w-card dealer">
+            <span class="w-tag own">바바리안 전용</span>
+            <h3>BWC · 바바리안 워런티</h3>
+            <div class="en">BAVARIAN WARRANTY CARE</div>
+            <div class="w-period"><b>신차 5년 / 30만km</b><span>바바리안모터스 자체 보증 연장</span></div>
+            <ul class="w-list">
+              <li><b>BWC Premium</b> 5년·30만km<em>+ 평생 무상 엔진오일 (전기차는 브레이크액)</em></li>
+              <li>신차교환 (수리비 30% 이상) · Full Care 최대 600만원</li>
+              <li><b>보증 끝난 차</b> 등록 6년·12만km 이내<em>→ 최대 2년·4만km 더</em></li>
+              <li>렌터카 연 3회 · 수리 시 자기부담금 없음</li>
+            </ul>
+            <p class="w-foot">신차 기준 출고 90일 이내 가입. 바바리안모터스 서비스센터에서만 적용됩니다.</p>
           </div>
         </div>
-        <a class="w-jump" href="#warranty-cta">잔여 보증 확인
-          <svg viewBox="0 0 24 24"><path d="M12 5v13M6 13l6 6 6-6"/></svg>
-        </a>
-      </div>
 
-      <div class="w-grid">
-        <div class="w-card key">
-          <span class="w-tag">기본 제공</span>
-          <h3>BMW 워런티</h3>
-          <div class="en">BMW WARRANTY</div>
-          <div class="w-period"><b>2년 / 주행거리 무제한</b><span>차체 · 일반 부품 (신차 기본 보증)</span></div>
-          <ul class="w-list">
-            <li><b>엔진·동력전달 주요부품</b> 3년 / 6만km</li>
-            <li><b>배출가스 관련 부품</b> 5년 / 8만km<em>촉매 · 엔진 ECU 등은 7년 / 12만km</em></li>
-            <li><b>고전압 배터리</b> PHEV 8년 / 20만km</li>
-            <li><b>BMW i</b> 동력전달 5년 / 17만km<em>고전압 배터리 8년 / 16만km</em></li>
-          </ul>
-          <p class="w-foot">2021년 1월 이후 인도 차량 기준. i 모델 동력전달은 2026년 1월 이후 인도 차량.</p>
+        <!-- BWC · WPP 차종별 가입 금액 -->
+        <div class="w-price">
+          <div class="w-price-head">
+            <div>
+              <div class="lbl">BWC vs WPP</div>
+              <h3>차종별 가입 금액</h3>
+            </div>
+            <div class="w-price-legend"><span><i class="d-b"></i>BWC</span><span><i></i>WPP</span><span><i class="d-s"></i>절약</span><span class="unit">단위: 원</span></div>
+          </div>
+          <div class="w-pgrid">
+            <table class="w-pt">
+              <caption>1 · 3 · 5 · 7 · X</caption>
+              <colgroup><col style="width:24%"><col style="width:26%"><col style="width:26%"><col style="width:24%"></colgroup>
+              <thead><tr><th scope="col">모델</th><th scope="col">BWC</th><th scope="col">WPP</th><th scope="col">BWC 절약</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">1시리즈</th><td>2,520,000</td><td>2,760,000</td><td>-240,000</td></tr>
+                <tr><th scope="row">3시리즈</th><td>2,850,000</td><td>3,120,000</td><td>-270,000</td></tr>
+                <tr><th scope="row">5시리즈</th><td>3,300,000</td><td>3,640,000</td><td>-340,000</td></tr>
+                <tr><th scope="row">7시리즈</th><td>5,400,000</td><td>6,750,000</td><td>-1,350,000</td></tr>
+                <tr><th scope="row">X1</th><td>3,100,000</td><td>3,380,000</td><td>-280,000</td></tr>
+                <tr><th scope="row">X3</th><td>3,800,000</td><td>4,160,000</td><td>-360,000</td></tr>
+                <tr><th scope="row">X5</th><td>4,620,000</td><td>4,990,000</td><td>-370,000</td></tr>
+                <tr><th scope="row">X7</th><td>5,300,000</td><td>6,650,000</td><td>-1,350,000</td></tr>
+              </tbody>
+            </table>
+            <table class="w-pt">
+              <caption>i · M</caption>
+              <colgroup><col style="width:24%"><col style="width:26%"><col style="width:26%"><col style="width:24%"></colgroup>
+              <thead><tr><th scope="col">모델</th><th scope="col">BWC</th><th scope="col">WPP</th><th scope="col">BWC 절약</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">i4</th><td>3,330,000</td><td>3,530,000</td><td>-230,000</td></tr>
+                <tr><th scope="row">i5</th><td>3,700,000</td><td>4,050,000</td><td>-350,000</td></tr>
+                <tr><th scope="row">i7</th><td>6,000,000</td><td>7,890,000</td><td>-1,890,000</td></tr>
+                <tr><th scope="row">iX</th><td>5,000,000</td><td>5,510,000</td><td>-510,000</td></tr>
+                <tr><th scope="row">iX1</th><td>3,330,000</td><td>3,640,000</td><td>-340,000</td></tr>
+                <tr><th scope="row">M2</th><td>3,900,000</td><td>4,260,000</td><td>-360,000</td></tr>
+                <tr><th scope="row">M3</th><td>4,750,000</td><td>5,190,000</td><td>-440,000</td></tr>
+                <tr><th scope="row">M5</th><td>6,200,000</td><td>6,750,000</td><td>-550,000</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="w-pfoot">BWC는 바바리안모터스 전용 상품이며, 오른쪽 끝 금액은 WPP로 가입할 때보다 BWC로 가입할 때 적게 내는 차액입니다. 신차 등록일 90일 이내 가입(단기 렌터카·영업용·경주용 제외) · 7일 내 환불 가능 · 바바리안모터스 서비스센터 이용 시 혜택 적용</p>
         </div>
 
-        <div class="w-card key">
-          <span class="w-tag">기본 제공</span>
-          <h3>BSI · 서비스 인클루시브</h3>
-          <div class="en">BMW SERVICE INCLUSIVE</div>
-          <div class="w-period"><b>5년 / 10만km</b><span>차량 인도일 기준 · 먼저 오는 쪽까지</span></div>
-          <ul class="w-list">
-            <li>엔진 오일 · 오일필터 (보충 포함)</li>
-            <li>에어필터 · 마이크로필터</li>
-            <li>브레이크 오일 · 브레이크 패드 · 디스크</li>
-            <li>스파크플러그(또는 연료필터)</li>
-            <li>와이퍼 블레이드(연 1회) · 정기 점검</li>
-          </ul>
-          <p class="w-foot">THE 1·2는 패드·디스크·와이퍼가 빠진 Standard. 다음 차주에게 그대로 양도됩니다.</p>
-        </div>
-
-        <div class="w-card">
-          <span class="w-tag paid">유료 · 선택</span>
-          <h3>WPP · 워런티 플러스</h3>
-          <div class="en">WARRANTY PLUS PROGRAM</div>
-          <div class="w-period"><b>최대 5년 / 30만km</b><span>BMW 코리아 보증 연장 · 3가지 상품</span></div>
-          <ul class="w-list">
-            <li><b>Premium</b> 5년·30만km<em>+ 신차교환 · 토탈바디케어 · 자기부담금</em></li>
-            <li><b>Lite</b> 5년·25만km<em>+ 보증연장 · 모빌리티</em></li>
-            <li><b>Standard</b> 5년·25만km<em>+ 파츠케어 · 자기부담금</em></li>
-            <li>공통 픽업&amp;딜리버리 · 긴급출동 · 사고차 견인</li>
-          </ul>
-          <p class="w-foot">Premium·Lite는 인도 90일 이내, Standard는 90일 이후 ~ 보증 만료 전. 무상 3년/20만km 연장 가입 차량 대상.</p>
-        </div>
-
-        <div class="w-card dealer">
-          <span class="w-tag own">바바리안 전용</span>
-          <h3>BWC · 바바리안 워런티</h3>
-          <div class="en">BAVARIAN WARRANTY CARE</div>
-          <div class="w-period"><b>신차 5년 / 30만km</b><span>바바리안모터스 자체 보증 연장</span></div>
-          <ul class="w-list">
-            <li><b>BWC Premium</b> 5년·30만km<em>+ 평생 무상 엔진오일 (전기차는 브레이크액)</em></li>
-            <li>신차교환 (수리비 30% 이상) · Full Care 최대 600만원</li>
-            <li><b>보증 끝난 차</b> 등록 6년·12만km 이내<em>→ 최대 2년·4만km 더</em></li>
-            <li>렌터카 연 3회 · 수리 시 자기부담금 없음</li>
-          </ul>
-          <p class="w-foot">신차 기준 출고 90일 이내 가입. 바바리안모터스 서비스센터에서만 적용됩니다.</p>
-        </div>
-      </div>
-
-      <!-- BWC · WPP 차종별 가입 금액 -->
-      <div class="w-price">
-        <div class="w-price-head">
+        <div class="w-cta" id="warranty-cta">
           <div>
-            <div class="lbl">BWC vs WPP</div>
-            <h3>차종별 가입 금액</h3>
+            <h3>내 차종 보증 · WPP/BWC 상담하기</h3>
+            <p>차종과 출고일만 알려주시면 남은 보증 기간, BSI 잔여분, WPP·BWC 가입 가능 여부와 금액을 차대번호로 조회해 바로 안내드립니다.</p>
           </div>
-          <div class="w-price-legend"><span><i class="d-b"></i>BWC</span><span><i></i>WPP</span><span><i class="d-s"></i>절약</span><span class="unit">단위: 원</span></div>
+          <div class="w-cta-btns">
+            <a class="btn btn--dark" href="tel:01092690714">전화 상담</a>
+            <a class="btn btn--kakao" href="https://open.kakao.com/o/sHtSsUZi" target="_blank" rel="noopener">카카오톡 상담</a>
+          </div>
         </div>
-        <div class="w-pgrid">
-          <table class="w-pt">
-            <caption>1 · 3 · 5 · 7 · X</caption>
-            <colgroup><col style="width:24%"><col style="width:26%"><col style="width:26%"><col style="width:24%"></colgroup>
-            <thead><tr><th scope="col">모델</th><th scope="col">BWC</th><th scope="col">WPP</th><th scope="col">BWC 절약</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">1시리즈</th><td>2,520,000</td><td>2,760,000</td><td>-240,000</td></tr>
-              <tr><th scope="row">3시리즈</th><td>2,850,000</td><td>3,120,000</td><td>-270,000</td></tr>
-              <tr><th scope="row">5시리즈</th><td>3,300,000</td><td>3,640,000</td><td>-340,000</td></tr>
-              <tr><th scope="row">7시리즈</th><td>5,400,000</td><td>6,750,000</td><td>-1,350,000</td></tr>
-              <tr><th scope="row">X1</th><td>3,100,000</td><td>3,380,000</td><td>-280,000</td></tr>
-              <tr><th scope="row">X3</th><td>3,800,000</td><td>4,160,000</td><td>-360,000</td></tr>
-              <tr><th scope="row">X5</th><td>4,620,000</td><td>4,990,000</td><td>-370,000</td></tr>
-              <tr><th scope="row">X7</th><td>5,300,000</td><td>6,650,000</td><td>-1,350,000</td></tr>
-            </tbody>
-          </table>
-          <table class="w-pt">
-            <caption>i · M</caption>
-            <colgroup><col style="width:24%"><col style="width:26%"><col style="width:26%"><col style="width:24%"></colgroup>
-            <thead><tr><th scope="col">모델</th><th scope="col">BWC</th><th scope="col">WPP</th><th scope="col">BWC 절약</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">i4</th><td>3,330,000</td><td>3,530,000</td><td>-230,000</td></tr>
-              <tr><th scope="row">i5</th><td>3,700,000</td><td>4,050,000</td><td>-350,000</td></tr>
-              <tr><th scope="row">i7</th><td>6,000,000</td><td>7,890,000</td><td>-1,890,000</td></tr>
-              <tr><th scope="row">iX</th><td>5,000,000</td><td>5,510,000</td><td>-510,000</td></tr>
-              <tr><th scope="row">iX1</th><td>3,330,000</td><td>3,640,000</td><td>-340,000</td></tr>
-              <tr><th scope="row">M2</th><td>3,900,000</td><td>4,260,000</td><td>-360,000</td></tr>
-              <tr><th scope="row">M3</th><td>4,750,000</td><td>5,190,000</td><td>-440,000</td></tr>
-              <tr><th scope="row">M5</th><td>6,200,000</td><td>6,750,000</td><td>-550,000</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="w-pfoot">BWC는 바바리안모터스 전용 상품이며, 오른쪽 끝 금액은 WPP로 가입할 때보다 BWC로 가입할 때 적게 내는 차액입니다. 신차 등록일 90일 이내 가입(단기 렌터카·영업용·경주용 제외) · 7일 내 환불 가능 · 바바리안모터스 서비스센터 이용 시 혜택 적용</p>
+        <p class="w-note">기준 2026년 12월 · BMW 코리아 공식 서비스 패키지·워런티 플러스 안내, 바바리안모터스 워런티 안내. 보증 기간은 차량 인도일(최초 등록일)부터 계산하며 모델·연식·프로모션에 따라 달라질 수 있습니다. BWC·WPP 비교 금액은 신차(등록 90일 이내) 기준이며, 세부 조건은 상담 시 안내드립니다.</p>
       </div>
-
-      <div class="w-cta" id="warranty-cta">
-        <div>
-          <h3>내 차종 보증 · WPP/BWC 상담하기</h3>
-          <p>차종과 출고일만 알려주시면 남은 보증 기간, BSI 잔여분, WPP·BWC 가입 가능 여부와 금액을 차대번호로 조회해 바로 안내드립니다.</p>
-        </div>
-        <div class="w-cta-btns">
-          <a class="btn btn--dark" href="tel:01092690714">전화 상담</a>
-          <a class="btn btn--kakao" href="https://open.kakao.com/o/sHtSsUZi" target="_blank" rel="noopener">카카오톡 상담</a>
-        </div>
-      </div>
-      <p class="w-note">기준 2026년 12월 · BMW 코리아 공식 서비스 패키지·워런티 플러스 안내, 바바리안모터스 워런티 안내. 보증 기간은 차량 인도일(최초 등록일)부터 계산하며 모델·연식·프로모션에 따라 달라질 수 있습니다. BWC·WPP 비교 금액은 신차(등록 90일 이내) 기준이며, 세부 조건은 상담 시 안내드립니다.</p>
     </div>
   </section>
 
@@ -3395,6 +3433,57 @@ document.addEventListener('keydown', e=>{ if(e.key === 'Escape' && shareModal.cl
   });
   window.addEventListener('hashchange', openFromHash);
   openFromHash();
+})();
+(function(){
+  var toggle = document.getElementById('wToggle');
+  var panel  = document.getElementById('wPanel');
+  if(!toggle || !panel) return;
+  var lbl = toggle.querySelector('.w-sum-lbl');
+  function setOpen(open){
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    panel.hidden = !open;
+    if(lbl) lbl.textContent = open ? '접기' : '펼쳐보기';
+  }
+  toggle.addEventListener('click', function(){
+    setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+  });
+  function scrollToId(id){
+    var target = document.getElementById(id);
+    if(!target) return;
+    requestAnimationFrame(function(){
+      target.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  }
+  function openFromHash(){
+    var h = (location.hash || '').replace('#', '');
+    if(h !== 'warranty' && h !== 'warranty-cta') return;
+    setOpen(true);
+    setTimeout(function(){ scrollToId(h); }, 120);
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a[href="#warranty"], a[href="#warranty-cta"]') : null;
+    if(!a) return;
+    var id = (a.getAttribute('href') || '').replace('#', '');
+    setOpen(true);
+    e.preventDefault();
+    scrollToId(id);
+    if(window.history && history.replaceState){
+      try{ history.replaceState(null, '', '#' + id); }catch(err){}
+    }
+  });
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
+})();
+(function(){
+  var brand = document.getElementById('brandTop');
+  if(!brand) return;
+  brand.addEventListener('click', function(e){
+    e.preventDefault();
+    window.scrollTo({top:0, behavior:'smooth'});
+    if(window.history && history.replaceState){
+      try{ history.replaceState(null, '', location.pathname + location.search); }catch(err){}
+    }
+  });
 })();
 (function(){
   var dataEl = document.getElementById('stockData');
