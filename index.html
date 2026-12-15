@@ -286,6 +286,24 @@
   /* ── stock · 오늘의 출고 가능 차량 ────────── */
   .stock .sec-head{margin-bottom:16px}
   .stock .sec-head p{max-width:52ch}
+  .stk-sum{border:1px solid var(--line);border-top:3px solid var(--ink);background:#fff;box-shadow:0 2px 10px rgba(11,11,12,.05)}
+  .stk-sum-h{margin:0;font-size:inherit;font-weight:inherit;line-height:inherit}
+  .stk-sum-hd{display:flex;align-items:center;gap:12px;width:100%;padding:13px 15px;text-align:left}
+  .stk-sum-lead{display:grid;gap:4px;flex:1 1 auto;min-width:0}
+  .stk-sum-name{font-size:17px;font-weight:700;letter-spacing:-.03em;color:var(--ink);line-height:1.2}
+  .stk-sum .count{white-space:normal;letter-spacing:.03em;line-height:1.4}
+  .stk-sum-btn{
+    flex:none;display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 12px;
+    border:1px solid var(--line);border-radius:999px;background:#fff;
+    font-size:11.5px;font-weight:700;color:var(--ink-2);white-space:nowrap;
+    transition:background .16s ease,border-color .16s ease,color .16s ease
+  }
+  .stk-sum-hd:hover .stk-sum-btn{border-color:var(--ink);color:var(--ink)}
+  .stk-sum-btn .stk-caret{width:11px;height:11px;stroke:currentColor}
+  .stk-sum-hd[aria-expanded="true"] .stk-sum-btn{background:var(--ink);border-color:var(--ink);color:#fff}
+  .stk-sum-hd[aria-expanded="true"] .stk-sum-btn .stk-caret{stroke:#fff;transform:rotate(180deg)}
+  .stk-panel[hidden]{display:none}
+  .stk-note{font-size:12.3px;color:var(--gray);max-width:52ch;margin:14px 0 16px;line-height:1.7}
   .stk-tools{display:grid;gap:10px;margin-bottom:6px}
   .stk-search{
     width:100%;height:44px;padding:0 15px;border:1px solid var(--line);border-radius:999px;
@@ -743,36 +761,44 @@
   <!-- stock -->
   <section class="section stock" id="stock">
     <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <div class="eyebrow" id="stkDate">Stock · 2026.12.11</div>
-          <h2>오늘의 출고 가능 차량</h2>
-          <p>매일 오전 9시 기준 재고입니다. 실시간 배정 및 정확한 출고 일정은 홍현정 과장에게 문의해 주세요.</p>
-        </div>
-        <div class="count" id="stkCount">미배정 가용 재고 865대 · 89개 트림</div>
+      <div class="stk-sum" id="stkSum">
+        <h2 class="stk-sum-h">
+          <button class="stk-sum-hd" type="button" id="stkToggle" aria-expanded="false" aria-controls="stkPanel">
+            <span class="stk-sum-lead">
+              <span class="eyebrow" id="stkDate">Stock · 2026.12.11</span>
+              <span class="stk-sum-name">오늘의 출고 가능 차량</span>
+              <span class="count" id="stkCount">미배정 가용 재고 865대 · 89개 트림</span>
+            </span>
+            <span class="stk-sum-btn"><span class="stk-sum-lbl">펼쳐보기</span><svg class="stk-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+          </button>
+        </h2>
       </div>
 
-      <div class="stk-tools">
-        <div class="stk-tabs" role="tablist" aria-label="차종 분류">
-          <button class="stk-tab" type="button" role="tab" data-stkcat="all" aria-selected="true"><b>전체</b><span>–</span></button>
-          <button class="stk-tab" type="button" role="tab" data-stkcat="세단" aria-selected="false"><b>세단</b><span>–</span></button>
-          <button class="stk-tab" type="button" role="tab" data-stkcat="SUV" aria-selected="false"><b>SUV</b><span>–</span></button>
-          <button class="stk-tab" type="button" role="tab" data-stkcat="쿠페·기타" aria-selected="false"><b>쿠페·기타</b><span>–</span></button>
-        </div>
-        <input class="stk-search" id="stkSearch" type="search" placeholder="트림명으로 찾기 (예: 520i, 520i M Sport, X5)" aria-label="트림명 검색" autocomplete="off">
-        <div class="filters" role="group" aria-label="재고 구분">
-          <button class="chip" type="button" data-stk="all" aria-pressed="true">전체</button>
-          <button class="chip" type="button" data-stk="신차" aria-pressed="false">신차</button>
-          <button class="chip" type="button" data-stk="전시차" aria-pressed="false">전시차</button>
-        </div>
-      </div>
+      <div class="stk-panel" id="stkPanel" hidden>
+        <p class="stk-note">매일 오전 9시 기준 재고입니다. 실시간 배정 및 정확한 출고 일정은 홍현정 과장에게 문의해 주세요.</p>
 
-      <div class="stk-list" id="stkList"></div>
-      <p class="stk-empty" id="stkEmpty" hidden>조건에 맞는 재고가 없습니다.</p>
+        <div class="stk-tools">
+          <div class="stk-tabs" role="tablist" aria-label="차종 분류">
+            <button class="stk-tab" type="button" role="tab" data-stkcat="all" aria-selected="true"><b>전체</b><span>–</span></button>
+            <button class="stk-tab" type="button" role="tab" data-stkcat="세단" aria-selected="false"><b>세단</b><span>–</span></button>
+            <button class="stk-tab" type="button" role="tab" data-stkcat="SUV" aria-selected="false"><b>SUV</b><span>–</span></button>
+            <button class="stk-tab" type="button" role="tab" data-stkcat="쿠페·기타" aria-selected="false"><b>쿠페·기타</b><span>–</span></button>
+          </div>
+          <input class="stk-search" id="stkSearch" type="search" placeholder="트림명으로 찾기 (예: 520i, 520i M Sport, X5)" aria-label="트림명 검색" autocomplete="off">
+          <div class="filters" role="group" aria-label="재고 구분">
+            <button class="chip" type="button" data-stk="all" aria-pressed="true">전체</button>
+            <button class="chip" type="button" data-stk="신차" aria-pressed="false">신차</button>
+            <button class="chip" type="button" data-stk="전시차" aria-pressed="false">전시차</button>
+          </div>
+        </div>
 
-      <div class="stk-cta">
-        <a class="btn btn--dark" href="tel:01092690714">전화 상담 010-9269-0714</a>
-        <a class="btn btn--kakao" href="https://open.kakao.com/o/sHtSsUZi" target="_blank" rel="noopener">카카오톡 상담</a>
+        <div class="stk-list" id="stkList"></div>
+        <p class="stk-empty" id="stkEmpty" hidden>조건에 맞는 재고가 없습니다.</p>
+
+        <div class="stk-cta">
+          <a class="btn btn--dark" href="tel:01092690714">전화 상담 010-9269-0714</a>
+          <a class="btn btn--kakao" href="https://open.kakao.com/o/sHtSsUZi" target="_blank" rel="noopener">카카오톡 상담</a>
+        </div>
       </div>
     </div>
   </section>
@@ -3347,6 +3373,29 @@ document.addEventListener('keydown', e=>{ if(e.key === 'Escape' && shareModal.cl
 })();
 </script>
 <script>
+(function(){
+  var toggle = document.getElementById('stkToggle');
+  var panel  = document.getElementById('stkPanel');
+  if(!toggle || !panel) return;
+  var lbl = toggle.querySelector('.stk-sum-lbl');
+  function setOpen(open){
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    panel.hidden = !open;
+    if(lbl) lbl.textContent = open ? '접기' : '펼쳐보기';
+  }
+  toggle.addEventListener('click', function(){
+    setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+  });
+  function openFromHash(){
+    if(location.hash === '#stock') setOpen(true);
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a[href="#stock"]') : null;
+    if(a) setOpen(true);
+  });
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
+})();
 (function(){
   var dataEl = document.getElementById('stockData');
   if(!dataEl) return;
