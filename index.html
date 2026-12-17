@@ -369,6 +369,10 @@
   .stk-cta{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:22px}
   .stk-cta .btn{height:46px;font-size:13px}
   @media (max-width:430px){ .stk-cta{grid-template-columns:1fr} }
+  /* ── lineup · service centers · 기본 접힘 요약 바 ── */
+  #linePanel, #svcPanel{padding-top:18px}
+  .ln-lead{display:flex;align-items:flex-end;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin-bottom:16px}
+  .ln-lead p{flex:1 1 420px;min-width:0;font-size:12.8px;color:var(--gray);max-width:60ch;line-height:1.72}
 
   /* ── services ─────────────────────────── */
   .services{padding:clamp(40px,5vw,70px) 0}
@@ -839,12 +843,22 @@
   <!-- lineup -->
   <section class="section" id="lineup">
     <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <div class="eyebrow">Lineup · 2026.12</div>
-          <h2>전 차종 가격 · 옵션 · 색상</h2>
-          <p>BMW 코리아 어프로치북(2026.12.05)에 실린 국내 판매 차종 전체와, 온라인세일즈·BV 한정 에디션입니다. 카드를 누르면 트림별 차량가격, 기본 사양, 외장·내장 색상 사진을 한 화면에서 보실 수 있습니다.</p>
-        </div>
+      <div class="stk-sum" id="lineSum">
+        <h2 class="stk-sum-h">
+          <button class="stk-sum-hd" type="button" id="lineToggle" aria-expanded="false" aria-controls="linePanel">
+            <span class="stk-sum-lead">
+              <span class="eyebrow">Lineup · 26.12.05</span>
+              <span class="stk-sum-name">전 차종 가격 · 옵션 · 색상</span>
+              <span class="count" id="lineSummary">31개 차종 · 283장 실제 컬러 · 한정 에디션 7종</span>
+            </span>
+            <span class="stk-sum-btn"><span class="stk-sum-lbl">펼쳐보기</span><svg class="stk-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+          </button>
+        </h2>
+      </div>
+
+      <div class="stk-panel" id="linePanel" hidden>
+      <div class="ln-lead">
+        <p>BMW 코리아 어프로치북(2026.12.05)에 실린 국내 판매 차종 전체와, 온라인세일즈·BV 한정 에디션입니다. 카드를 누르면 트림별 차량가격, 기본 사양, 외장·내장 색상 사진을 한 화면에서 보실 수 있습니다.</p>
         <div class="count" id="count">38 MODELS</div>
       </div>
 
@@ -1525,6 +1539,7 @@
           <img src="images/g50-teaser.jpg" alt="차세대 BMW 3시리즈(신형) 스튜디오 이미지">
         </div>
       </div>
+      </div><!-- /linePanel -->
     </div>
   </section>
 
@@ -1701,6 +1716,20 @@
   <!-- service centers -->
   <section class="svc-centers" id="service-centers">
     <div class="wrap">
+      <div class="stk-sum" id="svcSum">
+        <h2 class="stk-sum-h">
+          <button class="stk-sum-hd" type="button" id="svcToggle" aria-expanded="false" aria-controls="svcPanel">
+            <span class="stk-sum-lead">
+              <span class="eyebrow">Service Centers</span>
+              <span class="stk-sum-name">출고 후 공식 서비스센터</span>
+              <span class="count" id="svcSummary">전국 80곳 · 바바리안모터스 10곳 우선 표시</span>
+            </span>
+            <span class="stk-sum-btn"><span class="stk-sum-lbl">펼쳐보기</span><svg class="stk-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+          </button>
+        </h2>
+      </div>
+
+      <div class="stk-panel" id="svcPanel" hidden>
       <div class="w-head">
         <div>
           <div class="eyebrow">Service Network</div>
@@ -3026,6 +3055,7 @@
         </div>
       </div>
       <p class="sc-note">기준 2026년 12월 · BMW 코리아 공식 홈페이지(BMW 공식 딜러 위치 &gt; 서비스 센터)와 바바리안모터스 공식 홈페이지에 안내된 센터만 담았습니다. 영업시간·운영 여부는 지점 사정에 따라 달라질 수 있으니 방문 전에 전화로 확인하시는 게 좋습니다. 지도는 각 지도 서비스의 검색 결과로 연결됩니다.</p>
+      </div><!-- /svcPanel -->
     </div>
   </section>
 
@@ -3469,6 +3499,85 @@ document.addEventListener('keydown', e=>{ if(e.key === 'Escape' && shareModal.cl
     scrollToId(id);
     if(window.history && history.replaceState){
       try{ history.replaceState(null, '', '#' + id); }catch(err){}
+    }
+  });
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
+})();
+(function(){
+  var toggle = document.getElementById('lineToggle');
+  var panel  = document.getElementById('linePanel');
+  if(!toggle || !panel) return;
+  var lbl = toggle.querySelector('.stk-sum-lbl');
+  function setOpen(open){
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    panel.hidden = !open;
+    if(lbl) lbl.textContent = open ? '접기' : '펼쳐보기';
+  }
+  toggle.addEventListener('click', function(){
+    setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+  });
+  function scrollToId(id){
+    var target = document.getElementById(id === 'models' ? 'lineup' : id);
+    if(!target) return;
+    requestAnimationFrame(function(){
+      target.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  }
+  function openFromHash(){
+    var h = (location.hash || '').replace('#', '');
+    if(h !== 'lineup' && h !== 'models') return;
+    setOpen(true);
+    setTimeout(function(){ scrollToId(h); }, 120);
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a[href="#lineup"], a[href="#models"]') : null;
+    if(!a) return;
+    var id = (a.getAttribute('href') || '').replace('#', '');
+    setOpen(true);
+    e.preventDefault();
+    scrollToId(id);
+    if(window.history && history.replaceState){
+      try{ history.replaceState(null, '', '#' + id); }catch(err){}
+    }
+  });
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
+})();
+(function(){
+  var toggle = document.getElementById('svcToggle');
+  var panel  = document.getElementById('svcPanel');
+  if(!toggle || !panel) return;
+  var lbl = toggle.querySelector('.stk-sum-lbl');
+  function setOpen(open){
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    panel.hidden = !open;
+    if(lbl) lbl.textContent = open ? '접기' : '펼쳐보기';
+  }
+  toggle.addEventListener('click', function(){
+    setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+  });
+  function scrollToId(id){
+    var target = document.getElementById(id);
+    if(!target) return;
+    requestAnimationFrame(function(){
+      target.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  }
+  function openFromHash(){
+    var h = (location.hash || '').replace('#', '');
+    if(h !== 'service-centers') return;
+    setOpen(true);
+    setTimeout(function(){ scrollToId(h); }, 120);
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a[href="#service-centers"]') : null;
+    if(!a) return;
+    setOpen(true);
+    e.preventDefault();
+    scrollToId('service-centers');
+    if(window.history && history.replaceState){
+      try{ history.replaceState(null, '', '#service-centers'); }catch(err){}
     }
   });
   window.addEventListener('hashchange', openFromHash);
