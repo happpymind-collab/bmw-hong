@@ -189,41 +189,8 @@
     .sr-r{justify-content:flex-start}
   }
 
-  /* ── warranty quick banner ────────────── */
-  .w-band{padding:clamp(14px,2.2vw,20px) 0 0}
-  .w-band-card{
-    display:flex;align-items:center;gap:clamp(12px,2vw,18px);
-    padding:clamp(16px,2.4vw,22px) clamp(16px,2.6vw,26px);
-    background:linear-gradient(102deg,#001E50 0%,#0A3576 48%,#1C69D4 100%);
-    color:#fff;border-radius:var(--radius);
-    box-shadow:0 10px 26px rgba(0,30,80,.20);
-    transition:transform .16s ease,box-shadow .2s ease
-  }
-  .w-band-card:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(0,30,80,.26)}
-  .w-band-shield{width:46px;height:46px;flex:none;border-radius:50%;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center}
-  .w-band-shield svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-  .w-band-body{display:block;flex:1 1 auto;min-width:0}
-  .w-band-kicker{display:block;font-size:9.5px;letter-spacing:.2em;font-weight:700;color:rgba(255,255,255,.64);text-transform:uppercase}
-  .w-band-title{display:block;font-size:clamp(15px,1.8vw,19px);font-weight:700;letter-spacing:-.02em;line-height:1.3;margin-top:6px}
-  .w-band-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
-  .w-band-chips span{display:inline-flex;align-items:baseline;gap:4px;font-size:11px;line-height:1;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.13);color:rgba(255,255,255,.82);white-space:nowrap}
-  .w-band-chips b{font-weight:700;color:#fff}
-  .w-band-go{flex:none;display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 18px;border-radius:999px;background:#fff;color:var(--blue-dk);font-size:12.5px;font-weight:700;white-space:nowrap}
-  .w-band-go svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .16s ease}
-  .w-band-card:hover .w-band-go svg{transform:translateX(3px)}
-  @media (max-width:820px){
-    .w-band-card{flex-wrap:wrap;row-gap:12px}
-    .w-band-body{flex:1 1 calc(100% - 58px)}
-    .w-band-go{flex:1 1 100%;justify-content:center}
-  }
-  @media (max-width:420px){
-    .w-band-shield{width:40px;height:40px}
-    .w-band-shield svg{width:21px;height:21px}
-    .w-band-chips span{font-size:10.5px;padding:5px 8px}
-  }
-
   /* ── lineup ───────────────────────────── */
-  .section{padding:clamp(38px,5vw,64px) 0 clamp(22px,3vw,32px);scroll-margin-top:70px}
+  .section{padding:clamp(8px,1.1vw,13px) 0;scroll-margin-top:70px}
   .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:20px}
   .sec-head h2{font-size:clamp(26px,3.4vw,34px);font-weight:700;letter-spacing:-.035em;margin-top:8px;line-height:1.15}
   .sec-head p{font-size:12.8px;color:var(--gray);max-width:60ch;margin-top:9px;line-height:1.7}
@@ -288,22 +255,28 @@
   /* ── stock · 오늘의 출고 가능 차량 ────────── */
   .stock .sec-head{margin-bottom:16px}
   .stock .sec-head p{max-width:52ch}
-  .stk-sum{border:1px solid var(--line);border-top:3px solid var(--ink);background:#fff;box-shadow:0 2px 10px rgba(11,11,12,.05)}
-  .stk-sum-h{margin:0;font-size:inherit;font-weight:inherit;line-height:inherit}
-  .stk-sum-hd{display:flex;align-items:center;gap:12px;width:100%;padding:13px 15px;text-align:left}
-  .stk-sum-lead{display:grid;gap:4px;flex:1 1 auto;min-width:0}
-  .stk-sum-name{font-size:17px;font-weight:700;letter-spacing:-.03em;color:var(--ink);line-height:1.2}
-  .stk-sum .count{white-space:normal;letter-spacing:.03em;line-height:1.4}
-  .stk-sum-btn{
-    flex:none;display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 12px;
-    border:1px solid var(--line);border-radius:999px;background:#fff;
-    font-size:11.5px;font-weight:700;color:var(--ink-2);white-space:nowrap;
-    transition:background .16s ease,border-color .16s ease,color .16s ease
+  /* ── 접힘 요약 카드 4종 — 색 포인트·가독성 ── */
+  .stk-sum,.w-sum{--acc:#1C69D4;--acc-soft:rgba(28,105,212,.075);--acc-line:rgba(28,105,212,.30);border:1px solid var(--acc-line);border-top:3px solid var(--acc);background:linear-gradient(180deg,var(--acc-soft) 0,#fff 66%);box-shadow:0 2px 12px rgba(11,11,12,.06)}
+  #stock .stk-sum{--acc:#1C69D4;--acc-soft:rgba(28,105,212,.08);--acc-line:rgba(28,105,212,.32)}
+  #lineup .stk-sum{--acc:#1E3A5F;--acc-soft:rgba(30,58,95,.065);--acc-line:rgba(30,58,95,.28)}
+  #warranty .w-sum{--acc:#0F766E;--acc-soft:rgba(15,118,110,.08);--acc-line:rgba(15,118,110,.30)}
+  #service-centers .stk-sum{--acc:#4338CA;--acc-soft:rgba(67,56,202,.07);--acc-line:rgba(67,56,202,.28)}
+  .stk-sum-h,.w-sum-h{margin:0;font-size:inherit;font-weight:inherit;line-height:inherit}
+  .stk-sum-hd,.w-sum-hd{display:flex;align-items:center;gap:14px;width:100%;padding:16px 18px;text-align:left}
+  .stk-sum-lead,.w-sum-lead{display:grid;gap:5px;flex:1 1 auto;min-width:0}
+  .stk-sum .eyebrow,.w-sum .eyebrow{font-size:10.5px;font-weight:700;letter-spacing:.18em;color:var(--acc)}
+  .stk-sum-name,.w-sum-name{font-size:clamp(19px,1.9vw,22px);font-weight:700;letter-spacing:-.03em;color:var(--ink);line-height:1.25}
+  .stk-sum .count,.w-sum-sub{font-size:14px;font-weight:500;color:#4B5158;letter-spacing:.01em;line-height:1.45;word-break:keep-all;white-space:normal;text-wrap:pretty}
+  .stk-sum-btn,.w-sum-btn{flex:none;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border:1px solid var(--acc-line);border-radius:999px;background:#fff;font-size:12.5px;font-weight:700;color:var(--acc);white-space:nowrap;transition:background .16s ease,border-color .16s ease,color .16s ease}
+  .stk-sum-hd:hover .stk-sum-btn,.w-sum-hd:hover .w-sum-btn{border-color:var(--acc);background:var(--acc-soft)}
+  .stk-sum-btn .stk-caret,.w-sum-btn .w-sum-caret{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .16s ease}
+  .stk-sum-hd[aria-expanded="true"] .stk-sum-btn,.w-sum-hd[aria-expanded="true"] .w-sum-btn{background:var(--acc);border-color:var(--acc);color:#fff}
+  .stk-sum-hd[aria-expanded="true"] .stk-sum-btn .stk-caret,.w-sum-hd[aria-expanded="true"] .w-sum-btn .w-sum-caret{stroke:#fff;transform:rotate(180deg)}
+  .stk-sum-hd:focus-visible,.w-sum-hd:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+  @media (max-width:420px){
+    .stk-sum-hd,.w-sum-hd{gap:10px;padding:15px 14px}
+    .stk-sum-btn,.w-sum-btn{height:36px;padding:0 11px;font-size:12px}
   }
-  .stk-sum-hd:hover .stk-sum-btn{border-color:var(--ink);color:var(--ink)}
-  .stk-sum-btn .stk-caret{width:11px;height:11px;stroke:currentColor}
-  .stk-sum-hd[aria-expanded="true"] .stk-sum-btn{background:var(--ink);border-color:var(--ink);color:#fff}
-  .stk-sum-hd[aria-expanded="true"] .stk-sum-btn .stk-caret{stroke:#fff;transform:rotate(180deg)}
   .stk-panel[hidden]{display:none}
   .stk-note{font-size:12.3px;color:var(--gray);max-width:52ch;margin:14px 0 16px;line-height:1.7}
   .stk-tools{display:grid;gap:10px;margin-bottom:6px}
@@ -386,11 +359,9 @@
   /* ── warranty ─────────────────────────── */
   .warranty{
     position:relative;
-    background:linear-gradient(180deg,#fff 0,rgba(255,255,255,0) 150px),var(--soft);
-    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-    padding:clamp(38px,4.8vw,62px) 0 clamp(28px,3.6vw,44px);scroll-margin-top:74px
+    background:#fff;
+    padding:clamp(8px,1.1vw,13px) 0;scroll-margin-top:74px
   }
-  .warranty::before{content:"";position:absolute;left:0;right:0;top:-1px;height:3px;background:linear-gradient(90deg,#0066B1 0 33.3%,var(--blue) 33.3% 66.6%,var(--m-navy) 66.6% 100%)}
   .w-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:24px}
   .w-head > div{flex:1 1 560px;min-width:0}
   .w-head h2{font-size:clamp(25px,3.4vw,36px);font-weight:700;letter-spacing:-.035em;margin-top:8px;line-height:1.2}
@@ -401,24 +372,6 @@
   .w-jump:hover{border-color:var(--ink)}
   .w-jump svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-  /* warranty summary · 기본 접힘 */
-  .w-sum{border:1px solid var(--line);border-top:3px solid var(--ink);background:#fff;box-shadow:0 2px 10px rgba(11,11,12,.05)}
-  .w-sum-h{margin:0;font-size:inherit;font-weight:inherit;line-height:inherit}
-  .w-sum-hd{display:flex;align-items:center;gap:12px;width:100%;padding:13px 15px;text-align:left}
-  .w-sum-lead{display:grid;gap:4px;flex:1 1 auto;min-width:0}
-  .w-sum-name{font-size:17px;font-weight:700;letter-spacing:-.03em;color:var(--ink);line-height:1.2}
-  .w-sum-sub{font-size:12px;color:var(--gray);letter-spacing:.02em;line-height:1.45;word-break:keep-all}
-  .w-sum-btn{
-    flex:none;display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 12px;
-    border:1px solid var(--line);border-radius:999px;background:#fff;
-    font-size:11.5px;font-weight:700;color:var(--ink-2);white-space:nowrap;
-    transition:background .16s ease,border-color .16s ease,color .16s ease
-  }
-  .w-sum-hd:hover .w-sum-btn{border-color:var(--ink);color:var(--ink)}
-  .w-sum-btn .w-sum-caret{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .16s ease}
-  .w-sum-hd[aria-expanded="true"] .w-sum-btn{background:var(--ink);border-color:var(--ink);color:#fff}
-  .w-sum-hd[aria-expanded="true"] .w-sum-btn .w-sum-caret{stroke:#fff;transform:rotate(180deg)}
-  .w-sum-hd:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
   .w-panel[hidden]{display:none}
   .w-panel{padding-top:18px}
   .w-lead{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 16px;flex-wrap:wrap}
@@ -608,7 +561,7 @@
   .badge--ed{background:var(--ink);color:#fff;border-color:var(--ink)}
   @media (max-width:520px){.swatches{grid-template-columns:repeat(2,1fr)}}
   /* ── service centers ──────────────────── */
-  .svc-centers{position:relative;background:#fff;border-bottom:1px solid var(--line);padding:clamp(38px,4.8vw,62px) 0 clamp(26px,3.4vw,42px);scroll-margin-top:74px}
+  .svc-centers{position:relative;background:#fff;border-bottom:1px solid var(--line);padding:clamp(8px,1.1vw,13px) 0;scroll-margin-top:74px}
   .sc-tools{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin-bottom:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
   .sc-tabs{margin:0;padding:0;border:0;flex:1 1 380px;min-width:0}
   .sc-chip{flex:0 0 auto;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--gray);background:#fff;white-space:nowrap;transition:all .16s ease}
@@ -762,30 +715,6 @@
           <a class="map-btn" href="tel:0324297301">전시장 전화</a>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- warranty quick banner -->
-  <section class="w-band" aria-labelledby="wBandTitle">
-    <div class="wrap">
-      <a class="w-band-card" href="#warranty">
-        <span class="w-band-shield" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
-        </span>
-        <span class="w-band-body">
-          <span class="w-band-kicker">After-sales · 출고 후 케어</span>
-          <strong class="w-band-title" id="wBandTitle">BMW 워런티 · BSI · WPP · 바바리안 BWC</strong>
-          <span class="w-band-chips">
-            <span>기본 워런티 <b>2년 / 무제한</b></span>
-            <span>BSI <b>5년 / 10만km</b></span>
-            <span>WPP <b>최대 5년</b></span>
-            <span>바바리안 BWC <b>자기부담금 0원</b></span>
-          </span>
-        </span>
-        <span class="w-band-go">보증 혜택 한눈에 보기
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
-        </span>
-      </a>
     </div>
   </section>
 
