@@ -570,6 +570,10 @@
   }
   :root[data-theme="dark"] .sheet textarea{background:rgba(255,255,255,.04)}
   .sheet textarea:focus{outline:2px solid rgba(217,179,88,.45); outline-offset:1px}
+  .sheet textarea.share-link{
+    height:64px; padding:11px 12px; font-size:11.5px; line-height:1.6;
+    word-break:break-all; resize:none;
+  }
   .sheet-actions{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px}
   .solid-btn{
     height:44px; border-radius:12px; font-size:13px; font-weight:600;
@@ -949,7 +953,7 @@
           <span id="drawLabel">운세 반영 5게임 뽑기</span>
         </button>
 
-        <button class="share-btn" id="shareBtn" type="button">🔗 카톡·친구에게 공유하기</button>
+        <button class="share-btn" id="shareBtn" type="button">🔗 공유하기</button>
         <p class="pwa-hint">홈 화면에 추가하면 앱처럼 열려요</p>
 
         <div class="actions">
@@ -990,6 +994,23 @@
     <div class="sheet-actions">
       <button class="solid-btn" id="selectAllBtn" type="button">전체 선택</button>
       <button class="ghost" type="button" data-close="copySheet">닫기</button>
+    </div>
+    <p class="sheet-note">전체 선택을 누른 뒤 길게 눌러 ‘복사’를 골라주세요.</p>
+  </div>
+</div>
+
+<!-- 공유 링크 안내 시트 -->
+<div class="sheet-wrap" id="shareSheet" role="dialog" aria-modal="true" aria-label="공유 링크">
+  <div class="sheet">
+    <div class="grabber"></div>
+    <div class="sheet-head">
+      <h3>🔗 공유 링크<span class="sub">아래 링크를 길게 눌러 복사하세요</span></h3>
+      <button class="x-btn" type="button" data-close="shareSheet" aria-label="닫기">✕</button>
+    </div>
+    <textarea class="share-link" id="shareLink" readonly aria-label="공유 링크"></textarea>
+    <div class="sheet-actions">
+      <button class="solid-btn" id="shareSelectBtn" type="button">링크 전체 선택</button>
+      <button class="ghost" type="button" data-close="shareSheet">닫기</button>
     </div>
     <p class="sheet-note">전체 선택을 누른 뒤 길게 눌러 ‘복사’를 골라주세요.</p>
   </div>
@@ -1073,8 +1094,9 @@
   var $ = function(s, r){ return (r || document).querySelector(s); };
   var K = { birth:'lf.birth', saved:'lf.saved_births', mode:'lf.mode', theme:'lf.theme', log:'lf.log.' };
   var SAMPLE_BIRTH = '1990-01-01';
-  var SHARE_TITLE = '운세로또 · 오늘의 운세와 행운 번호';
-  var SHARE_TEXT = '내 생일로 오늘의 운세를 보고 행운 숫자가 담긴 로또 5게임을 뽑아보세요 🍀';
+  var SHARE_URL = 'https://happpymind-collab.github.io/bmw-hong/lotto/';
+  var SHARE_TITLE = '운세로또 · 오늘의 행운 번호';
+  var SHARE_TEXT = '오늘의 사주 운세와 행운 번호를 확인해 보세요!';
   var GAME_LABELS = ['A','B','C','D','E'];
   var MINI_LABELS = ['A','B','C','D','E'];
   var state = { birth:'', mode:'fortune', sample:true, fortune:null, games:null, draws:0, recKeys:[] };
@@ -2267,37 +2289,61 @@
     }).join('');
   }
 
-  /* ── 공유 (카톡 등 공유 시트 → 복사 폴백) ─ */
+  /* ── 공유 (공유 시트 → 링크 복사 → 안내 박스) ─ */
   function shareApp(){
-    var url = location.href.split('#')[0];
+    var payload = SHARE_TEXT + '\n' + SHARE_URL;
+
+    var openShareSheet = function(){
+      var box = $('#shareLink');
+      if (!box) return;
+      box.value = SHARE_URL;
+      openSheet('shareSheet');
+      setTimeout(function(){
+        box.focus();
+        try{ box.setSelectionRange(0, box.value.length); }catch(e){}
+      }, 340);
+    };
+
+    var copyWithExec = function(){
+      var ta = document.createElement('textarea');
+      ta.value = payload;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      ta.style.left = '-9999px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      var ok = false;
+      try{
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        ok = document.execCommand('copy');
+      }catch(e){ ok = false; }
+      if (ta.parentNode) ta.parentNode.removeChild(ta);
+      if (ok) toast('공유 링크를 복사했어요!');
+      else openShareSheet();
+    };
+
     var copyShare = function(){
-      var payload = SHARE_TEXT + '\n' + url;
-      var done = function(){ toast('링크를 복사했어요. 카톡에 붙여넣으세요'); };
-      var fallback = function(){
-        $('#copyArea').value = payload;
-        openSheet('copySheet');
-        setTimeout(function(){
-          var a = $('#copyArea');
-          a.focus();
-          a.scrollTop = 0;
-        }, 340);
-      };
+      var done = function(){ toast('공유 링크를 복사했어요!'); };
       if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext){
         try{
           var p = navigator.clipboard.writeText(payload);
-          if (p && typeof p.then === 'function'){ p.then(done).catch(fallback); }
-          else { fallback(); }
-        }catch(e){ fallback(); }
+          if (p && typeof p.then === 'function'){ p.then(done).catch(copyWithExec); }
+          else { copyWithExec(); }
+        }catch(e){ copyWithExec(); }
       } else {
-        fallback();
+        copyWithExec();
       }
     };
+
     if (navigator.share){
       try{
-        var res = navigator.share({ title: SHARE_TITLE, text: SHARE_TEXT, url: url });
+        var res = navigator.share({ title: SHARE_TITLE, text: SHARE_TEXT, url: SHARE_URL });
         if (res && typeof res.then === 'function'){
           res.catch(function(err){
-            if (err && (err.name === 'AbortError' || err.name === 'NotAllowedError')) return;
+            if (err && err.name === 'AbortError') return;
             copyShare();
           });
         }
@@ -2333,6 +2379,12 @@
     bindDetailUI();
 
     $('#shareBtn').addEventListener('click', shareApp);
+    $('#shareSelectBtn').addEventListener('click', function(){
+      var a = $('#shareLink');
+      a.focus();
+      try{ a.setSelectionRange(0, a.value.length); }catch(e){}
+      toast('링크를 선택했어요. 길게 눌러 복사하세요');
+    });
 
     $('#samplePickBtn').addEventListener('click', function(){
       var n = $('#birthNum');
