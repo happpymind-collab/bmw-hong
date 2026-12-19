@@ -175,6 +175,8 @@ def trim_name(raw):
     name = re.sub(r"_(P0-\d|P\d|OS|Indi)\b", "", name)
     name = name.replace("M Spt", "M Sport")
     name = name.replace("_6 Seater", " · 6인승").replace("_7 Seater", " · 7인승")
+    # 원본이 밑줄로 이어 붙인 에디션 표기('M Spt_BV Edition')는 공백으로 (라인업 표기 'M Sport BV Edition'와 동일)
+    name = name.replace("_BV Edition", " BV Edition")
     name = name.replace("LCI 2", "LCI")
     name = re.sub(r"\s{2,}", " ", name).strip()
     if name.startswith("BMW "):
@@ -216,6 +218,10 @@ def body_cat(trim, series):
         return CAT_SUV
     if su.startswith("X") or su in ("INEXT", "IX"):
         return CAT_SUV
+
+    # M 쿠페 계열(M2·M4·M8) — 'M4 Competition M xDrive LCI'처럼 이름에 Coupe가 빠진 표기 보정
+    if su == "M" and re.match(r"m[248](?:\s|$)", n):
+        return CAT_OTHER
 
     # 쿠페·컨버터블·왜건·해치백·MPV·로드스터
     for kw in ("gran coupe", "coupe", "convertible", "touring",
