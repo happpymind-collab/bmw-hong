@@ -912,7 +912,7 @@
           </div>
           <div class="birth-row">
             <div class="num-field" id="numField">
-              <input type="text" id="birthNum" inputmode="numeric" maxlength="10" placeholder="19820714" autocomplete="bday" enterkeyhint="done" spellcheck="false" aria-label="생년월일 숫자 8자리" aria-describedby="birthError">
+              <input type="text" id="birthNum" inputmode="numeric" maxlength="10" placeholder="19900101" autocomplete="bday" enterkeyhint="done" spellcheck="false" aria-label="생년월일 숫자 8자리" aria-describedby="birthError">
               <label class="cal-btn" id="calBtn" title="달력에서 고르기" aria-label="달력에서 생년월일 고르기">
                 <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
                   <rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3.2v3.6M16 3.2v3.6M3.8 10h16.4"/>
@@ -2247,7 +2247,7 @@
     return d.length === 8 ? (d.slice(0,4) + '-' + d.slice(4,6) + '-' + d.slice(6,8)) : '';
   }
   function checkBirth(iso){
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || '')) return { ok:false, msg:'생년월일 숫자 8자리를 넣어주세요. 예) 19820714' };
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || '')) return { ok:false, msg:'생년월일 숫자 8자리를 넣어주세요. 예) 19900101' };
     var y = parseInt(iso.slice(0,4), 10), m = parseInt(iso.slice(5,7), 10), d = parseInt(iso.slice(8,10), 10);
     if (y < 1920) return { ok:false, msg:'1920년 이후 생년월일로 넣어주세요.' };
     if (m < 1 || m > 12) return { ok:false, msg: m + '월은 없어요. 생년월일을 다시 확인해 주세요.' };
@@ -2484,7 +2484,7 @@
 
     function submitBirthInput(){
       var d = digitsOf(numIn ? numIn.value : '');
-      if (d.length < 8){ showBirthError('생년월일 숫자 8자리를 다 넣어주세요. 예) 19820714'); if (numIn) numIn.focus(); return; }
+      if (d.length < 8){ showBirthError('생년월일 숫자 8자리를 다 넣어주세요. 예) 19900101'); if (numIn) numIn.focus(); return; }
       var iso = isoFromDigits(d);
       var chk = checkBirth(iso);
       if (!chk.ok){ showBirthError(chk.msg); return; }
