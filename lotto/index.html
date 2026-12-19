@@ -484,6 +484,22 @@
   }
   :root[data-theme="dark"] .share-btn{color:var(--gold-2); background:rgba(217,179,88,.08); border-color:rgba(217,179,88,.42)}
   .share-btn:active{transform:scale(.99); background:rgba(20,115,95,.16)}
+  .dhlottery-btn{
+    display:flex; align-items:center; justify-content:center; gap:7px;
+    width:100%; min-height:48px; margin-top:8px; padding:0 12px; border-radius:13px;
+    font-size:14px; font-weight:800; letter-spacing:-.01em; line-height:1.25;
+    text-align:center; text-decoration:none;
+    color:#2b1d04;
+    background:linear-gradient(140deg, #c9993a 0%, #e3be6d 55%, #cfa247 100%);
+    box-shadow:inset 0 0 0 1px rgba(122,74,10,.35), inset 0 1px 0 rgba(255,255,255,.4), 0 10px 18px -14px rgba(122,74,10,.7);
+    transition:transform .12s ease, filter .2s ease;
+  }
+  :root[data-theme="dark"] .dhlottery-btn{
+    background:linear-gradient(140deg, #c9993a 0%, #e6c476 55%, #d0a64c 100%);
+    box-shadow:inset 0 0 0 1px rgba(255,236,190,.35), 0 10px 18px -14px rgba(0,0,0,.9);
+  }
+  .dhlottery-btn:active{transform:scale(.99); filter:brightness(.96)}
+  .dhlottery-btn:focus-visible{outline:2px solid var(--emerald); outline-offset:2px}
   .pwa-hint{margin:7px 0 0; font-size:10.5px; color:var(--ink-3); line-height:1.55; letter-spacing:.01em; word-break:keep-all}
 
   /* ── 생일 간편 입력·기억 ─────────────────── */
@@ -952,6 +968,8 @@
           </svg>
           <span id="drawLabel">운세 반영 5게임 뽑기</span>
         </button>
+
+        <a class="dhlottery-btn" id="dhlotteryBtn" href="https://m.dhlottery.co.kr/" target="_blank" rel="noopener">🎫 번호 복사 &amp; 동행복권 가기</a>
 
         <button class="share-btn" id="shareBtn" type="button">🔗 공유하기</button>
         <p class="pwa-hint">홈 화면에 추가하면 앱처럼 열려요</p>
@@ -2082,6 +2100,44 @@
     }
   }
 
+  /* ── 번호 복사 & 동행복권 바로가기 ──────── */
+  function copyAndGoDhlottery(){
+    if (!state.games || !state.fortune) return;   // 번호가 없으면 링크만 이동
+    var text = buildCopyText();
+    var done = function(ok){
+      toast(ok ? '번호를 복사했어요! 동행복권으로 이동합니다'
+               : '번호를 복사하지 못했어요. ‘5게임 복사’를 눌러 주세요');
+    };
+    var copyWithExec = function(){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      ta.style.left = '-9999px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      var ok = false;
+      try{
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        ok = document.execCommand('copy');
+      }catch(e){ ok = false; }
+      if (ta.parentNode) ta.parentNode.removeChild(ta);
+      done(ok);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext){
+      try{
+        var p = navigator.clipboard.writeText(text);
+        if (p && typeof p.then === 'function'){ p.then(function(){ done(true); }).catch(copyWithExec); }
+        else { copyWithExec(); }
+      }catch(e){ copyWithExec(); }
+    } else {
+      copyWithExec();
+    }
+  }
+
   /* ── 기록 ────────────────────────────── */
   function readRecords(){
     var out = [];
@@ -2375,6 +2431,7 @@
     }
 
     $('#copyBtn').addEventListener('click', copyGames);
+    $('#dhlotteryBtn').addEventListener('click', copyAndGoDhlottery);
 
     bindDetailUI();
 
