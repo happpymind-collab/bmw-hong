@@ -1053,7 +1053,7 @@
       </button>
       <button class="card" data-cats="suv" data-id="x5" aria-label="X5 가격·옵션 보기">
         <div class="card-img">
-          <img src="images/car-x5.jpg" alt="BMW X5" loading="lazy" decoding="async">
+          <img src="images/car-x5.jpg?v=g65" alt="BMW X5" loading="lazy" decoding="async">
           <span class="badge">SUV</span>
         </div>
         <div class="card-body">
@@ -3345,7 +3345,7 @@ function openModel(id, trimIdx){
   const ti0 = (typeof trimIdx === 'number' && trimIdx >= 0 && trimIdx < m.trims.length) ? trimIdx : 0;
   curModel = m;
   lastFocus = document.activeElement;
-  sheetImg.src = m.img || ('images/car-' + m.id + '.jpg');
+  sheetImg.src = m.img || ('images/car-' + m.id + '.jpg' + (m.id === 'x5' ? '?v=g65' : ''));
   sheetImg.alt = 'BMW ' + m.name;
   sheetCat.textContent = m.code + ' · ' + m.cat + (m.stock ? ' · ' + m.stock : ' · ' + m.trimCount + '개 트림');
   sheetName.textContent = m.name;
