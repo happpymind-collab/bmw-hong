@@ -355,6 +355,19 @@
   .svc .no{font-size:11px;letter-spacing:.18em;color:var(--gray-2);font-weight:700}
   .svc h3{font-size:16px;font-weight:700;margin-top:8px;letter-spacing:-.02em;line-height:1.4}
   .svc p{font-size:12.8px;color:var(--gray);margin-top:8px;line-height:1.72}
+  /* 부가 안내: 간단 차계부 (Android) — 얇은 테두리 한 줄 카드 */
+  .app-card{display:flex;align-items:center;gap:14px;margin-top:clamp(20px,2.4vw,28px);padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);transition:border-color .15s ease,background .15s ease}
+  .app-card:hover{border-color:#C9CCD1}
+  .app-card:hover .app-card-go{color:var(--ink)}
+  .app-card:active{background:var(--soft)}
+  .app-card:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .app-card-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+  .app-card-t{font-size:14px;font-weight:700;letter-spacing:-.02em;color:var(--ink);line-height:1.4}
+  .app-card-os{display:inline-block;margin-left:7px;padding:1px 6px 2px;border:1px solid var(--line);border-radius:2px;font-size:10px;font-weight:600;letter-spacing:.02em;color:var(--gray);vertical-align:1px;white-space:nowrap}
+  .app-card-s{font-size:12px;color:var(--gray);line-height:1.55}
+  .app-card-go{flex:none;display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:600;color:var(--gray);white-space:nowrap;transition:color .15s ease}
+  .app-card-go svg{width:14px;height:14px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  @media (max-width:560px){ .app-card{padding:13px 14px;gap:8px} .app-card-go-t{display:none} }
 
   /* ── warranty ─────────────────────────── */
   .warranty{
@@ -2994,6 +3007,14 @@
           <p>사고 접수부터 정비 예약까지 한 라인에서 처리합니다. 필요하실 때 바로 연락할 수 있는 번호를 따로 안내해 드립니다.</p>
         </div>
       </div>
+      <!-- 부가 안내: 무료 차계부 앱 (Android) -->
+      <a class="app-card" href="https://play.google.com/store/apps/details?id=com.yunri.carlogbook" target="_blank" rel="noopener">
+        <span class="app-card-tx">
+          <span class="app-card-t">무료 차계부 앱 · 간단 차계부<span class="app-card-os">Android 전용</span></span>
+          <span class="app-card-s">연비·전비·소모품 교체 주기 간편 기록 · Google Play</span>
+        </span>
+        <span class="app-card-go"><span class="app-card-go-t">Google Play에서 보기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
+      </a>
     </div>
   </section>
 
